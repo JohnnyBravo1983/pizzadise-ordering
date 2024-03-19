@@ -7,10 +7,65 @@
         <title></title>
         <meta name="description" content="">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <link rel="stylesheet" href="">
+        <link rel="stylesheet" href="css/customizeStyle.css">
     </head>
     <body>
-       <div id="test"></div> 
+        <header class="main-header">
+            <div class="logo">
+                <img src="images/logo.png" alt="Logo">
+            </div>
+            <nav class="top-nav">
+                <ul>
+                    <li><a href="#">Reorder</a></li>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">Order</a></li>
+                    <li><a href="#">About us</a></li>
+                    <li><a href="#">Account</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <div class="container">
+
+            <div class="box" id="left-box">
+
+                <h2>Venstre boks</h2>
+
+                <div id="Toppings">
+                <button class="add-button">Add</button>
+                <form>
+                    <label for="toppings-dropdown">Toppings:</label>
+                    <select id="toppings-dropdown">
+                        <option value="pepperoni">Pepperoni</option>
+                        <option value="ham">Ham</option>
+                        <option value="mushrooms">Mushrooms</option>
+                        <option value="pepperoni">Pepperoni</option>
+                        <option value="ham">Ham</option>
+                        <option value="mushrooms">Mushrooms</option>
+                        <!-- Legg til flere toppings her -->
+                    </select>
+                </form>
+
+            </div>
+            
+            <div id="allergies-container">
+                <label for="allergies">Allergies:</label>
+                <input type="text" id="allergies">
+            </div>
+            <div id="pizza-styles">
+                <h2>Pizza style:</h2>
+                <label><input type="radio" name="pizza-style" value="american"> American</label>
+                <label><input type="radio" name="pizza-style" value="italian"> Italian</label>
+                <label><input type="radio" name="pizza-style" value="chicago"> Chicago</label>
+            </div>
+
+            </div>
+    
+            <div class="box" id="right-box">
+                <h2>Høyre boks</h2>
+                <!-- Legg til innhold her -->
+            </div>
+        </div>
         
         <script src="" async defer></script>
     </body>
