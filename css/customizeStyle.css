@@ -89,3 +89,18 @@ body {
     grid-column: 2; /* Plasser i andre kolonne */
     grid-row: 1; /* Plasser i første rad */
 }
+
+label, input {
+    display: block;
+}
+
+.pizza-image {
+    width: 100px; /* Set the width of pizza images */
+    height: 100px; /* Set the height of pizza images */
+    margin-right: 10px; /* Add margin between image and text */
+}
+
+.pizza-option {
+    display: flex;
+    align-items: center;
+}
