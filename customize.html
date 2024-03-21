@@ -29,13 +29,13 @@
 
             <div class="box" id="left-box">
 
-                <h2>Venstre boks</h2>
+                <h2>Customize</h2>
 
                 <div id="Toppings">
                 <button class="add-button">Add</button>
                 <form>
                     <label for="toppings-dropdown">Toppings:</label>
-                    <select id="toppings-dropdown">
+                    <select class="toppings-dropdown">
                         <option value="pepperoni">Pepperoni</option>
                         <option value="ham">Ham</option>
                         <option value="mushrooms">Mushrooms</option>
@@ -73,22 +73,27 @@
                     Chicago
                   </label>
             </div>
-
+            <h3>Pizza size:</h3>
             <div class="pizza-size">
-                <input type="radio" id="S" name="S">
-                <label id="size-label" for="S">
-
+                
+                <input type="radio" id="S" name="size" value="small">
+                <label class="size-label" for="S">
+                    <i class="fas fa-square"></i> S
                 </label>
-
-                <input type="radio" id="M" name="M">
-                <label for="M" id="size-label">
-                    
+            
+                <input type="radio" id="M" name="size" value="medium">
+                <label class="size-label" for="M">
+                    <i class="fas fa-square"></i> M
                 </label>
-
-                <input type="radio" id="L" name="L">
-                <label for="L" id="size-label">
-                    
+            
+                <input type="radio" id="L" name="size" value="large">
+                <label class="size-label" for="L">
+                    <i class="fas fa-square"></i> L
                 </label>
+            </div>
+            <div class="pizza-choose">
+                <h2>Pizza nr:</h2>
+                <p>Pizza nr1</p>
             </div>
             </div>
     
