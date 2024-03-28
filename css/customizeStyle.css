@@ -124,6 +124,10 @@ label, input {
     margin-right: 10px; /* Add margin on the right */
 }
 
+.pizza-styles {
+    margin-top: 10%;
+    
+}
 /* Radio buttons styling */
 
 .radio-container {
@@ -193,6 +197,8 @@ label, input {
 
 .pizza-size {
     display: flex;
+    margin-left: 20%;
+    margin-top: 10%;
 }
 
 #size-label {
