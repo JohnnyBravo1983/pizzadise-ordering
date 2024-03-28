@@ -148,10 +148,20 @@ label, input {
     margin-right: 10px; /* Add margin on the right */
 }
 
+#stylesH {
+    text-align: center;
+    margin-top: 10%;
+}
+
 .pizza-styles {
     margin-top: 10%;
-    
+    display: flex;
+    justify-content: center;
+    gap: 20px; /* Endre avstanden mellom elementene etter behov */
+    align-items: center;
+    flex-wrap: wrap; /* Hvis du ønsker å la elementene gå til neste linje når de ikke passer i bredden */
 }
+
 
 /* Radio buttons styling */
 
@@ -166,6 +176,7 @@ label, input {
     -moz-user-select: none; /* Disable text selection */
     -ms-user-select: none; /* Disable text selection */
     user-select: none; /* Disable text selection */
+    
 }
 
 .radio-container input {
@@ -219,10 +230,13 @@ label, input {
     margin-right: 10px; /* Add margin on the right */
     border-radius: 10px;
 }
-
+#sizeH {
+    text-align: center;
+    margin-top: 10%;
+    margin-left: -5%; /* Juster venstre marg til ønsket verdi */
+}
 .pizza-size {
     display: flex;
-    margin-left: 20%;
     margin-top: 10%;
     justify-content: center; /* Sentrerer innholdet horisontalt */
     align-items: center; /* Sentrerer innholdet vertikalt */
@@ -232,8 +246,8 @@ label, input {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    height: 40px;
-    width: 40px;
+    height: 50px;
+    width: 50px;
     border: 6px solid #707070;
     position: relative;
     margin-right: 50px; /* Legg til ønsket mellomrom mellom hvert radioelement */
