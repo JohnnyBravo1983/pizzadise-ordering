@@ -1,5 +1,11 @@
+html, body, ul, li {
+  margin: 0;
+  padding: 0;
+}
+
 /* Set background color for the body */
 body { 
+  background-image: url("Home\ Bakgrunn.png");
   background-color: #FFF6E0;
 }
 
@@ -10,10 +16,12 @@ body {
   align-items: center; /* Center items vertically */
   background-color: #FFD873; /* Background color for the header */
 }
-
+    
 /* Styling for the logo */
 .logo img {
-  max-width: 100px; /* Limit maximum width of the logo */
+  max-width: 100px;
+  ; /* Limit maximum width of the logo */
+
 }
 
 /* Styling for the top navigation */
@@ -45,37 +53,36 @@ body {
 
   
   
-  .logo {
-    display: block;
-    margin: 0 auto;
-    max-width: 200px; /* Juster dette etter den faktiske størrelsen på logoen din */
-  }
-  
+
   .main-content {
     text-align: center;
     padding: 50px 20px;
   }
   
-  .featured-pizza {
-    max-width: 100%;
-    height: auto;
-  }
+  
   
   .buttons-container {
     margin: 20px 0;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 50px;
   }
   
   .button {
-    background-color: #4CAF50; /* Grønn */
-    border: none;
-    color: white;
-    padding: 15px 32px;
+    background-color: #ffffff; 
+    border: 2.5px solid black;
+    border-radius: 30px;
+    color: rgb(0, 0, 0);
+    padding: 15px 30px;
     text-align: center;
     text-decoration: none;
-    display: inline-block;
+
+    display: block;
     font-size: 16px;
-    margin: 4px 2px;
+    margin: 50px auto;
     cursor: pointer;
+    width: 17%;
+    box-sizing: border-box;
   }
   
   .button:hover {

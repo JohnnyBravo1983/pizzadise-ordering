@@ -1,0 +1,111 @@
+html, body, ul, li {
+    margin: 0;
+    padding: 0;
+}
+
+/* Set background color for the body */
+body { 
+    background-color: #fcf0d1;
+  }
+  
+  /* Styling for the header section */
+  .history-header {
+    display: flex; /* Use flexbox for layout */
+    justify-content: space-between; /* Space evenly between elements */
+    align-items: center; /* Center items vertically */
+    background-color: #FFD873; /* Background color for the header */
+  }
+      
+  /* Styling for the logo */
+  .logo img {
+    max-width: 100px;
+    ; /* Limit maximum width of the logo */
+  
+  }
+  
+  /* Styling for the top navigation */
+  .top-nav ul {
+    list-style-type: none; /* Remove default list styles */
+    margin: 0; /* Remove default margin */
+    padding: 20px; /* Add padding around the navigation */
+  }
+  
+  .top-nav ul li {
+    display: inline; /* Display list items inline */
+    margin-right: 30px; /* Add margin between list items */
+  }
+  
+  .top-nav a {
+    color: #000000; /* Set text color for navigation links */
+    text-decoration: none; /* Remove underline from links */
+    padding: 5px 15px; /* Add padding to the links */
+    border-radius: 30px; /* Add border radius to create rounded buttons */
+    background-color: #ffffff; /* Background color for navigation links */
+    border: solid; /* Add border to the links */
+    font-weight: bold; /* Set font weight to bold */
+    font-size: 25px; /* Set font size */
+  }
+  
+  .top-nav a:hover {
+    background-color: #969696; /* Change background color on hover */
+  }
+  
+    
+  /* New box styling */
+/* Style for the left half-box */
+.left-half-box {
+    float: left;
+    width: 45%;
+    height: calc(100vh - 60px); /* Full height minus header height */
+    background-color: #ff710c7e; /* Color of the box */
+    box-sizing: border-box; /* Include padding and border in the width */
+    padding: 20px; /* Padding inside the orange box */
+  }
+  
+  /* Style for the purchase history title box */
+  .purchase-history-titlebox {
+    background-color: #9f9f9f; /* Adjust the color to match your design */
+    padding: 5px 5pxpx; /* Padding inside the title box */
+    margin-bottom: 20px; /* Space below the title box */
+    color: white; /* Text color */
+    text-align: center; /* Center the title text */
+    
+  }
+  
+  /* Style for the purchase history list */
+  .purchase-history-list {
+    background-color: #FFF; /* Background of the list */
+    border: 1px solid grey; /* Grey border as seen in the wireframe */
+    border-radius: 5px; /* Slight rounding of corners */
+  }
+  
+  /* Style for each purchase history item */
+  .purchase-history-item {
+    display: flex;
+    justify-content: space-between; /* Space out the item details */
+    padding: 10px;
+    border-bottom: 1px solid grey; /* Grey line between items */
+  }
+  
+  /* Last item should not have a border-bottom */
+  .purchase-history-item:last-child {
+    border-bottom: none;
+  }
+  
+  /* Style for the sorting options */
+  .sort-options {
+    margin-bottom: 20px; /* Space below the sorting options */
+  }
+  
+  /* Placeholder styles for individual elements - adjust as necessary */
+  .purchase-date, .pizza-type, .price, .reorder-action {
+    /* Placeholder styles - set width or flex-basis as needed */
+  }
+  
+  /* Clearfix for floated .left-half-box */
+  .clearfix::after {
+    content: "";
+    clear: both;
+    display: table;
+  }
+  
