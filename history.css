@@ -17,75 +17,94 @@ body {
   }
       
   /* Styling for the logo */
-  .logo img {
-    max-width: 100px;
-    ; /* Limit maximum width of the logo */
-  
-  }
-  
-  /* Styling for the top navigation */
-  .top-nav ul {
-    list-style-type: none; /* Remove default list styles */
-    margin: 0; /* Remove default margin */
-    padding: 20px; /* Add padding around the navigation */
-  }
-  
-  .top-nav ul li {
-    display: inline; /* Display list items inline */
-    margin-right: 30px; /* Add margin between list items */
-  }
-  
-  .top-nav a {
-    color: #000000; /* Set text color for navigation links */
-    text-decoration: none; /* Remove underline from links */
-    padding: 5px 15px; /* Add padding to the links */
-    border-radius: 30px; /* Add border radius to create rounded buttons */
-    background-color: #ffffff; /* Background color for navigation links */
-    border: solid; /* Add border to the links */
-    font-weight: bold; /* Set font weight to bold */
-    font-size: 25px; /* Set font size */
-  }
-  
-  .top-nav a:hover {
-    background-color: #969696; /* Change background color on hover */
-  }
-  
-    
+ /* Styling for the logo */
+.logo img {
+  max-width: 10%; /* 100px is approximately 5.95% of 1680px */
+}
+
+/* Styling for the top navigation */
+
+/* Styling for the top navigation */
+.top-nav ul {
+  list-style-type: none;
+  margin: 0;
+  padding: 0 1.19%; /* Adjust left and right padding to create space */
+  display: flex; /* Add flex to align child elements in a row */
+  align-items: center; /* To vertically align them in the center */
+  justify-content: space-between; /* Distribute the space between items */
+  width: 100%; /* Ensure the ul element spans the full width of its parent */
+}
+
+.top-nav ul li {
+  /* Use margin to space items instead of padding on the anchor */
+  margin-right: 1.785%; /* Keep consistent spacing between buttons */
+}
+
+.top-nav ul li:last-child {
+  /* Remove the right margin for the last item */
+  margin-right: 0;
+}
+
+.top-nav a {
+  color: #000000;
+  text-decoration: none;
+  padding: 0.5em 1em; /* This might need to be adjusted to ensure text doesn't stack */
+  border-radius: 18px; /* Consistent rounded corners */
+  background-color: #ffffff;
+  border: 1.25px solid #000; /* Consistent border */
+  font-weight: bold;
+  font-size: 1em; /* Using 'em' for font-size for scalability */
+  display: block; /* Ensures padding and dimensions apply properly */
+}
+
+
+.top-nav a:hover, .top-nav a:focus {
+  background-color: #969696; /* Change background color on hover/focus */
+}
+
+/* Resets any focus styles that might be inconsistent */
+.top-nav a:focus {
+  outline: none; /* Removing the outline should be done with caution, consider accessibility implications */
+}
+ 
   /* New box styling */
 /* Style for the left half-box */
+/* Style for the left half-box */
 .left-half-box {
-    float: left;
-    width: 45%;
-    height: calc(100vh - 60px); /* Full height minus header height */
-    background-color: #ff710c7e; /* Color of the box */
-    box-sizing: border-box; /* Include padding and border in the width */
-    padding: 20px; /* Padding inside the orange box */
-  }
-  
-  /* Style for the purchase history title box */
-  .purchase-history-titlebox {
-    background-color: #9f9f9f; /* Adjust the color to match your design */
-    padding: 5px 5pxpx; /* Padding inside the title box */
-    margin-bottom: 20px; /* Space below the title box */
-    color: white; /* Text color */
-    text-align: center; /* Center the title text */
-    
-  }
+  float: left;
+  width: 45%; /* Unchanged, it's already in % */
+  /* 'height' uses viewport units (vh) which is already responsive */
+  background-color: #ff710c7e;
+  box-sizing: border-box;
+  padding: 1.19%; /* 20px padding to percentage of width */
+}
+
+/* Style for the purchase history title box */
+.purchase-history-titlebox {
+  background-color: #9f9f9f;
+  /* Padding here depends on the context. If it's vertical, it should be based on height */
+  padding: 0.476% 0.298%; /* 5px is approx 0.476% of 1050px, and 0.298% of 1680px for horizontal */
+  margin-bottom: 1.9%; /* 20px is approximately 1.9% of 1050px */
+  color: white;
+  text-align: center;
+}
+
   
   /* Style for the purchase history list */
   .purchase-history-list {
     background-color: #FFF; /* Background of the list */
-    border: 1px solid grey; /* Grey border as seen in the wireframe */
-    border-radius: 5px; /* Slight rounding of corners */
+    border: 1% solid grey; /* Grey border as seen in the wireframe */
+    border-radius: 5%; /* Slight rounding of corners */
   }
   
   /* Style for each purchase history item */
   .purchase-history-item {
     display: flex;
-    justify-content: space-between; /* Space out the item details */
-    padding: 10px;
-    border-bottom: 1px solid grey; /* Grey line between items */
-  }
+    justify-content: space-between;
+    padding: 0.95%; /* 10px padding to percentage of width */
+    border-bottom: 10% solid grey; /* Borders usually remain in pixels */
+}
+
   
   /* Last item should not have a border-bottom */
   .purchase-history-item:last-child {
