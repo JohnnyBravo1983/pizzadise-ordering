@@ -1,8 +1,7 @@
 /* Styling for the top navigation */
 .pizza-nav ul {
     list-style-type: none; /* Remove default list styles */
-    margin: 0; /* Remove default margin */
-    padding: 10px; /* Add padding around the navigation */
+    margin: 1%;
 }
 
 .pizza-nav ul li {
@@ -13,13 +12,52 @@
 .pizza-nav a {
     color: #000000; /* Set text color for navigation links */
     text-decoration: none; /* Remove underline from links */
-    padding: 1px 5px; /* Add padding to the links */
+    padding: 1em 1em; /* Add padding to the links */
     border-radius: 30px; /* Add border radius to create rounded buttons */
     background-color: #ffffff; /* Background color for navigation links */
-    border: solid; /* Add border to the links */
+    border: solid 2px; /* Add border to the links */
     font-size: 15px; /* Set font size */
 }
 
 .pizza-nav a:hover {
     background-color: #969696; /* Change background color on hover */
 }
+
+.flex-container {
+    display: flex;
+    flex: 1;
+}
+
+.pizza-container {
+    display: flex;
+    width: 80%; /* Set width to 100% */
+    height: 100%; /* Set height to 100% */
+    background-color: #ffffff; /* Set background color to white */
+    padding: 10px; /* Add padding around the container */
+    margin: 1%;
+
+}
+
+.individual-pizza {
+    margin: 10px;
+}
+
+.shopping-cart {
+    width: 20%;
+    height: 100%; /* Set height to 100% */
+    padding: 1%;
+    margin: 1%;
+    background-color: #FFD873;
+}
+
+.button {
+    padding: 1em 1em; /* Add padding to the links */
+    border-radius: 30px; /* Add border radius to create rounded buttons */
+    background-color: #D9D9D9; /* Background color for navigation links */
+    font-size: 15px; /* Set font size */
+    border: none;       
+}
+
+.button:hover {
+    background-color: #969696; /* Change background color on hover */
+}   
