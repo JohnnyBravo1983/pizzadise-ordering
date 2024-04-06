@@ -1,0 +1,25 @@
+/* Styling for the top navigation */
+.pizza-nav ul {
+    list-style-type: none; /* Remove default list styles */
+    margin: 0; /* Remove default margin */
+    padding: 10px; /* Add padding around the navigation */
+}
+
+.pizza-nav ul li {
+    display: inline; /* Display list items inline */
+    margin-right: 40px; /* Add margin between list items */
+}
+
+.pizza-nav a {
+    color: #000000; /* Set text color for navigation links */
+    text-decoration: none; /* Remove underline from links */
+    padding: 1px 5px; /* Add padding to the links */
+    border-radius: 30px; /* Add border radius to create rounded buttons */
+    background-color: #ffffff; /* Background color for navigation links */
+    border: solid; /* Add border to the links */
+    font-size: 15px; /* Set font size */
+}
+
+.pizza-nav a:hover {
+    background-color: #969696; /* Change background color on hover */
+}
