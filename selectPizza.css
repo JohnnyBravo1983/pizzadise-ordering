@@ -33,8 +33,7 @@
     display: grid;
     grid-template-columns: auto auto auto auto;
     width: 80%; /* Set width to 100% */
-    padding: 10px; /* Add padding around the container */
-    margin: 1%;
+    padding: 1%; /* Add padding around the container */
     text-align: center; /* Center the individual pizzas horizontally */
 }
 
@@ -50,7 +49,7 @@
 }
 
 .shopping-cart {
-    width: 20%;
+    width: 50%;
     height: 100%; /* Set height to 100% */
     padding: 1%;
     margin: 1%;
@@ -76,23 +75,27 @@
     }
 
     .pizza-container {
-        width: 100%; /* Adjust width for smaller screens */
+        width: 90%; /* Set width to 100% */
         grid-template-columns: repeat(1, 1fr);
     }
 
-    .shopping-cart {
-        width: 100%; /* Adjust width for smaller screens */
-    }
 }
 
 @media screen and (min-width: 769px) and (max-width: 1024px) {
+    .flex-container {
+        flex-direction: column; /* Change flex direction to column for smaller screens */
+    }
+
     .pizza-container {
         grid-template-columns: repeat(2, 1fr); /* Two columns layout for medium-sized screens */
+        width: 90%; /* Set width to 100% */
     }
+
+
 }
 
 @media screen and (min-width: 1025px) {
     .pizza-container {
-        grid-template-columns: repeat(4, 1fr); /* Four columns layout for large screens */
+        grid-template-columns: repeat(3, 1fr); /* Four columns layout for large screens */
     }
 }
