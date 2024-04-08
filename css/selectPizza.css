@@ -106,4 +106,8 @@
     .pizza-container {
         grid-template-columns: repeat(3, 1fr); /* Four columns layout for large screens */
     }
+
+    .shopping-cart {
+        /*position: fixed; */
+    }
 }
