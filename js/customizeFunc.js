@@ -77,9 +77,72 @@ document.querySelector('.addPizza-button').addEventListener('click', function() 
     // Lag en klon av den eksisterende selectedPizza-diven
     const newSelectedPizza = existingSelectedPizza.cloneNode(true);
 
+    // Fjern den eksisterende "Pizza 1" paragrafen fra klonen hvis den eksisterer
+    const existingPizzaNumber = newSelectedPizza.querySelector('p');
+    if (existingPizzaNumber) {
+        existingPizzaNumber.remove();
+    }
+
+    // Finn ut antallet pizzaer ved å telle antallet div-er med klassenavn "selectedPizza"
+    const pizzaCount = document.querySelectorAll('.selectedPizza').length;
+
+    // Legg til en paragraf i den klonede div'en som viser nummeret på pizzaen
+    const pizzaNumberParagraph = document.createElement('p');
+    pizzaNumberParagraph.textContent = `Pizza ${pizzaCount + 1}`;
+    newSelectedPizza.insertBefore(pizzaNumberParagraph, newSelectedPizza.firstChild);
+
+    // Legg til en "Delete" -knapp inne i den klonede div'en
+    const deleteButton = document.createElement('button');
+    deleteButton.textContent = 'Delete';
+    deleteButton.addEventListener('click', function() {
+        this.closest('.selectedPizza').remove(); // Slett den nærmeste overordnede .selectedPizza-diven når knappen blir klikket
+    });
+    newSelectedPizza.appendChild(deleteButton);
+
     // Legg til den klonede div'en før "Add pizza" -knappen
     selectedPizzaContainer.insertBefore(newSelectedPizza, this);
 });
+
+
+// Legg til en eventlytter til dokumentet som lytter etter klikk på hele siden
+document.addEventListener('click', function(event) {
+    // Sjekk om det klikkede elementet har klassen "edit-button"
+    if (event.target.classList.contains('edit-button')) {
+        // Finn den nærmeste overordnede .selectedPizza-diven
+        const selectedPizzaDiv = event.target.closest('.selectedPizza');
+
+        // Sett denne pizzaen i redigeringsmodus
+        setEditMode(selectedPizzaDiv);
+    }
+});
+
+// Funksjon for å sette en pizza i redigeringsmodus
+function setEditMode(selectedPizzaDiv) {
+    // Finn paragrafene som inneholder informasjonen om pizzaen
+    const pizzaSizeParagraph = selectedPizzaDiv.querySelector('.pizza-size');
+    const pizzaStyleParagraph = selectedPizzaDiv.querySelector('.pizza-style');
+    const toppingsParagraph = selectedPizzaDiv.querySelector('.toppings');
+
+    // Lag input-felter for å redigere informasjonen
+    const sizeInput = document.createElement('input');
+    sizeInput.type = 'text';
+    sizeInput.value = pizzaSizeParagraph.textContent;
+    pizzaSizeParagraph.innerHTML = '';
+    pizzaSizeParagraph.appendChild(sizeInput);
+
+    const styleInput = document.createElement('input');
+    styleInput.type = 'text';
+    styleInput.value = pizzaStyleParagraph.textContent;
+    pizzaStyleParagraph.innerHTML = '';
+    pizzaStyleParagraph.appendChild(styleInput);
+
+    const toppingsInput = document.createElement('input');
+    toppingsInput.type = 'text';
+    toppingsInput.value = toppingsParagraph.textContent;
+    toppingsParagraph.innerHTML = '';
+    toppingsParagraph.appendChild(toppingsInput);
+}
+
 
 
 
