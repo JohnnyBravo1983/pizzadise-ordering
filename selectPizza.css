@@ -75,12 +75,12 @@
     }
 
     .pizza-container {
-        width: 90%; /* Set width to 100% */
+        width: 98%; /* Set width to 100% */
         grid-template-columns: repeat(1, 1fr);
     }
 
     .shopping-cart {
-        width: 90%;
+        width: 95%;
     }
 
 }
@@ -92,7 +92,11 @@
 
     .pizza-container {
         grid-template-columns: repeat(2, 1fr); /* Two columns layout for medium-sized screens */
-        width: 90%; /* Set width to 100% */
+        width: 98%; /* Set width to 100% */
+    }
+
+    .shopping-cart {
+        width: 95%;
     }
 
 
