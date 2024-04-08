@@ -24,6 +24,10 @@
     background-color: #969696; /* Change background color on hover */
 }
 
+.pizza-nav button {
+    margin: 5px;
+}
+
 .pizza-container {
     display: grid;
     grid-template-columns: auto auto auto auto;

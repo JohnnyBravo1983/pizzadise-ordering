@@ -1,40 +1,96 @@
-.adress-container{
-    background-color: #FFD873;
-    padding: 1%;
-    margin: 1%;
-    width: 20%;
-    display: flex;
-    flex-direction: column;
-    justify-content: center
-}
-
-.order-option-container{
-    background-color: #FFD873;
-    padding: 1%;
-    margin: 1%;
-    width: 20%;
-    display: flex;
-    flex-direction: row;
-}
-
 .location-content {
-    
     display: flex;
     justify-content: center;
     margin: 1%;
 }
 
-
-.order-option-container img {
-    width: 30%;
+.adress-container {
+    background-color: #FFD873;
     padding: 1%;
+    margin: 1%;
+    width: 30%;
+
+    
+    justify-content: center;
+    text-align: center;
+    
 }
+
+.adress-container button {
+    width: 100%;
+}
+
+
+
+.order-option-container {
+    background-color: #FFD873;
+    padding: 1%;
+    margin: 1%;
+    width: 30%;
+    display: grid;
+    grid-template-columns: auto auto auto;
+
+  }
 
 .order-option-container div {
+    text-align: center; /* Center the content within each div */
     display: flex;
     flex-direction: column;
-    justify-content: center;
+    padding: 10%
+  }
+
+.order-option-container img {
+    width: 90%;
+    display: block; /* Ensure the image is a block element */
+    margin: auto; /* Center the image horizontally */
+
 }
 
+
+
+
+/* Responsive Layout */
+@media screen and (max-width: 768px) {
+
+    .location-content {
+        flex-direction: column;
+    }
+
+    .adress-container{
+        width: 98%;
+        padding-top: 10%;
+        padding-bottom: 10%;
+    }
+
+    .order-option-container {
+        width: 98%;
+        padding-top: 10%;
+        padding-bottom: 10%;
+    }
+
+}
+
+@media screen and (min-width: 769px) and (max-width: 1024px) {
+    
+    .location-content {
+        flex-direction: column;
+    }
+
+    .adress-container{
+        width: 98%;
+    }
+
+    .order-option-container {
+        width: 98%;
+    }
+
+
+}
+
+@media screen and (min-width: 1025px) {
+    .pizza-container {
+        grid-template-columns: repeat(3, 1fr); /* Four columns layout for large screens */
+    }
+}
 
 

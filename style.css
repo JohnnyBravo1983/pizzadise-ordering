@@ -45,3 +45,20 @@ body {
 .flex-container {
     display: flex;
 }
+
+
+/* Responsive Layout */
+@media screen and (max-width: 768px) {
+
+
+}
+
+@media screen and (min-width: 769px) and (max-width: 1024px) {
+
+
+
+}
+
+@media screen and (min-width: 1025px) {
+
+}
