@@ -14,7 +14,7 @@ document.addEventListener("DOMContentLoaded", () => {
             } else {
                 const pizzaDescription = button.parentNode.querySelector('p').innerText;
                 const cartItem = document.createElement('div');
-                cartItem.innerHTML = `<p data-name="${pizzaName}"><span class="quantity">1</span>x ${pizzaName}</p><button class="button remove">Remove</button>`;
+                cartItem.innerHTML = `<p data-name="${pizzaName}"><span class="quantity">1</span>x ${pizzaName}</p><button class="button remove">Remove</button> <br><br> <hr>`;
                 document.querySelector('.shopping-cart').appendChild(cartItem);
 
                 const removeButton = cartItem.querySelector('.remove');
