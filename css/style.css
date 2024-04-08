@@ -46,6 +46,26 @@ body {
     display: flex;
 }
 
+.footer {
+    width: 100%;
+    background-color: #c4c4c4;
+}
+
+.next {
+    position: absolute;
+    bottom: 2rem;
+    right: 2rem;
+    padding: 0.4rem;
+    
+}
+
+.back {
+    position: absolute;
+    bottom: 2rem; /* Adjust to position the button in the opposite corner vertically */
+    left: 2rem; /* Adjust to position the button in the opposite corner horizontally */
+    padding: 0.4rem;
+}
+
 
 /* Responsive Layout */
 @media screen and (max-width: 768px) {
