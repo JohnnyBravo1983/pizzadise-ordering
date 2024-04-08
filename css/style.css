@@ -44,6 +44,7 @@ body {
 
 .flex-container {
     display: flex;
+
 }
 
 
@@ -60,5 +61,6 @@ body {
 }
 
 @media screen and (min-width: 1025px) {
+
 
 }
