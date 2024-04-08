@@ -1,27 +1,34 @@
-document.addEventListener("DOMContentLoaded", function() {
-    // Get all the select buttons
-    var selectButtons = document.querySelectorAll('.individual-pizza .button');
+document.addEventListener("DOMContentLoaded", () => {
+    const selectButtons = document.querySelectorAll('.individual-pizza .button');
 
-    // Add event listener to each select button
-    selectButtons.forEach(function(button) {
-        button.addEventListener('click', function() {
-            // Get the pizza details
-            var pizzaName = this.parentNode.querySelector('h3').innerText;
-            var pizzaDescription = this.parentNode.querySelector('p').innerText;
+    selectButtons.forEach(button => {
+        button.addEventListener('click', () => {
+            const pizzaName = button.parentNode.querySelector('h3').innerText;
+            const existingCartItem = document.querySelector(`.shopping-cart p[data-name="${pizzaName}"]`);
 
-            // Create a new cart item element
-            var cartItem = document.createElement('div');
-            cartItem.innerHTML = '<p>1x ' + pizzaName + '</p><button class="button remove">Remove</button>';
+            if (existingCartItem) {
+                const quantityElement = existingCartItem.querySelector('.quantity');
+                let quantity = parseInt(quantityElement.textContent);
+                quantity++;
+                quantityElement.textContent = quantity;
+            } else {
+                const pizzaDescription = button.parentNode.querySelector('p').innerText;
+                const cartItem = document.createElement('div');
+                cartItem.innerHTML = `<p data-name="${pizzaName}"><span class="quantity">1</span>x ${pizzaName}</p><button class="button remove">Remove</button>`;
+                document.querySelector('.shopping-cart').appendChild(cartItem);
 
-            // Append the cart item to the shopping cart
-            var shoppingCart = document.querySelector('.shopping-cart');
-            shoppingCart.appendChild(cartItem);
-
-            // Add event listener to the remove button of the newly added cart item
-            var removeButton = cartItem.querySelector('.remove');
-            removeButton.addEventListener('click', function() {
-                cartItem.remove();
-            });
+                const removeButton = cartItem.querySelector('.remove');
+                removeButton.addEventListener('click', () => {
+                    const quantityElement = cartItem.querySelector('.quantity');
+                    let quantity = parseInt(quantityElement.textContent);
+                    if (quantity > 1) {
+                        quantity--;
+                        quantityElement.textContent = quantity;
+                    } else {
+                        cartItem.remove();
+                    }
+                });
+            }
         });
     });
 });
