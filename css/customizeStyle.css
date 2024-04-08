@@ -2,24 +2,30 @@
 /* Styling for the main container */
 .container {
     display: grid; /* Use grid layout */
-    grid-template-columns: 1fr 1fr; /* Two columns with equal width */
-    grid-gap: 20%; /* Gap between grid items */
-    margin-top: 50px; /* Add margin at the top */
+    grid-template-columns: 2fr 1fr; /* Two columns with equal width */
+    grid-gap: 5%; /* Gap between grid items */
 }
 
 /* Styling for each box */
-.box {
+#left-box {
+    padding: 20px; /* Add padding inside boxes */
+    box-sizing: border-box; /* Include padding and border in total width and height */
+    position: relative; /* Positioning context for child elements */
+}
+
+#right-box {
     background-color: #FFD873; /* Background color for boxes */
     padding: 20px; /* Add padding inside boxes */
     border: 2px solid black; /* Add border around boxes */
     box-sizing: border-box; /* Include padding and border in total width and height */
     position: relative; /* Positioning context for child elements */
+    margin-top: 50px; /* Add margin at the top */
 }
 
 /* Styling for the toppings section */
 #Toppings {
-    width: 70%; /* Set width for toppings section */    
-    margin-bottom: 20px; /* Add margin at the bottom */
+    width: 50%; /* Set width for toppings section */    
+    margin: 10% auto; /* Setter topp- og bunnmargin til 10% og venstre/høyre margin til auto for å sentrere horisontalt */
 }
 
 .toppings-dropdown {
@@ -43,18 +49,17 @@
 /* Styling for the allergies section */
 #allergies-container {
     display: flex; /* Use flexbox layout */
+    justify-content: center; /* Sentrerer horisontalt */
     align-items: center; /* Align items vertically */
     margin-top: 10%;
+    
 }
 
 #allergies {
-    margin-left: 10px; /* Add margin on the left */
+    margin-left: 10px;
+    
 }
 
-
-h2 {
-    margin-top: 10%;
-}
 
 /* Styling for the add button */
 .add-button {
@@ -106,11 +111,13 @@ label, input {
 
 #stylesH {
     text-align: center;
+    
+    font-size: 30px;
     margin-top: 10%;
 }
 
 .pizza-styles {
-    margin-top: 10%;
+    margin-top: 5%;
     display: flex;
     justify-content: center;
     gap: 20px; /* Endre avstanden mellom elementene etter behov */
@@ -147,16 +154,16 @@ label, input {
     left: 0; /* Position from the left */
     height: 25px; /* Set height of the radio button */
     width: 25px; /* Set width of the radio button */
-    background-color: #eee; /* Background color for the radio button */
+    background-color: #aaaaaa; /* Background color for the radio button */
     border-radius: 50%; /* Make the radio button round */
 }
 
 .radio-container:hover input ~ .radio-checkmark {
-    background-color: #ccc; /* Change background color on hover */
+    background-color: #717171; /* Change background color on hover */
 }
 
 .radio-container input:checked ~ .radio-checkmark {
-    background-color: #2196F3; /* Change background color when checked */
+    background-color: #bbbbbb; /* Change background color when checked */
 }
 
 .radio-checkmark:after {
@@ -175,7 +182,7 @@ label, input {
     width: 8px; /* Set width of the checkmark */
     height: 8px; /* Set height of the checkmark */
     border-radius: 50%; /* Make the checkmark round */
-    background: white; /* Background color of the checkmark */
+    background: rgb(24, 23, 23); /* Background color of the checkmark */
 }
 
 .radio-container img {
@@ -188,12 +195,12 @@ label, input {
 }
 #sizeH {
     text-align: center;
-    margin-top: 10%;
-    margin-left: -5%; /* Juster venstre marg til ønsket verdi */
+    font-size: 30px;
 }
 .pizza-size {
     display: flex;
-    margin-top: 10%;
+    margin-top: 5%;
+    margin-left: 5%;
     justify-content: center; /* Sentrerer innholdet horisontalt */
     align-items: center; /* Sentrerer innholdet vertikalt */
 }
@@ -202,11 +209,11 @@ label, input {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    height: 50px;
-    width: 50px;
+    height: 70px;
+    width: 70px;
     border: 6px solid #707070;
     position: relative;
-    margin-right: 50px; /* Legg til ønsket mellomrom mellom hvert radioelement */
+    margin-right: 70px; /* Legg til ønsket mellomrom mellom hvert radioelement */
     border-radius: 100px;
     cursor: pointer;
 }
@@ -252,25 +259,52 @@ label, input {
     color: #fff; /* Endre farge på ikonet */
 }
 
-
-h3 {
-    text-align: center;
-    margin-top: 10%;
-}
-
-.pizza-choose {
-    width: 50%;
-    height: auto;
-    background-color: #e6e6e6; 
-    border-radius: 10px;
-    padding-left: 10px; 
-
-}
-
 .reset-button {
-    background-color: #e6e6e6;
-    border-color: #000000;
-    width: 50%;
-    margin-top: 10px; /* Legg til litt toppmarg for å skille knappen fra teksten */
-    margin-left: 20%;
+    display: block;
+    width: 150px; /* Sett ønsket bredde */
+    height: 40px; /* Sett ønsket høyde */
+    margin: 5% auto 0;
+    background-color: #e6e6e6; /* Bakgrunnsfarge */
+    color: #333; /* Tekstfarge */
+    border: 1px solid #000000; /* Kantlinje */
+    border-radius: 20px; /* Runde hjørner */
+    cursor: pointer; /* Endre musepeker til håndpeker ved hover */
+    transition: background-color 0.3s; /* Glatt overgang for bakgrunnsfargeendring */
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2); /* Legg til en liten skyggeeffekt */
+}
+
+.reset-button:hover {
+    background-color: #d9d9d9; /* Endre bakgrunnsfarge ved hover */
+}
+
+h2 {
+    margin-top: 10%;
+    text-align: center;
+    font-size: 30px;
+}
+
+.addPizza-button {
+    display: block;
+    width: 150px; /* Sett ønsket bredde */
+    height: 40px; /* Sett ønsket høyde */
+    margin: 20px auto 0;
+    background-color: #e6e6e6; /* Bakgrunnsfarge */
+    border: 1px solid #000000; /* Kantlinje */
+    border-radius: 20px; /* Runde hjørner */
+    color: #333; /* Tekstfarge */
+    cursor: pointer; /* Endre musepeker til håndpeker ved hover */
+    transition: background-color 0.3s; /* Glatt overgang for bakgrunnsfargeendring */
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2); /* Legg til en liten skyggeeffekt */
+}
+
+.addPizza-button:hover {
+    background-color: #d9d9d9; /* Endre bakgrunnsfarge ved hover */
+}
+
+.selectedPizza {
+    background-color: #D6D6D6;
+    width: 70%;
+    height: 30%;
+    margin: 0 auto; /* Sentrerer diven horisontalt */
+
 }
