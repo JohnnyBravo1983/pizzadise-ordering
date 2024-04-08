@@ -1,4 +1,4 @@
-.history-header {
+.header {
     display: flex; /* Use flexbox for layout */
     justify-content: space-between; /* Space evenly between elements */
     align-items: center; /* Center items vertically */
