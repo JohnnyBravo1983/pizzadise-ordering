@@ -66,7 +66,7 @@ body {
     flex-wrap: wrap; /* Allow items to wrap to the next line */
 }
 
-.AboutUsbox, .OpeningHoursbox {
+.AboutUsbox, .ContactUsbox, .OpeningHoursBox {
 
     border: 3px solid #ccc;
     padding: 20px;
@@ -83,7 +83,7 @@ body {
 }
 
 @media (max-width: 768px) {
-    .AboutUsbox, .ContactUsbox {
+    .AboutUsbox, .ContactUsbox, .OpeningHoursBox {
         width: 100%; /* Set width to 100% on smaller screens to make them stack */
         margin-right: 0; /* Remove right margin on smaller screens */
         
@@ -93,10 +93,9 @@ body {
 .ContactUsbox {
     border: 3px solid #ccc;
     padding: 20px;
-    margin-bottom: 20px;
+    margin: 0 10px 20px 0;
     border-radius: 10px;
     position: relative;
-    width: calc(50% - 20px); /* Set width to half minus padding and border */
 }
 
 /* Dropdown button */
@@ -149,7 +148,6 @@ body {
  background-color: #ff710cb9; /* Set background color to blue */
  border: 3px solid #ccc; /* Set border width to 1px */
  padding: 2%; /* Use percentage for padding */
- width: calc(100% - 35px); /* Set width to half minus padding and border */
  margin: 2% auto; /* Use percentage for margin */
  border-radius: 10px; /* Adjust border radius as desired */
  transition: border-color 0.3s, background-color 0.3s; /* Add transition for border and background color */
