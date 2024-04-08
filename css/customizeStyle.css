@@ -20,6 +20,8 @@
     box-sizing: border-box; /* Include padding and border in total width and height */
     position: relative; /* Positioning context for child elements */
     margin-top: 50px; /* Add margin at the top */
+    overflow-y: auto;
+    max-height: 700px; /* Du kan justere denne verdien etter behov */
 }
 
 /* Styling for the toppings section */
@@ -307,4 +309,12 @@ h2 {
     height: 30%;
     margin: 0 auto; /* Sentrerer diven horisontalt */
 
+}
+
+.dropdown-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px; /* Gir litt plass mellom dropdown-menyen og delete-knappen */
+    margin-top: 5%;
 }
