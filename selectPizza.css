@@ -24,11 +24,6 @@
     background-color: #969696; /* Change background color on hover */
 }
 
-.flex-container {
-    display: flex;
-    justify-content: center; /* Center the flex items horizontally */
-}
-
 .pizza-container {
     display: grid;
     grid-template-columns: auto auto auto auto;

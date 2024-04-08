@@ -41,3 +41,7 @@ body {
 .top-nav a:hover {
     background-color: #969696; /* Change background color on hover */
 }
+
+.flex-container {
+    display: flex;
+}
