@@ -1,0 +1,62 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #fcf0d1;
+    margin: 0;
+    padding: 5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+  }
+  
+  .reservation-container {
+    background-color: #ff710c86;
+    padding: 7%;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    text-align: center;
+  }
+  
+  .reservation-container h2 {
+    color: #ffffff; /* Adjust the color to match your design */
+  }
+  
+  .reservation-container p {
+    color: #333333; /* Adjust the color to match your design */
+  }
+  
+  .form-row {
+    margin-bottom: 10px;
+  }
+  
+  input[type="text"],
+  input[type="tel"],
+  input[type="number"],
+  input[type="date"],
+  input[type="time"] 
+    select { /* Add select to the existing rule */
+        width: 45%; /* Half width minus a bit for margin */
+        padding: 3.5%;
+        margin: 2.5% 2.5%; /* Half of the remaining space on each side */
+        border-radius: 5px;
+        border: 1px solid #cccccc;
+      }
+  
+  .form-actions {
+    margin-top: 20px;
+  }
+  
+  button {
+    padding: 3% 5%;
+    border: none;
+    border-radius: 5px;
+    background-color: #ffffff; /* Adjust the color to match your design */
+    color: rgb(0, 0, 0);
+    margin-right: 10px;
+    cursor: pointer;
+  }
+  
+  button:hover {
+    opacity: 0.9;
+  }
+  
