@@ -50,10 +50,12 @@
         </div>
       </div>
 
-    <div class="form-row">
-      <input type="date" id="date" name="date">
-      <input type="time" id="time" name="time">
-    </div>
+      <div class="form-row">
+        <input type="date" id="date" name="date">
+        <select id="time-slots" name="time">
+          
+        </select>
+      </div>
     
     <div class="form-row">
       <input type="number" id="party-size" name="party_size" placeholder="Party Size" min="1">
@@ -65,6 +67,27 @@
     </div>
   </form>
 </div>
+
+<script>
+  // Assuming the restaurant is open from 10:00 to 22:00, with 30-minute time slots
+  window.onload = function() {
+    const timeSlotsSelect = document.getElementById('time-slots');
+    const openingTime = 10; // 10:00 AM
+    const closingTime = 22; // 10:00 PM
+    const slotInterval = 30; // 30 minutes
+
+    for (let hour = openingTime; hour < closingTime; hour++) {
+      for (let minutes = 0; minutes < 60; minutes += slotInterval) {
+        let timeValue = `${hour.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}`;
+        let timeOption = document.createElement('option');
+        timeOption.value = timeValue;
+        timeOption.textContent = timeValue;
+        timeSlotsSelect.appendChild(timeOption);
+      }
+    }
+  };
+</script>
+
 
 </body>
 </html>
