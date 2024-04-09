@@ -13,14 +13,6 @@ sizeInputs.forEach((input) => {
     });
 });
 
-const styleInputs = document.querySelectorAll('input[name="pizza-style"]');
-styleInputs.forEach((input) => {
-    input.addEventListener('change', (event) => {
-        const paragraph = document.getElementById('pizzaStyle');
-        paragraph.textContent = `Pizza style: ${event.target.value}`;
-    });
-});
-
 
 document.querySelector('.add-button').addEventListener('click', function() {
     const toppingsContainer = document.getElementById('Toppings');
