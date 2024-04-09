@@ -57,6 +57,15 @@ body {
     bottom: 2rem;
     right: 2rem;
     padding: 0.4rem;
+
+    color: #000000; /* Set text color for navigation links */
+    text-decoration: none; /* Remove underline from links */
+    padding: 5px 15px; /* Add padding to the links */
+    border-radius: 30px; /* Add border radius to create rounded buttons */
+    background-color: #ffffff; /* Background color for navigation links */
+    border: solid; /* Add border to the links */
+    font-weight: bold; /* Set font weight to bold */
+    font-size: 25px; /* Set font size */
     
 }
 
@@ -65,6 +74,15 @@ body {
     bottom: 2rem; /* Adjust to position the button in the opposite corner vertically */
     left: 2rem; /* Adjust to position the button in the opposite corner horizontally */
     padding: 0.4rem;
+
+    color: #000000; /* Set text color for navigation links */
+    text-decoration: none; /* Remove underline from links */
+    padding: 5px 15px; /* Add padding to the links */
+    border-radius: 30px; /* Add border radius to create rounded buttons */
+    background-color: #ffffff; /* Background color for navigation links */
+    border: solid; /* Add border to the links */
+    font-weight: bold; /* Set font weight to bold */
+    font-size: 25px; /* Set font size */
 }
 
 
