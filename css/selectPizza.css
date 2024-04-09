@@ -16,12 +16,12 @@
     padding: 0.5em 1em; /* Adjust padding for better spacing */
     font-size: 14px; /* Adjust font size for smaller screens */
     border-radius: 30px; /* Add border radius to create rounded buttons */
-    background-color: #ffffff; /* Background color for navigation links */
+    background-color: #b1b1b1; /* Background color for navigation links */
     border: solid 2px; /* Add border to the links */
 }
 
 .pizza-nav a:hover {
-    background-color: #969696; /* Change background color on hover */
+    background-color: #8a8a8a; /* Change background color on hover */
 }
 
 .pizza-nav button {
@@ -40,7 +40,7 @@
     display: inline-block;
     margin: 10px;
     padding: 10px;
-    background-color: #e6e6e6;
+    background-color: #f0eeee;
 }
 
 .individual-pizza img {
