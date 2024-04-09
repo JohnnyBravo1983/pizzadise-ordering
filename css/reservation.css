@@ -1,22 +1,36 @@
 body {
-    font-family: Arial, sans-serif;
-    font-size: 100%;
-    background-color: #fcf0d1;
-    margin: 0;
-    padding: 5;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100vh;
-  }
+  font-family: Arial, sans-serif;
+  font-size: 100%;
+  background-color: #fcf0d1;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column; /* Stack children vertically */
+}
+
+.reservation-header {
+  display: flex; /* Use flexbox for layout */
+  justify-content: space-between; /* Space evenly between elements */
+  align-items: center; /* Center items vertically */
+  background-color: #FFD873; /* Background color for the header */
+  padding: 1% 5%; /* Adjust padding as needed */
+  /* You may want to set a specific height for the header */
+}
   
-  .reservation-container {
-    background-color: #ff710c86;
-    padding: 7%;
-    border-radius: 10px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-    text-align: center;
-  }
+.reservation-container {
+  background-color: #ff710c86;
+  padding: 2% 5%; /* Adjust padding for larger content area */
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  margin: 2% auto; /* Add margin to the top for spacing and center horizontally */
+  width: 80%; /* Adjust the width as needed */
+  max-width: 800px; /* And a max-width to ensure it doesn't get too wide */
+  flex-grow: 1; /* Grow to fill the space */
+  display: flex; /* Use flex to control the inner form layout */
+  flex-direction: column; /* Stack children vertically */
+  justify-content: center; /* Center content vertically within the container */
+}
   
   .reservation-container h2 {
     color: #ffffff; /* Adjust the color to match your design */
