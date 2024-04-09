@@ -1,0 +1,70 @@
+body { 
+    background-color: #FFF6E0;
+}
+
+/* Styling for the header section */
+.main-header {
+    display: flex; /* Use flexbox for layout */
+    justify-content: space-between; /* Space evenly between elements */
+    align-items: center; /* Center items vertically */
+    background-color: #FFD873; /* Background color for the header */
+}
+
+/* Styling for the logo */
+.logo img {
+    max-width: 100px; /* Limit maximum width of the logo */
+}
+
+/* Styling for the top navigation */
+.top-nav ul {
+    list-style-type: none; /* Remove default list styles */
+    margin: 0; /* Remove default margin */
+    padding: 20px; /* Add padding around the navigation */
+}
+
+.top-nav ul li {
+    display: inline; /* Display list items inline */
+    margin-right: 30px; /* Add margin between list items */
+}
+
+.top-nav a {
+    color: #000000; /* Set text color for navigation links */
+    text-decoration: none; /* Remove underline from links */
+    padding: 5px 15px; /* Add padding to the links */
+    border-radius: 30px; /* Add border radius to create rounded buttons */
+    background-color: #ffffff; /* Background color for navigation links */
+    border: solid; /* Add border to the links */
+    font-weight: bold; /* Set font weight to bold */
+    font-size: 25px; /* Set font size */
+}
+
+.top-nav a:hover {
+    background-color: #969696; /* Change background color on hover */
+}
+
+.flex-container {
+    display: flex;
+
+}
+
+.footer {
+    width: 100%;
+    background-color: #c4c4c4;
+}
+
+.next {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    padding: 0.4rem;
+
+    color: #000000; /* Set text color for navigation links */
+    text-decoration: none; /* Remove underline from links */
+    padding: 5px 15px; /* Add padding to the links */
+    border-radius: 30px; /* Add border radius to create rounded buttons */
+    background-color: #ffffff; /* Background color for navigation links */
+    border: solid; /* Add border to the links */
+    font-weight: bold; /* Set font weight to bold */
+    font-size: 25px; /* Set font size */
+    
+}
