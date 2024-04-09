@@ -44,4 +44,61 @@ body {
 
 .flex-container {
     display: flex;
+
+}
+
+.footer {
+    width: 100%;
+    background-color: #c4c4c4;
+}
+
+.next {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    padding: 0.4rem;
+
+    color: #000000; /* Set text color for navigation links */
+    text-decoration: none; /* Remove underline from links */
+    padding: 5px 15px; /* Add padding to the links */
+    border-radius: 30px; /* Add border radius to create rounded buttons */
+    background-color: #ffffff; /* Background color for navigation links */
+    border: solid; /* Add border to the links */
+    font-weight: bold; /* Set font weight to bold */
+    font-size: 25px; /* Set font size */
+    
+}
+
+.back {
+    position: fixed;
+    bottom: 2rem; /* Adjust to position the button in the opposite corner vertically */
+    left: 2rem; /* Adjust to position the button in the opposite corner horizontally */
+    padding: 0.4rem;
+
+    color: #000000; /* Set text color for navigation links */
+    text-decoration: none; /* Remove underline from links */
+    padding: 5px 15px; /* Add padding to the links */
+    border-radius: 30px; /* Add border radius to create rounded buttons */
+    background-color: #ffffff; /* Background color for navigation links */
+    border: solid; /* Add border to the links */
+    font-weight: bold; /* Set font weight to bold */
+    font-size: 25px; /* Set font size */
+}
+
+
+/* Responsive Layout */
+@media screen and (max-width: 768px) {
+
+
+}
+
+@media screen and (min-width: 769px) and (max-width: 1024px) {
+
+
+
+}
+
+@media screen and (min-width: 1025px) {
+
+
 }

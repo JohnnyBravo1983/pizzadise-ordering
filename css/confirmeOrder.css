@@ -1,0 +1,39 @@
+.confirmation {
+    padding: 1%;
+}
+
+.pizza table {
+    width: 100%;
+}
+
+.pizza th {
+
+    padding: 1%;
+    text-align: left;
+
+}
+
+.pizza tr {
+    width: 100%;
+}
+
+.pizza td {
+    padding-left: 1%;
+
+}
+
+.accessories p {
+    padding-left: 1%;
+}
+
+.delivery p {
+    padding-left: 1%;
+}
+
+.reservation p {
+    padding-left: 1%;
+}
+
+.payment p {
+    padding-left: 1%;
+}
