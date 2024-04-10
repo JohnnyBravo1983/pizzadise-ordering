@@ -1,0 +1,84 @@
+h1 {
+    text-align: center;
+    margin-top: 5%;
+    font-size: 64px;
+    font-family: 'Times New Roman', Times, serif;
+}
+.logOut {
+    display: block;
+  margin: 0 auto;
+  color: #000000; /* Set text color for navigation links */
+    text-decoration: none; /* Remove underline from links */
+    padding: 10px 45px; /* Add padding to the links */
+    border-radius: 30px; /* Add border radius to create rounded buttons */
+    background-color: #ffffff; /* Background color for navigation links */
+    border: solid; /* Add border to the links */
+    font-weight: bold; /* Set font weight to bold */
+    font-size: 25px; /* Set font size */
+}
+
+.inputs {
+    margin-top: 7%;
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Sentrerer input-feltene horisontalt */
+}
+
+#labelF {
+    float: left;
+    text-align: left;
+    
+}
+
+.inputs input {
+    width: 25%;
+    margin-top: 5px;
+    height: 30px;
+    border-style: solid;
+}
+
+.coupons {
+    display: flex;
+    justify-content: center;
+    
+}
+.couponH {
+    font-size: 54px;
+}
+
+.couponBox {
+    text-align: center;
+    margin-top: 50px;
+}
+
+.marker {
+    position: absolute;
+    height: 100%;
+    width: 2px;
+    background-color: #000;
+}
+
+.progressBar {
+    position: relative;
+    width: 300px;
+    height: 20px;
+    background-color: #f0f0f0;
+    border-radius: 10px;
+    margin: 20px auto;
+}
+
+.progress {
+    position: absolute;
+    height: 100%;
+    background-color: #4caf50;
+    border-radius: 10px;
+    transition: width 0.3s ease;
+}
+
+
+
+
+
+
+
+
