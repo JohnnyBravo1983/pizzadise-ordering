@@ -8,7 +8,7 @@ class StoreConfirmationView {
       const pizzaName = document.querySelector('.pizza-name');
       const customize = document.querySelector('.customize');
       const price = document.querySelector('.price');
-      const accessoryDescription = document.querySelector('.accessory-description');
+      const accessoryDescription = document.querySelector('.accessory');
       const deliveryOption = document.querySelector('.delivery-option');
       const reservationDetails = document.querySelector('.reservation-details');
       const paymentMethod = document.querySelector('.payment-method');

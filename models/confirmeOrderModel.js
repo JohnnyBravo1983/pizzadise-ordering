@@ -16,7 +16,7 @@ class StoreConfirmationModel {
         deliveryOption: "Dine-in",
         reservationDetails: "Table 1 reserved, 4 people, Revetalgata 2, 4. april, time 20.23",
         paymentMethod: "Vipps",
-        totalPrice: "600"
+        totalPrice: "150"
       };
     }
   }
