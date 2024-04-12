@@ -1,9 +1,9 @@
 class StoreLocationModel {
     constructor() {
         this.locations = [
-            { value: 'volvo', name: 'Stolenbergs gate 6' },
-            { value: 'saab', name: 'Strandprominaden 3' },
-            { value: 'mercedes', name: 'Revetalgata 2' }
+            { value: 'Stolenbergs', name: 'Stolenbergs gate 6' },
+            { value: 'Strandprominaden', name: 'Strandprominaden 3' },
+            { value: 'Revetalgata', name: 'Revetalgata 2' }
         ];
     }
 
