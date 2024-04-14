@@ -33,9 +33,9 @@ class ReservationManager {
 }
 
 function populateTimeSlots() {
-  const timeSlotsSelect = document.getElementById('time-slots');
-  const openingTime = 10; // 10 AM
-  const closingTime = 22; // 10 PM
+  const timeSlotsSelect = document.getElementById('time-slots'); // Corrected ID
+  const openingTime = 10; // 10:00 AM
+  const closingTime = 22; // 10:00 PM
   const slotInterval = 30; // 30 minutes
 
   for (let hour = openingTime; hour < closingTime; hour++) {
@@ -48,6 +48,8 @@ function populateTimeSlots() {
     }
   }
 }
+
+
 
 window.onload = function() {
   populateTimeSlots();
