@@ -42,3 +42,4 @@ const contactData = {
         alert('Failed to submit form. Please try again later.');
     }
 });
+
