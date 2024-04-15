@@ -1,0 +1,320 @@
+
+/* Styling for the main container */
+.container {
+    display: grid; /* Use grid layout */
+    grid-template-columns: 2fr 1fr; /* Two columns with equal width */
+    grid-gap: 5%; /* Gap between grid items */
+}
+
+/* Styling for each box */
+#left-box {
+    padding: 20px; /* Add padding inside boxes */
+    box-sizing: border-box; /* Include padding and border in total width and height */
+    position: relative; /* Positioning context for child elements */
+}
+
+#right-box {
+    background-color: #FFD873; /* Background color for boxes */
+    padding: 20px; /* Add padding inside boxes */
+    border: 2px solid black; /* Add border around boxes */
+    box-sizing: border-box; /* Include padding and border in total width and height */
+    position: relative; /* Positioning context for child elements */
+    margin-top: 50px; /* Add margin at the top */
+    overflow-y: auto;
+    max-height: 700px; /* Du kan justere denne verdien etter behov */
+}
+
+/* Styling for the toppings section */
+#Toppings {
+    width: 50%; /* Set width for toppings section */    
+    margin: 10% auto; /* Setter topp- og bunnmargin til 10% og venstre/høyre margin til auto for å sentrere horisontalt */
+}
+
+.toppings-dropdown {
+    width: 100%; /* Angi ønsket bredde */
+    padding: 10px; /* Legg til padding for å gi litt plass rundt tekst */
+    border: 1px solid #ccc; /* Legg til en tynn kantlinje */
+    background-color: #e6e6e6; /* Bakgrunnsfarge */
+    color: #333; /* Tekstfarge */
+    border-radius: 5px; /* Avrundede hjørner */
+}
+
+.toppings-dropdown:hover,
+.toppings-dropdown:focus {
+    background-color: #d9d9d9; /* Endre bakgrunnsfarge ved hover eller fokus */
+}
+
+.toppings-dropdown option {
+    padding: 10px; /* Legg til padding for å gi litt plass rundt tekst */
+}
+
+/* Styling for the allergies section */
+#allergies-container {
+    display: flex; /* Use flexbox layout */
+    justify-content: center; /* Sentrerer horisontalt */
+    align-items: center; /* Align items vertically */
+    margin-top: 10%;
+    
+}
+
+#allergies {
+    margin-left: 10px;
+    
+}
+
+
+/* Styling for the add button */
+.add-button {
+    background: none; /* Transparent background */
+    border: none; /* No border */
+    font-size: 16px; /* Set font size */
+    cursor: pointer; /* Show pointer cursor on hover */
+    color: blue; /* Text color */
+    float: right; /* Float the button to the right */
+}
+
+/* Styling for the left box */
+#left-box {
+    grid-column: 1; /* Position in the first column */
+    grid-row: 1; /* Position in the first row */
+    width: 100%; /* Set width to 100% */
+}
+
+/* Styling for the right box */
+#right-box {
+    grid-column: 2; /* Position in the second column */
+    grid-row: 1; /* Position in the first row */
+}
+
+/* Styling for labels and inputs */
+label, input {
+    display: block; /* Display as block elements */
+}
+
+/* Styling for pizza images */
+.pizza-image {
+    width: 100px; /* Set width of pizza images */
+    height: 100px; /* Set height of pizza images */
+    margin-right: 10px; /* Add margin on the right */
+}
+
+/* Styling for pizza options */
+.pizza-option {
+    display: inline-flex; /* Use inline flexbox layout */
+    align-items: center; /* Align items vertically */
+    margin-right: 20px; /* Add margin on the right */
+}
+
+/* Styling for pizza option images */
+.pizza-option img {
+    height: 100px; /* Set height of pizza option images */
+    margin-right: 10px; /* Add margin on the right */
+}
+
+#stylesH {
+    text-align: center;
+    
+    font-size: 30px;
+    margin-top: 10%;
+}
+
+.pizza-styles {
+    margin-top: 5%;
+    display: flex;
+    justify-content: center;
+    gap: 20px; /* Endre avstanden mellom elementene etter behov */
+    align-items: center;
+    flex-wrap: wrap; /* Hvis du ønsker å la elementene gå til neste linje når de ikke passer i bredden */
+}
+
+
+/* Radio buttons styling */
+
+.radio-container {
+    display: inline-block; /* Display as inline block */
+    position: relative; /* Positioning context for child elements */
+    padding-left: 35px; /* Add padding on the left */
+    margin-bottom: 12px; /* Add margin at the bottom */
+    cursor: pointer; /* Set cursor to pointer */
+    font-size: 18px; /* Set font size */
+    -webkit-user-select: none; /* Disable text selection */
+    -moz-user-select: none; /* Disable text selection */
+    -ms-user-select: none; /* Disable text selection */
+    user-select: none; /* Disable text selection */
+    
+}
+
+.radio-container input {
+    position: absolute; /* Position absolute */
+    opacity: 0; /* Hide the radio button */
+    cursor: pointer; /* Set cursor to pointer */
+}
+
+.radio-checkmark {
+    position: absolute; /* Position absolute */
+    top: 0; /* Position from the top */
+    left: 0; /* Position from the left */
+    height: 25px; /* Set height of the radio button */
+    width: 25px; /* Set width of the radio button */
+    background-color: #aaaaaa; /* Background color for the radio button */
+    border-radius: 50%; /* Make the radio button round */
+}
+
+.radio-container:hover input ~ .radio-checkmark {
+    background-color: #717171; /* Change background color on hover */
+}
+
+.radio-container input:checked ~ .radio-checkmark {
+    background-color: #bbbbbb; /* Change background color when checked */
+}
+
+.radio-checkmark:after {
+    content: ""; /* Empty content */
+    position: absolute; /* Position absolute */
+    display: none; /* Hide the checkmark by default */
+}
+
+.radio-container input:checked ~ .radio-checkmark:after {
+    display: block; /* Display the checkmark when checked */
+}
+
+.radio-container .radio-checkmark:after {
+    top: 9px; /* Position from the top */
+    left: 9px; /* Position from the left */
+    width: 8px; /* Set width of the checkmark */
+    height: 8px; /* Set height of the checkmark */
+    border-radius: 50%; /* Make the checkmark round */
+    background: rgb(24, 23, 23); /* Background color of the checkmark */
+}
+
+.radio-container img {
+    display: inline-block; /* Display as inline block */
+    width: 50px; /* Set width of the image */
+    height: 50px; /* Set height of the image */
+    vertical-align: middle; /* Align the image vertically */
+    margin-right: 10px; /* Add margin on the right */
+    border-radius: 10px;
+}
+#sizeH {
+    text-align: center;
+    font-size: 30px;
+}
+.pizza-size {
+    display: flex;
+    margin-top: 5%;
+    margin-left: 5%;
+    justify-content: center; /* Sentrerer innholdet horisontalt */
+    align-items: center; /* Sentrerer innholdet vertikalt */
+}
+
+.size-label {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 70px;
+    width: 70px;
+    border: 6px solid #707070;
+    position: relative;
+    margin-right: 70px; /* Legg til ønsket mellomrom mellom hvert radioelement */
+    border-radius: 100px;
+    cursor: pointer;
+}
+
+/* Skjul radioknappen */
+#S, #M, #L {
+    opacity: 0;
+    position: absolute;
+}
+
+/* Vis rektangulær radio-knapp */
+.size-label i {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.size-label span {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+/* Legg til hover-effekt */
+.size-label:hover {
+    background-color: #ccc; /* Endre bakgrunnsfargen ved hover */
+    border-color: #555; /* Endre ramme fargen ved hover */
+}
+
+/* Endre fargen på radioknappen når den er valgt */
+#S:checked + .size-label,
+#M:checked + .size-label,
+#L:checked + .size-label {
+    background-color: #707070; /* Endre bakgrunnsfargen på den markerte radioknappen */
+}
+
+/* Endre farge på ikonet når radioknappen er markert */
+#S:checked + .size-label i,
+#M:checked + .size-label i,
+#L:checked + .size-label i {
+    color: #fff; /* Endre farge på ikonet */
+}
+
+.reset-button {
+    display: block;
+    width: 150px; /* Sett ønsket bredde */
+    height: 40px; /* Sett ønsket høyde */
+    margin: 5% auto 0;
+    background-color: #e6e6e6; /* Bakgrunnsfarge */
+    color: #333; /* Tekstfarge */
+    border: 1px solid #000000; /* Kantlinje */
+    border-radius: 20px; /* Runde hjørner */
+    cursor: pointer; /* Endre musepeker til håndpeker ved hover */
+    transition: background-color 0.3s; /* Glatt overgang for bakgrunnsfargeendring */
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2); /* Legg til en liten skyggeeffekt */
+}
+
+.reset-button:hover {
+    background-color: #d9d9d9; /* Endre bakgrunnsfarge ved hover */
+}
+
+h2 {
+    margin-top: 10%;
+    text-align: center;
+    font-size: 30px;
+}
+
+.addPizza-button {
+    display: block;
+    width: 150px; /* Sett ønsket bredde */
+    height: 40px; /* Sett ønsket høyde */
+    margin: 20px auto 0;
+    background-color: #e6e6e6; /* Bakgrunnsfarge */
+    border: 1px solid #000000; /* Kantlinje */
+    border-radius: 20px; /* Runde hjørner */
+    color: #333; /* Tekstfarge */
+    cursor: pointer; /* Endre musepeker til håndpeker ved hover */
+    transition: background-color 0.3s; /* Glatt overgang for bakgrunnsfargeendring */
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2); /* Legg til en liten skyggeeffekt */
+}
+
+.addPizza-button:hover {
+    background-color: #d9d9d9; /* Endre bakgrunnsfarge ved hover */
+}
+
+.selectedPizza {
+    background-color: #D6D6D6;
+    width: 70%;
+    height: 30%;
+    margin: 0 auto; /* Sentrerer diven horisontalt */
+
+}
+
+.dropdown-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px; /* Gir litt plass mellom dropdown-menyen og delete-knappen */
+    margin-top: 5%;
+}
