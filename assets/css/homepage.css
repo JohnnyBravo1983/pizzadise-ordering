@@ -4,15 +4,25 @@ html, body, ul, li {
 }
 
 /* Set background color for the body */
-body { 
-  background-image: url("../images/Homepizza.png");
-  background-color: #FFF6E0;
-  
-    background-size: cover; /* Cover the entire screen */
-    background-repeat: no-repeat; /* Do not repeat the image */
-    background-attachment: fixed; /* Fix the background during scroll */
-    background-position: center center; /* Center the image in the view at all times */
-  }
+body::before {
+  content: '';
+  position: fixed; /* Fixed position */
+  top: 0;
+  left: 0;
+  right: 0
+;
+bottom: 0;
+z-index: -1; /* Sit behind the content */
+
+background-image: url("../images/Homepizza.png");
+background-color: #FFF6E0;
+background-size: cover;
+background-repeat: no-repeat;
+background-position: center center;
+
+/* Apply the blur effect */
+filter: blur(2px);
+}
   
 
 /* Styling for the header section */
