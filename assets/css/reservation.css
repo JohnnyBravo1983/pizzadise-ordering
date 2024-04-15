@@ -54,7 +54,7 @@ body {
         padding: 3.5%;
         margin: 2.5% 2.5%; /* Half of the remaining space on each side */
         border-radius: 5px;
-        border: 1px solid #cccccc;
+        border: 1px solid #7f7f7f;
       }
   
   .form-actions {
@@ -75,3 +75,4 @@ body {
     opacity: 0.9;
   }
   
+  media queries
