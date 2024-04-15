@@ -1,5 +1,11 @@
 
 const accesoriesController = {
+
+    handleDrinksSelection: function(event) {
+        const selectedDrink = event.target.value;
+        const paragraph = document.getElementById('drink');
+        paragraph.textContent = `Drinks: ${selectedDrink}`;
+    },
    
     handleAddButtonClick: function() {
     const drinksContainer = document.getElementById('Drinks');
@@ -35,19 +41,19 @@ const accesoriesController = {
 
     drinksContainer.appendChild(dropdownWrapper);
 
-    const newParagraph = document.createElement('p');
+  /*  const newParagraph = document.createElement('p');
     newParagraph.id = `drink-${uniqueID}`;
     newParagraph.textContent = "Drinks: ";
-    document.querySelector('.selectedPizza').appendChild(newParagraph);
+    document.querySelector('.selectedPizza').appendChild(newParagraph);  */
 
     newDropdown.addEventListener('change', function(event) {
         const selectedValue = event.target.value;
-        document.getElementById(`topping-${uniqueID}`).textContent = `Toppings: ${selectedValue}`;
+        document.getElementById(`drink-${uniqueID}`).textContent = `Drinks: ${selectedValue}`;
     });
 
     deleteButton.addEventListener('click', function() {
         dropdownWrapper.remove();
-        document.getElementById(`topping-${uniqueID}`).remove();
+    //    document.getElementById(`drink-${uniqueID}`).remove();
     });
     }
 };

@@ -1,6 +1,8 @@
 import { accesoriesController } from '../controllers/accesoriesController.js';
 
 const accesoriesView = {
+    handleDrinksSelection: accesoriesController.handleDrinksSelection,
+
     handleAddButtonClick: accesoriesController.handleAddButtonClick,
 };
 
