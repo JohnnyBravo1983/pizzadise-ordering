@@ -51,9 +51,9 @@
     <div class="dropdown">
         <button class="dropbtn">Our locations</button>
         <div class="dropdown-content">
-            <a href="#">Stoltenbergs gate 6</a>
-            <a href="#">Strandpromenaden 3</a>
-            <a href="#">Revetalgata 2</a>
+            <a href="#" data-location="Stoltenbergs gate 6">Stoltenbergs gate 6 </a>
+            <a href="#" data-location="Strandpromenaden 3">Strandpromenaden 3</a>
+            <a href="#" data-location="Revetalgata 2">Revetalgata 2</a>
         </div>
     </div>
 </div>
@@ -104,7 +104,44 @@
         </div>
     </div>
 </footer>
+<script>
 
+        function displayLocationInfo(location) {
+            // Define the additional information for each location
+            const locationInfo = {
+                "Stoltenbergs gate 6": "PizzaDiseStoltenberg@buisness.no. Phone number: +47 900 00 00",
+                "Strandpromenaden 3": "PizzaDiseStrandpromenaden@buisness.no. Phone number: +47 932 54 00",
+                "Revetalgata 2": "PizzaDiseRevetal@buisness.no. Phone number: +47 997 87 11",
+            };
+
+            // Get the Contact Us box element
+            const contactBox = document.querySelector('.ContactUsbox');
+
+            contactBox.querySelectorAll('p.additional-info').forEach(info => {
+                info.remove();
+            });
+
+            // Create a paragraph element to display the additional information
+            const additionalInfoParagraph = document.createElement('p');
+            additionalInfoParagraph.textContent = locationInfo[location];
+            additionalInfoParagraph.classList.add('additional-info');
+
+            // Append the paragraph element to the Contact Us box
+            contactBox.appendChild(additionalInfoParagraph);
+        }
+
+        // Event listener for dropdown menu items
+        const dropdownItems = document.querySelectorAll('.dropdown-content a');
+        dropdownItems.forEach(item => {
+            item.addEventListener('click', function() {
+                // Get the selected location from the data-location attribute
+                const selectedLocation = this.getAttribute('data-location');
+                
+                // Call the function to display additional information
+                displayLocationInfo(selectedLocation);
+            });
+        });
+    </script>
 <script>
  // Initialize Firebase
  const firebaseConfig = {
