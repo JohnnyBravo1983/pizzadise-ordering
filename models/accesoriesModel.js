@@ -1,1 +1,5 @@
-export { accesoriesMOdel };
+const accesoriesModel = {
+    // Modellfunksjoner her
+};
+
+export { accesoriesModel };

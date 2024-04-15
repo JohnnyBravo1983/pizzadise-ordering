@@ -38,9 +38,9 @@
                     <div class="quantity-container">
                     <label for="quantity-input">Quantity: </label> <input type="number" class="quantity-input"> 
                 </div>
-                    
+                    <div id="Drinks">
                     <form>
-                        <select class="accesories-dropdown">
+                        <select class="accesories-dropdown" id="drink-dropdown">
                             <option value="Cola">Cola</option>
                             <option value="Fanta">Fanta</option>
                             <option value="Sprite">Sprite</option>
@@ -50,6 +50,8 @@
                     </form>
                     <button class="Add-button" id="addDrink">Add new</button>
                 </div>
+                    
+                </div>
                 
                 <h3>Sauce:</h3>
 
@@ -58,7 +60,7 @@
                     <label for="quantity-input">Quantity: </label> <input type="number" class="quantity-input"> 
                 </div>
                     <form>
-                        <select class="accesories-dropdown">
+                        <select class="accesories-dropdown" id="sauce-dropdown">
                             <option value="Garlic">Garlic</option>
                             <option value="Mayo">Mayo</option>
                             <option value="Tomato">Tomato</option>
@@ -75,9 +77,9 @@
             </div>
         </div>
         
-        <script src="models/accesoriesModel.js" async defer></script>
-        <script src="controllers/accesoriesController.js" async defer></script>
-        <script src="views/accesoriesView.js" async defer></script>
+        <script type="module" src="models/accesoriesModel.js"></script>
+        <script type="module" src="controllers/accesoriesController.js"></script>
+        <script type="module" src="views/accesoriesView.js"></script>
 
         <div class="footer">
             <button class="next"><a href="storeLocation.html">Next</a></button>
