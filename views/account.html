@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+
+<html>
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <title>Account</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="../assets/css/accountStyle.css">
+        <link rel="stylesheet" href="../assets/css/style.css">
+    </head>
+    <body>
+        <header class="main-header">
+            <div class="logo">
+                <a href="../index.html">
+                    <img src="../assets/images/Logo.png" alt="Logo">
+                </a>
+            </div>
+            <nav class="top-nav">
+                <ul>
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="aboutus.html">About us</a></li>
+                    <li><a href="account.html">Account</a></li>
+                </ul>
+            </nav>
+        </header>
+        <h1>Account information</h1>
+
+        <button class="logOut" id="logOut">Log out</button>
+
+        <div class="inputs">
+            <label for="full-name" id="labelF">Full Name:</label>
+            <input type="text" id="full-name" name="full-name">
+        
+            <label for="address">Address:</label>
+            <input type="text" id="address" name="address">
+        <br>
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email">
+        
+            <label for="phone">Phone:</label>
+            <input type="tel" id="phone" name="phone">
+        </div>
+
+        <h1 class="couponH">My Coupon Progression</h1>
+        <div class="couponBox">
+            <p>Total points earned: <span id="totalPoints">0</span></p>
+            <div class="progressBar">
+                <div class="progress"></div>
+                <div class="marker" style="left: 20%;"></div>
+                <div class="marker" style="left: 50%;"></div>
+                <div class="marker" style="left: 80%;"></div>
+            </div>
+            
+        </div>
+        
+        
+       
+        
+        <script src="js/customizeFunc.js" async defer></script>
+
+        <div class="footer">
+            <a href="accesories.html" class="next">Next</a>
+            <a href="selectPizza.html" class="back">Back</a>
+        </div>
+    </body>
+</html>

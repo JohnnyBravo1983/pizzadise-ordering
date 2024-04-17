@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+
+<html>
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <title>Accesories</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="../assets/css/accesoriesStyle.css">
+        <link rel="stylesheet" href="../assets/css/style.css">
+        
+    </head>
+    <body>
+        <header class="main-header">
+            <div class="logo">
+                <a href="../index.html">
+                    <img src="../assets/images/Logo.png" alt="Logo">
+                </a>
+            </div>
+            <nav class="top-nav">
+                <ul>
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="aboutus.html">About us</a></li>
+                    <li><a href="account.html">Account</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <div class="container">
+
+            <div class="box" id="left-box">
+                
+                <h3>Drink</h3>
+
+                <div id="Accesories">
+                    <div class="quantity-container">
+                    <label for="quantity-input">Quantity: </label> <input type="number" class="quantity-input"> 
+                </div>
+                    <div id="Drinks">
+                    <form>
+                        <select class="accesories-dropdown" id="drink-dropdown">
+                            <option value="Cola">Cola</option>
+                            <option value="Fanta">Fanta</option>
+                            <option value="Sprite">Sprite</option>
+                            <option value="Burn">Burn</option>
+                            <!-- Legg til flere drink her -->
+                        </select>
+                    </form>
+                    <button class="Add-button" id="addDrink">Add new</button>
+                </div>
+                    
+                </div>
+                
+                <h3>Sauce:</h3>
+
+                <div id="Accesories">
+                    <div class="quantity-container">
+                    <label for="quantity-input">Quantity: </label> <input type="number" class="quantity-input"> 
+                </div>
+                <div id="Sauces">
+                    <form>
+                        <select class="accesories-dropdown" id="sauce-dropdown">
+                            <option value="Garlic">Garlic</option>
+                            <option value="Mayo">Mayo</option>
+                            <option value="Tomato">Tomato</option>
+                            <!-- Legg til flere drink her -->
+                        </select>
+                    </form>
+                    <button class="Add-button" id="addSauce">Add new</button>
+                </div>
+                </div>
+            
+            </div>
+            <div class="box" id="right-box">
+                <h2>Shopping cart</h2>
+              
+            </div>
+        </div>
+        
+        <script type="module" src="models/accesoriesModel.js"></script>
+        <script type="module" src="controllers/accesoriesController.js"></script>
+        <script type="module" src="accesoriesView.js"></script>
+
+        <div class="footer">
+            <a href="storeLocation.html" class="next">Next</a>
+            <a href="customize.html" class="back">Back</a>
+        </div>
+
+
+    </body>
+</html>

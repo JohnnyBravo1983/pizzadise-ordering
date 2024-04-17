@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+
+<html>
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <title>Customize Pizza</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="../assets/css/customizeStyle.css">
+        <link rel="stylesheet" href="../assets/css/style.css">
+    </head>
+    <body>
+        <header class="main-header">
+            <div class="logo">
+                <a href="../index.html">
+                    <img src="../assets/images/Logo.png" alt="Logo">
+                </a>
+            </div>
+            <nav class="top-nav">
+                <ul>
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="aboutus.html">About us</a></li>
+                    <li><a href="account.html">Account</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <div class="container">
+
+            <div class="box" id="left-box">
+
+                <h3 id="sizeH">Pizza size:</h3>
+            <div class="pizza-size">
+                
+                <input type="radio" id="S" name="size" value="small">
+                <label class="size-label" for="S">
+                    <i class="fas fa-square"></i> S
+                </label>
+            
+                <input type="radio" id="M" name="size" value="medium">
+                <label class="size-label" for="M">
+                    <i class="fas fa-square"></i> M
+                </label>
+            
+                <input type="radio" id="L" name="size" value="large">
+                <label class="size-label" for="L">
+                    <i class="fas fa-square"></i> L
+                </label>
+            </div>
+
+            <!--   
+            <h3 id="stylesH">Pizza Styles</h3>
+            <div class="pizza-styles">
+                
+                <label class="radio-container">
+                    <img src="images/american.jpg" alt="American Pizza">
+                    <input type="radio" checked="checked" name="pizza-style" value="American">
+                    <span class="radio-checkmark"></span>
+                    American
+                  </label>
+                  <label class="radio-container">
+                    <img src="images/italian.jpg" alt="Italian Pizza">
+                    <input type="radio" name="pizza-style" value="Italian">
+                    <span class="radio-checkmark"></span>
+                    Italian
+                  </label>
+                  <label class="radio-container">
+                    <img src="images/chicago.jpg" alt="Chicago Pizza">
+                    <input type="radio" name="pizza-style" value="Chicago">
+                    <span class="radio-checkmark"></span>
+                    Chicago
+                  </label>
+            </div>
+            -->
+             
+
+                <div id="Toppings">
+                <button class="add-button">Add</button>
+                <form>
+                    <label for="toppings-dropdown">Toppings:</label>
+                    <select class="toppings-dropdown">
+                        <option value="pepperoni">Pepperoni</option>
+                        <option value="ham">Ham</option>
+                        <option value="mushrooms">Mushrooms</option>
+                        <option value="beef">Beef</option>
+                        <option value="bacon">Bacon</option>
+                        <!-- Legg til flere toppings her -->
+                    </select>
+                </form>
+
+            </div>
+            
+            <div id="allergies-container">
+                <label for="allergies">Allergies:</label>
+                <input type="text" id="allergies">
+            </div>
+            
+            <button class="reset-button">Reset</button>
+            </div>
+            
+            <div class="box" id="right-box">
+                <h2>Pizza details</h2>
+                <div class="selectedPizza" id="selectedPizza">
+                    <p>Pizza 1</p>
+                    <p id="pizzaSize">Pizza Size</p>
+                    <p id="topping">Toppings</p>
+                    <button class="edit-button">Edit</button>
+
+                </div>
+            </div>
+            
+        </div>
+        
+
+        <div class="footer">
+            <a href="accesories.html" class="next">Next</a>
+            <a href="selectPizza.html" class="back">Back</a>
+        </div>
+
+        <script src="../controllers/customizeController.js" type="module"></script>
+        <script src="../views/customizeView.js" type="module"></script>
+        <script src="../models/customizeModel.js" type="module"></script>
+
+
+
+    </body>
+</html>
