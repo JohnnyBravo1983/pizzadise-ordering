@@ -4,6 +4,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const model = new SelectPizzaModel();
     const view = new SelectPizzaView();
 
+    // Oppdater handlekurven med informasjon ved lasting av siden
+    view.updateCartUI(model.cartItems);
+
     // Get all the select buttons for individual pizzas
     const selectButtons = document.querySelectorAll('.individual-pizza .button');
 

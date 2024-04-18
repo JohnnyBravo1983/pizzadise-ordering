@@ -2,6 +2,8 @@ class SelectPizzaView {
     // Constructor to initialize the cartContainer element
     constructor() {
         this.cartContainer = document.querySelector('.shopping-cart-item');
+        // Call the updateCartUI method immediately after creating an instance
+        this.updateCartUI([]);
     }
 
     // Method to update the cart UI based on the cartItems data

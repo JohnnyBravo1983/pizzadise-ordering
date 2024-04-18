@@ -1,7 +1,8 @@
 class SelectPizzaModel {
     // Constructor to initialize the cartItems array
     constructor() {
-        this.cartItems = [];
+        // Initialize cartItems array by retrieving data from Local Storage
+        this.cartItems = JSON.parse(localStorage.getItem('cartItems')) || [];
     }
 
     // Method to add a pizza to the cart
