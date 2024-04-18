@@ -16,6 +16,9 @@ class SelectPizzaModel {
             // If pizza doesn't exist in the cart, add it with a quantity of 1
             this.cartItems.push({ name: pizzaName, quantity: 1 });
         }
+
+        // Saves cart in local storage
+        this.saveCartToLocalStorage();
     }
 
     // Method to remove a pizza from the cart
@@ -35,5 +38,13 @@ class SelectPizzaModel {
                 this.cartItems.splice(index, 1);
             }
         }
+
+        // Saves cart in local storage
+        this.saveCartToLocalStorage();
+    }
+
+    // Method that saves cart in local storage
+    saveCartToLocalStorage() {
+        localStorage.setItem('cartItems', JSON.stringify(this.cartItems));
     }
 }

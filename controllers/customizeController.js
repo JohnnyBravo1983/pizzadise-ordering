@@ -2,71 +2,100 @@
 import { customizeModel } from '../models/customizeModel.js';
 
 const customizeController = {
+    // Metode for å håndtere valg av topping
     handleToppingSelection: function(event) {
         const selectedTopping = event.target.value;
         const paragraph = document.getElementById('topping');
         paragraph.textContent = `Toppings: ${selectedTopping}`;
     },
 
+    // Metode for å håndtere valg av størrelse
     handleSizeSelection: function(event) {
         const selectedSize = event.target.value;
         const paragraph = document.getElementById('pizzaSize');
         paragraph.textContent = `Pizza size: ${selectedSize}`;
     },
 
+    // Metode for å legge til ny topping
     handleAddButtonClick: function() {
         const toppingsContainer = document.getElementById('Toppings');
-    const newDropdown = document.createElement('select');
-    newDropdown.className = 'toppings-dropdown';
-    newDropdown.innerHTML = `
-        <option value="pepperoni">Pepperoni</option>
-        <option value="ham">Ham</option>
-        <option value="mushrooms">Mushrooms</option>
-        <option value="beef">Beef</option>
-        <option value="bacon">Bacon</option>
-        // Legg til flere toppings her
-    `;
-    const uniqueID = `dropdown-${document.querySelectorAll('.toppings-dropdown').length + 1}`;
-    newDropdown.id = uniqueID;
+        const newDropdown = document.createElement('select');
+        newDropdown.className = 'toppings-dropdown';
+        newDropdown.innerHTML = `
+            <option value="pepperoni">Pepperoni</option>
+            <option value="ham">Ham</option>
+            <option value="mushrooms">Mushrooms</option>
+            <option value="beef">Beef</option>
+            <option value="bacon">Bacon</option>
+            // Legg til flere toppings her
+        `;
+        const uniqueID = `dropdown-${document.querySelectorAll('.toppings-dropdown').length + 1}`;
+        newDropdown.id = uniqueID;
 
-    const deleteButton = document.createElement('button');
-    deleteButton.textContent = 'Delete';
-    deleteButton.className = 'delete-button';
+        const deleteButton = document.createElement('button');
+        deleteButton.textContent = 'Delete';
+        deleteButton.className = 'delete-button';
 
-    const dropdownWrapper = document.createElement('div');
-    dropdownWrapper.className = 'dropdown-wrapper';
-    dropdownWrapper.style.display = 'flex'; // Gjør dette for å bruke flexbox
-    dropdownWrapper.style.alignItems = 'center'; // Sentrerer elementene vertikalt
-    dropdownWrapper.style.justifyContent = 'space-between'; // Fordeler plass mellom dropdown og knappen
-    dropdownWrapper.appendChild(newDropdown);
-    dropdownWrapper.appendChild(deleteButton);
+        const dropdownWrapper = document.createElement('div');
+        dropdownWrapper.className = 'dropdown-wrapper';
+        dropdownWrapper.style.display = 'flex'; // Gjør dette for å bruke flexbox
+        dropdownWrapper.style.alignItems = 'center'; // Sentrerer elementene vertikalt
+        dropdownWrapper.style.justifyContent = 'space-between'; // Fordeler plass mellom dropdown og knappen
+        dropdownWrapper.appendChild(newDropdown);
+        dropdownWrapper.appendChild(deleteButton);
 
-    toppingsContainer.appendChild(dropdownWrapper);
+        toppingsContainer.appendChild(dropdownWrapper);
 
-    const newParagraph = document.createElement('p');
-    newParagraph.id = `topping-${uniqueID}`;
-    newParagraph.textContent = "Toppings: ";
-    document.querySelector('.selectedPizza').appendChild(newParagraph);
+        const newParagraph = document.createElement('p');
+        newParagraph.id = `topping-${uniqueID}`;
+        newParagraph.textContent = "Toppings: ";
+        document.querySelector('.selectedPizza').appendChild(newParagraph);
 
-    newDropdown.addEventListener('change', function(event) {
-        const selectedValue = event.target.value;
-        document.getElementById(`topping-${uniqueID}`).textContent = `Toppings: ${selectedValue}`;
-    });
+        newDropdown.addEventListener('change', function(event) {
+            const selectedValue = event.target.value;
+            document.getElementById(`topping-${uniqueID}`).textContent = `Toppings: ${selectedValue}`;
+        });
 
-    deleteButton.addEventListener('click', function() {
-        dropdownWrapper.remove();
-        document.getElementById(`topping-${uniqueID}`).remove();
-    });
+        deleteButton.addEventListener('click', function() {
+            dropdownWrapper.remove();
+            document.getElementById(`topping-${uniqueID}`).remove();
+        });
     },
 
+    // Metode for å legge til en ny pizza
     handleAddPizzaButtonClick: function() {
         // Logikk for å legge til ny pizza
     },
 
+    // Metode for å sette en pizza i redigeringsmodus
     handleEditButtonClick: function(event) {
         // Logikk for å sette en pizza i redigeringsmodus
         const selectedPizzaDiv = event.target.closest('.selectedPizza');
         setEditMode(selectedPizzaDiv);
+    },
+
+    // Oppdaterer visningen basert på dataene fra Local Storage
+    updateViewFromLocalStorage: function(cartItems) {
+        // Finn det elementet der du vil vise pizzaen
+        const selectedPizzaDiv = document.querySelector('.selectedPizza');
+
+        // Tøm innholdet i valgt pizza-diven før du legger til nytt innhold
+        selectedPizzaDiv.innerHTML = '';
+
+        // Loop gjennom hver pizza i handlekurven
+        cartItems.forEach(item => {
+            // Opprett en ny div for hver pizza
+            const pizzaDiv = document.createElement('div');
+
+            // Sett opp innholdet for pizzaen med navn og antall
+            pizzaDiv.innerHTML = `
+                <p>${item.quantity}x ${item.name}</p>
+                <button class="edit-button">Edit</button>
+            `;
+
+            // Legg til pizza-diven i valgt pizza-diven
+            selectedPizzaDiv.appendChild(pizzaDiv);
+        });
     }
 };
 

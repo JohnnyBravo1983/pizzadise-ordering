@@ -5,6 +5,16 @@ import { customizeController } from '../controllers/customizeController.js';
 
 const customizeView = {
     // Visningslogikk her
+// Metode for å hente lagrede data fra Local Storage og oppdatere visningen
+updateFromLocalStorage: function() {
+    const cartItems = JSON.parse(localStorage.getItem('cartItems'));
+    // Sjekk om det er lagrede data i Local Storage
+    if (cartItems && cartItems.length > 0) {
+        // Oppdater visningen med lagrede data
+        customizeController.updateViewFromLocalStorage(cartItems);
+    }
+},
+
     handleToppingSelection: customizeController.handleToppingSelection,
     
     handleSizeSelection: customizeController.handleSizeSelection,
@@ -15,6 +25,8 @@ const customizeView = {
 
     handleEditButtonClick: customizeController.handleEditButtonClick,
 };
+
+customizeView.updateFromLocalStorage();
 
 // Legg til hendelseslyttere til HTML-elementer
 document.querySelector('.toppings-dropdown').addEventListener('change', customizeView.handleToppingSelection);
