@@ -9,16 +9,38 @@ const customizeController = {
         paragraph.textContent = `Toppings: ${selectedTopping}`;
     },
 
-  // Metode for å håndtere valg av størrelse
-  handleSizeSelection: function(event) {
-    const selectedSize = event.target.value;
-    customizeController.updateViewFromLocalStorage(selectedSize); // Oppdater visningen med den valgte størrelsen
-   /* const paragraph = document.getElementById('pizzaSize');
-    paragraph.textContent = `Pizza size: ${selectedSize}`;  */
-},
-    
-    
+    // Metode for å håndtere endring av størrelsen på pizzaen
+    handleSizeSelection: function(event) {
+        const selectedSize = event.target.value; // Hent størrelsen fra verdien av den valgte radio-knappen
+        console.log("sizee: " + selectedSize);
+        
+        // Oppdater størrelsen til den valgte pizzaen
+        const selectedPizzaIndex = event.target.dataset.index;
+        let cartItems = JSON.parse(localStorage.getItem('cartItems'));
 
+        // Sjekk om selectedPizzaIndex er gyldig
+        if (selectedPizzaIndex >= 0 && selectedPizzaIndex < cartItems.length) {
+            cartItems[selectedPizzaIndex].size = selectedSize;
+            
+            // Lagre oppdaterte data til Local Storage
+            localStorage.setItem('cartItems', JSON.stringify(cartItems));
+
+            // Oppdater visningen med den nye størrelsen
+            customizeController.updateViewFromLocalStorage(cartItems, selectedSize);
+        } else {
+            console.error('Invalid selectedPizzaIndex:', selectedPizzaIndex);
+        }
+
+        // Fjern tidligere valgt størrelse
+        const previousSelectedSize = document.querySelector('.size-label.selected');
+        if (previousSelectedSize) {
+            previousSelectedSize.classList.remove('selected');
+        }
+
+        // Marker det valgte størrelsesalternativet med farge
+        event.target.nextElementSibling.classList.add('selected');
+    },
+    
     // Metode for å legge til ny topping
     handleAddButtonClick: function() {
         const toppingsContainer = document.getElementById('Toppings');
@@ -65,71 +87,56 @@ const customizeController = {
         });
     },
 
-    // Metode for å legge til en ny pizza
-    handleAddPizzaButtonClick: function() {
-        // Logikk for å legge til ny pizza
-    },
-
     // Metode for å sette en pizza i redigeringsmodus
-handleEditButtonClick: function(event) {
-    // Finn den valgte pizza-diven
-    const selectedPizzaDiv = event.target.closest('.selectedPizza');
-
-    // Sjekk om pizzaen allerede er i redigeringsmodus
-    if (selectedPizzaDiv.classList.contains('editing-mode')) {
-        // Hvis pizzaen allerede er i redigeringsmodus, avslutt redigeringsmodus
-        selectedPizzaDiv.classList.remove('editing-mode');
-    } else {
-        // Hvis pizzaen ikke er i redigeringsmodus, sett den i redigeringsmodus
-        // Fjern alle andre pizza-diver fra redigeringsmodus
+    handleEditButtonClick: function(event) {
+        const selectedPizzaDiv = event.target.closest('.selectedPizza');
         const allPizzaDivs = document.querySelectorAll('.selectedPizza');
+        
+        // Fjern redigeringsmodus fra alle pizza-diver
         allPizzaDivs.forEach(pizzaDiv => {
             pizzaDiv.classList.remove('editing-mode');
+            pizzaDiv.style.border = 'none'; // Fjern rammen fra alle pizza-diver
         });
 
-        // Legg til redigeringsmodus til den valgte pizza-diven
+        // Legg til redigeringsmodus og visuell indikator på den valgte pizzaen
         selectedPizzaDiv.classList.add('editing-mode');
+        selectedPizzaDiv.style.border = '2px solid blue'; // Endre fargen eller stilen etter behov
+    },
+
+    // Metode for å oppdatere visningen basert på data fra Local Storage
+    updateViewFromLocalStorage: function(cartItems, selectedSize) {
+        // Sjekk om cartItems er et objekt, og konverter det til en array hvis det er tilfelle
+        if (typeof cartItems === 'object' && cartItems !== null && !Array.isArray(cartItems)) {
+            cartItems = [cartItems]; // Konverter objektet til en array med ett element
+        }
+
+        // Sjekk om cartItems er en array før du bruker forEach
+        if (Array.isArray(cartItems)) {
+            // Finn det elementet der du vil vise pizzaen
+            const selectedPizzaDiv = document.querySelector('.selectedPizza');
+
+            // Tøm innholdet i valgt pizza-diven før du legger til nytt innhold
+            selectedPizzaDiv.innerHTML = '';
+
+            // Loop gjennom hver pizza i handlekurven
+            cartItems.forEach(item => {
+                // Opprett en ny div for hver pizza
+                const pizzaDiv = document.createElement('div');
+
+                // Sett opp innholdet for pizzaen med navn og antall
+                pizzaDiv.innerHTML = `
+                    <p>${item.quantity}x ${item.name}</p>
+                    <p>Size: ${selectedSize}</p> <!-- Vis valgt størrelse -->
+                    <button class="edit-button">Edit</button>
+                `;
+
+                // Legg til pizza-diven i valgt pizza-diven
+                selectedPizzaDiv.appendChild(pizzaDiv);
+            });
+        } else {
+            console.error('cartItems is not an array:', cartItems);
+        }
     }
-},
-
-
-updateViewFromLocalStorage: function(cartItems, selectedSize) {
-  // Sjekk om cartItems er et objekt, og konverter det til en array hvis det er tilfelle
-if (typeof cartItems === 'object' && cartItems !== null && !Array.isArray(cartItems)) {
-    cartItems = [cartItems]; // Konverter objektet til en array med ett element
-}
-
-    // Sjekk om cartItems er en array før du bruker forEach
-    if (Array.isArray(cartItems)) {
-        // Finn det elementet der du vil vise pizzaen
-        const selectedPizzaDiv = document.querySelector('.selectedPizza');
-
-        // Tøm innholdet i valgt pizza-diven før du legger til nytt innhold
-        selectedPizzaDiv.innerHTML = '';
-
-        // Loop gjennom hver pizza i handlekurven
-        cartItems.forEach(item => {
-            // Opprett en ny div for hver pizza
-            const pizzaDiv = document.createElement('div');
-
-            // Sett opp innholdet for pizzaen med navn og antall
-            pizzaDiv.innerHTML = `
-                <p>${item.quantity}x ${item.name}</p>
-                <p>Size: ${selectedSize}</p> <!-- Vis valgt størrelse -->
-                <button class="edit-button">Edit</button>
-            `;
-
-            // Legg til pizza-diven i valgt pizza-diven
-            selectedPizzaDiv.appendChild(pizzaDiv);
-        });
-    } else {
-        console.error('cartItems is not an array:', cartItems);
-    }
-}
-
 };
 
 export { customizeController };
-
-
-

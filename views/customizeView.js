@@ -8,7 +8,7 @@ const customizeView = {
         console.log('Type of cartItems:', typeof cartItems);
         console.log('Content of cartItems:', cartItems);
         // Sjekk om det er lagrede data i Local Storage
-        if (cartItems && cartItems.length > 0) {
+        if (cartItems && Array.isArray(cartItems)) {
             // Oppdater visningen med lagrede data
             customizeController.updateViewFromLocalStorage(cartItems, selectedSize);
         }
@@ -30,7 +30,12 @@ customizeView.updateFromLocalStorage();
 
 // Legg til hendelseslyttere til HTML-elementer
 document.querySelector('.toppings-dropdown').addEventListener('change', customizeView.handleToppingSelection);
-document.querySelector('.pizza-size').addEventListener('change', customizeView.handleSizeSelection); // Legg til hendelseslytteren på containeren for størrelsesalternativene
+// Legg til hendelseslyttere til størrelsesalternativene
+document.getElementById('S').addEventListener('change', customizeView.handleSizeSelection);
+document.getElementById('M').addEventListener('change', customizeView.handleSizeSelection);
+document.getElementById('L').addEventListener('change', customizeView.handleSizeSelection);
+
+//document.querySelector('.pizza-size').addEventListener('change', customizeView.handleSizeSelection); // Legg til hendelseslytteren på containeren for størrelsesalternativene
 document.querySelector('.add-button').addEventListener('click', customizeView.handleAddButtonClick);
 // document.querySelector('.addPizza-button').addEventListener('click', customizeView.handleAddPizzaButtonClick);
 document.addEventListener('click', function(event) {
