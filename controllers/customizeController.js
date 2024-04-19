@@ -9,12 +9,15 @@ const customizeController = {
         paragraph.textContent = `Toppings: ${selectedTopping}`;
     },
 
-    // Metode for å håndtere valg av størrelse
-    handleSizeSelection: function(event) {
-        const selectedSize = event.target.value;
-        const paragraph = document.getElementById('pizzaSize');
-        paragraph.textContent = `Pizza size: ${selectedSize}`;
-    },
+  // Metode for å håndtere valg av størrelse
+  handleSizeSelection: function(event) {
+    const selectedSize = event.target.value;
+    customizeController.updateViewFromLocalStorage(selectedSize); // Oppdater visningen med den valgte størrelsen
+   /* const paragraph = document.getElementById('pizzaSize');
+    paragraph.textContent = `Pizza size: ${selectedSize}`;  */
+},
+    
+    
 
     // Metode for å legge til ny topping
     handleAddButtonClick: function() {
@@ -90,8 +93,14 @@ handleEditButtonClick: function(event) {
 },
 
 
-    // Oppdaterer visningen basert på dataene fra Local Storage
-    updateViewFromLocalStorage: function(cartItems) {
+updateViewFromLocalStorage: function(cartItems, selectedSize) {
+  // Sjekk om cartItems er et objekt, og konverter det til en array hvis det er tilfelle
+if (typeof cartItems === 'object' && cartItems !== null && !Array.isArray(cartItems)) {
+    cartItems = [cartItems]; // Konverter objektet til en array med ett element
+}
+
+    // Sjekk om cartItems er en array før du bruker forEach
+    if (Array.isArray(cartItems)) {
         // Finn det elementet der du vil vise pizzaen
         const selectedPizzaDiv = document.querySelector('.selectedPizza');
 
@@ -106,13 +115,21 @@ handleEditButtonClick: function(event) {
             // Sett opp innholdet for pizzaen med navn og antall
             pizzaDiv.innerHTML = `
                 <p>${item.quantity}x ${item.name}</p>
+                <p>Size: ${selectedSize}</p> <!-- Vis valgt størrelse -->
                 <button class="edit-button">Edit</button>
             `;
 
             // Legg til pizza-diven i valgt pizza-diven
             selectedPizzaDiv.appendChild(pizzaDiv);
         });
+    } else {
+        console.error('cartItems is not an array:', cartItems);
     }
+}
+
 };
 
 export { customizeController };
+
+
+
