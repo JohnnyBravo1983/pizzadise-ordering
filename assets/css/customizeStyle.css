@@ -318,3 +318,9 @@ h2 {
     gap: 10px; /* Gir litt plass mellom dropdown-menyen og delete-knappen */
     margin-top: 5%;
 }
+
+.selected {
+    background-color: #FFA07A; /* Legg til ønsket bakgrunnsfarge for den valgte pizzaen */
+}
+
+

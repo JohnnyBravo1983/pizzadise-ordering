@@ -68,11 +68,27 @@ const customizeController = {
     },
 
     // Metode for å sette en pizza i redigeringsmodus
-    handleEditButtonClick: function(event) {
-        // Logikk for å sette en pizza i redigeringsmodus
-        const selectedPizzaDiv = event.target.closest('.selectedPizza');
-        setEditMode(selectedPizzaDiv);
-    },
+handleEditButtonClick: function(event) {
+    // Finn den valgte pizza-diven
+    const selectedPizzaDiv = event.target.closest('.selectedPizza');
+
+    // Sjekk om pizzaen allerede er i redigeringsmodus
+    if (selectedPizzaDiv.classList.contains('editing-mode')) {
+        // Hvis pizzaen allerede er i redigeringsmodus, avslutt redigeringsmodus
+        selectedPizzaDiv.classList.remove('editing-mode');
+    } else {
+        // Hvis pizzaen ikke er i redigeringsmodus, sett den i redigeringsmodus
+        // Fjern alle andre pizza-diver fra redigeringsmodus
+        const allPizzaDivs = document.querySelectorAll('.selectedPizza');
+        allPizzaDivs.forEach(pizzaDiv => {
+            pizzaDiv.classList.remove('editing-mode');
+        });
+
+        // Legg til redigeringsmodus til den valgte pizza-diven
+        selectedPizzaDiv.classList.add('editing-mode');
+    }
+},
+
 
     // Oppdaterer visningen basert på dataene fra Local Storage
     updateViewFromLocalStorage: function(cartItems) {
