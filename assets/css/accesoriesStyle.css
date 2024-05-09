@@ -1,9 +1,8 @@
 /* Styling for the main container */
 .container {
-    display: grid; /* Use grid layout */
-    grid-template-columns: 1fr 1fr; /* Two columns with equal width */
-    grid-gap: 20%; /* Gap between grid items */
-    margin-top: 50px; /* Add margin at the top */
+    display: flex;
+    justify-content: center;
+    margin: 1%;
 }
 
 /* Styling for each box */
@@ -15,9 +14,24 @@
     position: relative; /* Positioning context for child elements */
 }
 #left-box {
-    width: 70%;
+    background-color: #FFD873;
+    padding: 1%;
+    margin: 1%;
+    width: 30%;
+
+    justify-content: center;
+    text-align: center;
     
 }
+
+.shopping-cart {
+    width: 20%;
+    height: 100%; /* Set height to 100% */
+    padding: 1%;
+    margin: 1%;
+    background-color: #FFD873;
+}
+
 .quantity-container {
     display: flex; 
 }
