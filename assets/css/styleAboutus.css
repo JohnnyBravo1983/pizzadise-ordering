@@ -15,6 +15,7 @@ body {
     max-width: 100px; /* Limit maximum width of the logo */
 }
 
+
 /* Styling for the top navigation */
 .top-nav ul {
     list-style-type: none; /* Remove default list styles */
@@ -46,7 +47,7 @@ body {
     box-sizing: border-box;
     margin: 0; 
     padding: 0;
-    font-family: 'Kumbh Sans', sans-serif;
+    
    }
    html,
 body {
@@ -102,11 +103,10 @@ body {
 .dropbtn {
     background-color: #f1f1f1;
     color: black;
-    padding: 10px;
-    font-size: 16px;
+    padding: 6px 41px;
+    font-size: 14px;
     border: none;
     cursor: pointer;
-    border-radius: 5px;
 }
 
 /* Dropdown content (hidden by default) */
@@ -202,7 +202,7 @@ body {
 
 .back-button {
     display: inline-block;
-    padding: 10% 20%;
+    padding: 10% 30%;
     background-color: #fff;
     color: #000000;
     border-radius: 5%;

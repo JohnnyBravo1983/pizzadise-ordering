@@ -14,7 +14,7 @@
     <body>
         <header class="main-header">
             <div class="logo">
-                <a href="homepage.html">
+                <a href="../index.html">
                     <img src="../assets/images/Logo.png" alt="Logo">
                 </a>
             </div>
@@ -37,9 +37,9 @@
                     <div class="quantity-container">
                     <label for="quantity-input">Quantity: </label> <input type="number" class="quantity-input"> 
                 </div>
-                    <button class="addSauce-button">Add</button>
+                    <div id="Drinks">
                     <form>
-                        <select class="drink-dropdown">
+                        <select class="accesories-dropdown" id="drink-dropdown">
                             <option value="Cola">Cola</option>
                             <option value="Fanta">Fanta</option>
                             <option value="Sprite">Sprite</option>
@@ -47,7 +47,9 @@
                             <!-- Legg til flere drink her -->
                         </select>
                     </form>
-                    <button class="Add-Drink">Add</button>
+                    <button class="Add-button" id="addDrink">Add new</button>
+                </div>
+                    
                 </div>
                 
                 <h3>Sauce:</h3>
@@ -56,22 +58,29 @@
                     <div class="quantity-container">
                     <label for="quantity-input">Quantity: </label> <input type="number" class="quantity-input"> 
                 </div>
-                    <button class="add-button">Add</button>
+                <div id="Sauces">
                     <form>
-                        <select class="drink-dropdown">
+                        <select class="accesories-dropdown" id="sauce-dropdown">
                             <option value="Garlic">Garlic</option>
                             <option value="Mayo">Mayo</option>
                             <option value="Tomato">Tomato</option>
                             <!-- Legg til flere drink her -->
                         </select>
                     </form>
-                    <button class="Add-Drink">Add</button>
+                    <button class="Add-button" id="addSauce">Add new</button>
+                </div>
                 </div>
             
-            
+            </div>
+            <div class="box" id="right-box">
+                <h2>Shopping cart</h2>
+              
+            </div>
         </div>
         
-        <script src="" async defer></script>
+        <script type="module" src="models/accesoriesModel.js"></script>
+        <script type="module" src="controllers/accesoriesController.js"></script>
+        <script type="module" src="accesoriesView.js"></script>
 
         <div class="footer">
             <a href="storeLocation.html" class="next">Next</a>

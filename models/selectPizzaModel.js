@@ -1,7 +1,8 @@
 class SelectPizzaModel {
     // Constructor to initialize the cartItems array
     constructor() {
-        this.cartItems = [];
+        // Initialize cartItems array by retrieving data from Local Storage
+        this.cartItems = JSON.parse(localStorage.getItem('cartItems')) || {};
     }
 
     // Method to add a pizza to the cart
@@ -14,9 +15,18 @@ class SelectPizzaModel {
             existingCartItem.quantity++;
         } else {
             // If pizza doesn't exist in the cart, add it with a quantity of 1
-            this.cartItems.push({ name: pizzaName, quantity: 1 });
+            this.cartItems.push({ 
+                name: pizzaName, 
+                quantity: 1,
+                size: '', // Initialize size as blank
+                toppings: [] // Initialize toppings as an empty array
+            });
         }
+    
+        // Saves cart in local storage
+        this.saveCartToLocalStorage();
     }
+    
 
     // Method to remove a pizza from the cart
     removeFromCart(pizzaName) {
@@ -35,5 +45,13 @@ class SelectPizzaModel {
                 this.cartItems.splice(index, 1);
             }
         }
+
+        // Saves cart in local storage
+        this.saveCartToLocalStorage();
+    }
+
+    // Method that saves cart in local storage
+    saveCartToLocalStorage() {
+        localStorage.setItem('cartItems', JSON.stringify(this.cartItems));
     }
 }

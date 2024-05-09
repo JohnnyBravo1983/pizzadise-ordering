@@ -16,7 +16,7 @@
 #right-box {
     background-color: #FFD873; /* Background color for boxes */
     padding: 20px; /* Add padding inside boxes */
-    border: 2px solid black; /* Add border around boxes */
+    /* border: 2px solid black;  Add border around boxes */
     box-sizing: border-box; /* Include padding and border in total width and height */
     position: relative; /* Positioning context for child elements */
     margin-top: 50px; /* Add margin at the top */
@@ -318,3 +318,9 @@ h2 {
     gap: 10px; /* Gir litt plass mellom dropdown-menyen og delete-knappen */
     margin-top: 5%;
 }
+
+.selected {
+    background-color: #FFA07A; /* Legg til ønsket bakgrunnsfarge for den valgte pizzaen */
+}
+
+
