@@ -11,19 +11,25 @@ const customizeView = {
         if (cartItems && Array.isArray(cartItems)) {
             // Oppdater visningen med lagrede data
             customizeController.updateViewFromLocalStorage(cartItems, selectedSize);
+            // Oppdater radio-knappene med riktig datasett
+            const sizeRadios = document.querySelectorAll('.size-radio');
+            sizeRadios.forEach((radio, index) => {
+                radio.dataset.index = index; // Legg til indeksen som en del av datasettet
+            });
         }
     },
     
-
+    handleEditRadioSelection: function(event) {
+        const selectedPizzaIndex = event.target.value;
+        customizeController.setSelectedPizzaIndex(selectedPizzaIndex);
+    },
+    
     handleToppingSelection: customizeController.handleToppingSelection,
 
     handleSizeSelection: customizeController.handleSizeSelection,
 
     handleAddButtonClick: customizeController.handleAddButtonClick,
 
-    handleAddPizzaButtonClick: customizeController.handleAddPizzaButtonClick,
-
-    handleEditButtonClick: customizeController.handleEditButtonClick,
 };
 
 customizeView.updateFromLocalStorage();
@@ -37,10 +43,9 @@ document.getElementById('L').addEventListener('change', customizeView.handleSize
 
 //document.querySelector('.pizza-size').addEventListener('change', customizeView.handleSizeSelection); // Legg til hendelseslytteren på containeren for størrelsesalternativene
 document.querySelector('.add-button').addEventListener('click', customizeView.handleAddButtonClick);
-// document.querySelector('.addPizza-button').addEventListener('click', customizeView.handleAddPizzaButtonClick);
-document.addEventListener('click', function(event) {
-    if (event.target.classList.contains('edit-button')) {
-        customizeView.handleEditButtonClick(event);
+document.addEventListener('change', function(event) {
+    if (event.target.name === 'edit-pizza') {
+        customizeView.handleEditRadioSelection(event);
     }
 });
 

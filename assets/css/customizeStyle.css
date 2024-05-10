@@ -4,16 +4,23 @@
     display: grid; /* Use grid layout */
     grid-template-columns: 2fr 1fr; /* Two columns with equal width */
     grid-gap: 5%; /* Gap between grid items */
+    margin-left: 1%;
+    margin-right: 1%;
 }
 
 /* Styling for each box */
 #left-box {
+    grid-column: 1; /* Position in the first column */
+    grid-row: 1; /* Position in the first row */
+    width: 100%; /* Set width to 100% */
     padding: 20px; /* Add padding inside boxes */
     box-sizing: border-box; /* Include padding and border in total width and height */
     position: relative; /* Positioning context for child elements */
 }
 
 #right-box {
+    grid-column: 2; /* Position in the second column */
+    grid-row: 1; /* Position in the first row */
     background-color: #FFD873; /* Background color for boxes */
     padding: 20px; /* Add padding inside boxes */
     /* border: 2px solid black;  Add border around boxes */
@@ -71,19 +78,6 @@
     cursor: pointer; /* Show pointer cursor on hover */
     color: blue; /* Text color */
     float: right; /* Float the button to the right */
-}
-
-/* Styling for the left box */
-#left-box {
-    grid-column: 1; /* Position in the first column */
-    grid-row: 1; /* Position in the first row */
-    width: 100%; /* Set width to 100% */
-}
-
-/* Styling for the right box */
-#right-box {
-    grid-column: 2; /* Position in the second column */
-    grid-row: 1; /* Position in the first row */
 }
 
 /* Styling for labels and inputs */
@@ -304,10 +298,10 @@ h2 {
 }
 
 .selectedPizza {
-    background-color: #D6D6D6;
-    width: 70%;
-    height: 30%;
-    margin: 0 auto; /* Sentrerer diven horisontalt */
+    width: 50%;
+    height: 50%;
+   /* background-color: #FFA07A;   */
+    
 
 }
 
