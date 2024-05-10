@@ -114,11 +114,11 @@ h2 {
 }
 
 @media screen and (min-width: 769px) and (max-width: 1024px) {
-    .flex-container {
+    .container {
         flex-direction: column; /* Change flex direction to column for smaller screens */
     }
 
-    .pizza-container {
+    .accesories {
         grid-template-columns: repeat(2, 1fr); /* Two columns layout for medium-sized screens */
         width: 98%; /* Set width to 100% */
     }
