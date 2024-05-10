@@ -4,6 +4,7 @@
     display: grid; /* Use grid layout */
     grid-template-columns: 2fr 1fr; /* Two columns with equal width */
     grid-gap: 5%; /* Gap between grid items */
+    
 }
 
 /* Styling for each box */
@@ -16,6 +17,7 @@
 #right-box {
     background-color: #FFD873; /* Background color for boxes */
     padding: 20px; /* Add padding inside boxes */
+    margin: 5%;
     /* border: 2px solid black;  Add border around boxes */
     box-sizing: border-box; /* Include padding and border in total width and height */
     position: relative; /* Positioning context for child elements */
@@ -323,4 +325,46 @@ h2 {
     background-color: #FFA07A; /* Legg til ønsket bakgrunnsfarge for den valgte pizzaen */
 }
 
+
+
+/* Responsive Layout */
+@media screen and (max-width: 768px) {
+    .container {
+        display: flex;
+        flex-direction: column; /* Change flex direction to column for smaller screens */
+    }
+
+    .accesories {
+        width: 98%; /* Set width to 100% */
+        grid-template-columns: repeat(1, 1fr);
+    }
+
+    .shopping-cart {
+        width: 95%;
+    }
+
+}
+
+@media screen and (min-width: 769px) and (max-width: 1024px) {
+    .container {
+        display: flex;
+        flex-direction: column; /* Change flex direction to column for smaller screens */
+    }
+
+    .accesories {
+        grid-template-columns: repeat(2, 1fr); /* Two columns layout for medium-sized screens */
+        width: 98%; /* Set width to 100% */
+    }
+
+}
+
+@media screen and (min-width: 1025px) {
+    .container {
+ 
+    }
+
+    .shopping-cart {
+        
+    }
+}
 
