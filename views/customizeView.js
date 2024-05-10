@@ -1,6 +1,9 @@
 // Importer kontrolleren
 import { customizeController } from '../controllers/customizeController.js';
 
+
+
+
 const customizeView = {
     // Metode for å hente lagrede data fra Local Storage og oppdatere visningen
     updateFromLocalStorage: function(selectedSize) {
