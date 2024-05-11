@@ -7,6 +7,7 @@ class SelectPizzaModel {
 
     // Method to add a pizza to the cart
     addToCart(pizzaName) {
+        
         // Check if the pizza is already in the cart
         const existingCartItem = this.cartItems.find(item => item.name === pizzaName);
         
