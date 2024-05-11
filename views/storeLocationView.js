@@ -1,25 +1,23 @@
-class StoreLocationView {
-    // Constructor to initialize the addressList element
-    constructor() {
-        this.addressList = document.getElementById('address-list');
-    }
+// This file handles the view-related logic for the store location page
 
-    // Method to render store locations as dropdown options
-    renderLocations(locations) {
-        // Clear existing options from the addressList
-        this.addressList.innerHTML = '';
-        
-        // Loop through each location and create an option element for it
-        locations.forEach(location => {
-            // Create a new option element
-            const option = document.createElement('option');
-            
-            // Set the value and text content of the option
-            option.value = location.value;
-            option.textContent = location.name;
-            
-            // Append the option to the addressList
-            this.addressList.appendChild(option);
+const StoreLocationView = {
+    init: function() {
+        // Initialize event listeners or any other setup tasks
+        const dineInRadio = document.getElementById('dewey');
+        const nextButton = document.querySelector('.footer .next');
+
+        dineInRadio.addEventListener('change', function() {
+            // When the "Dine-in" radio button is selected, enable the "Next" button
+            if (dineInRadio.checked) {
+                nextButton.classList.remove('disabled');
+            } else {
+                nextButton.classList.add('disabled');
+            }
         });
     }
-}
+};
+
+// Initialize the view
+document.addEventListener('DOMContentLoaded', function() {
+    StoreLocationView.init();
+});
