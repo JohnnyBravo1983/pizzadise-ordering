@@ -23,8 +23,6 @@ const customizeView = {
         const selectedPizzaIndex = event.target.value;
         customizeController.setSelectedPizzaIndex(selectedPizzaIndex);
     },
-    
-    handleToppingSelection: customizeController.handleToppingSelection,
 
     handleSizeSelection: customizeController.handleSizeSelection,
     
@@ -37,9 +35,7 @@ customizeView.updateFromLocalStorage();
 
 // Legg til hendelseslyttere til HTML-elementer
 document.addEventListener('change', function(event) {
-    if (event.target.classList.contains('toppings-dropdown')) {
-        customizeView.handleToppingSelection(event);
-    } else if (event.target.name === 'size') {
+    if (event.target.name === 'size') {
         customizeView.handleSizeSelection(event);
     } else if (event.target.classList.contains('edit-pizza')) {
         customizeView.handleEditRadioSelection(event);
