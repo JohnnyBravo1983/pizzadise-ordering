@@ -68,6 +68,18 @@
     background-color: #969696; /* Change background color on hover */
 }
 
+.select-pizza-button {
+    padding: 1em 1em; /* Add padding to the links */
+    border-radius: 30px; /* Add border radius to create rounded buttons */
+    background-color: #D9D9D9; /* Background color for navigation links */
+    font-size: 15px; /* Set font size */
+    border: none;
+}
+
+.select-pizza-button:hover {
+    background-color: #969696; /* Change background color on hover */
+}
+
 /* Responsive Layout */
 @media screen and (max-width: 768px) {
     .flex-container {

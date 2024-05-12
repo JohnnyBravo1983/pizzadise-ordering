@@ -40,11 +40,14 @@
 
         <nav class="pizza-nav">
             <ul>
-                <li><button class="button" id="american">American</button></li>
-                <li><button class="button" id="italian">Italian</button></li>
-                <li><button class="button" id="chicago">Chicago</button></li>
-                <li><button class="button" id="gluten-free">Gluten free</button></li>
-                <li><button class="button" id="lactose-free">Lactose free</button></li>
+
+                
+                <li><button class="button" data-category="all">All</button></li>
+                <li><button class="button" data-category="american">American</button></li>
+                <li><button class="button" data-category="italian">Italian</button></li>
+                <li><button class="button" data-category="chicago">Chicago</button></li>
+                <li><button class="button" data-category="gluten-free">Gluten free</button></li>
+                <li><button class="button" data-category="lactose-free">Lactose free</button></li>
             </ul>
         </nav>
 
@@ -60,7 +63,7 @@
 
                     <p>Ham og oregano. Contains: milk, wheat</p>
                     
-                    <button class="button">Select</button>
+                    <button class="select-pizza-button">Select</button>
             
                 </div>
 
@@ -72,7 +75,7 @@
 
                     <p>Pepperoni and oregano. Contains: milk, wheat</p>
                 
-                    <button class="button">Select</button>
+                    <button class="select-pizza-button">Select</button>
 
                 </div>
 
@@ -84,7 +87,7 @@
 
                     <p>Ham, pepperoni and oregano. Contains: milk, wheat</p>
                 
-                    <button class="button">Select</button>
+                    <button class="select-pizza-button">Select</button>
 
                 </div>
 
@@ -96,7 +99,7 @@
 
                     <p>Pepperoni, pineapple and oregano. Contains: milk, wheat</p>
                 
-                    <button class="button">Select</button>
+                    <button class="select-pizza-button">Select</button>
 
                 </div>
 
@@ -108,7 +111,7 @@
 
                     <p>Ham, marinated mushrooms and oregano. Contains: milk, wheat </p>
                 
-                    <button class="button">Select</button>
+                    <button class="select-pizza-button">Select</button>
 
                 </div>
 
@@ -121,7 +124,7 @@
 
                     <p>Marinated beef, paprika and oregano. Contains: milk, wheat</p>
                 
-                    <button class="button">Select</button>
+                    <button class="select-pizza-button">Select</button>
 
                 </div>
 
@@ -133,7 +136,7 @@
 
                     <p>Marinated chicken, corn, leek and red pepper. Contains: milk, wheat, soya </p>
                 
-                    <button class="button">Select</button>
+                    <button class="select-pizza-button">Select</button>
 
                 </div>
 
@@ -145,7 +148,7 @@
 
                     <p>Marinated beef, ham and oregano. Contains: milk, wheat</p>
                 
-                    <button class="button">Select</button>
+                    <button class="select-pizza-button">Select</button>
 
                 </div>
 
@@ -160,7 +163,7 @@
                         cheese mixture. Topped with freshly ground pepper and
                         lime zest. Contains: milk, wheat. Olives may contain olive stones</p>
                 
-                    <button class="button">Select</button>
+                    <button class="select-pizza-button">Select</button>
 
                 </div>
 
@@ -175,7 +178,7 @@
                         tasty vegan aioli. Topped with freshly ground pepper
                         and lime zest. Contains: wheat, mustard. Olives may contain olive stones </p>
                 
-                    <button class="button">Select</button>
+                    <button class="select-pizza-button">Select</button>
 
                 </div>
 
@@ -189,7 +192,7 @@
                         satay sauce and peanuts. Topped with fresh coriander
                         and lime zest. Contains: milk, wheat, soya, peanut </p>
                 
-                    <button class="button">Select</button>
+                    <button class="select-pizza-button">Select</button>
 
                 </div>
 
@@ -202,7 +205,7 @@
                     <p>Taco-seasoned minced meat with salsa, jalapeños, paprika and
                         nachips. Topped with lime zest. Contains: milk, wheat</p>
                 
-                    <button class="button">Select</button>
+                    <button class="select-pizza-button">Select</button>
 
                 </div>
 
@@ -245,12 +248,13 @@
 <br> 
 
 
-
+<script src="../controllers/shoppingCartController.js"></script>
+<script src="../models/shoppingCartModel.js"></script>
+<script src="../views/shoppingCartView.js"></script>
 
 <script src="../models/selectPizzaModel.js"></script>
 <script src="../views/selectPizzaView.js"></script>
 <script src="../controllers/selectPizzaController.js"></script>
-
 
 
 </body>
