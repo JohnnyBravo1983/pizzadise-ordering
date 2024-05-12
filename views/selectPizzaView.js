@@ -1,3 +1,4 @@
+/*
 class SelectPizzaView {
     // Constructor to initialize the cartContainer element
     constructor() {
@@ -38,3 +39,36 @@ class SelectPizzaView {
 
 
 }
+*/
+
+window.showPizza = function(pizza) {
+    const pizzaElement = document.createElement("div");
+    pizzaElement.className = `individual-pizza ${pizza.category}`;
+    
+    const pizzaImage = document.createElement("img");
+    pizzaImage.src = "../assets/images/Pizza-placeholder-img.jpg"; // Placeholder image
+    pizzaImage.alt = "Pizza";
+
+    const pizzaName = document.createElement("h3");
+    pizzaName.textContent = pizza.name;
+
+    const pizzaDescription = document.createElement("p");
+    pizzaDescription.textContent = `${pizza.description}`; // Add description here
+
+    const selectButton = document.createElement("button");
+    selectButton.textContent = "Select";
+    selectButton.classList.add("select-pizza-button"); // Add a class to the button
+    
+
+    // Append all elements to the pizza container
+    pizzaElement.appendChild(pizzaImage);
+    pizzaElement.appendChild(pizzaName);
+    pizzaElement.appendChild(pizzaDescription);
+    pizzaElement.appendChild(selectButton);
+
+    document.querySelector(".pizza-container").appendChild(pizzaElement);
+};
+
+window.clearPizza = function() {
+    document.querySelector(".pizza-container").innerHTML = "";
+};
