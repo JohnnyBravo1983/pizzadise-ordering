@@ -7,15 +7,16 @@ class SelectPizzaView {
     }
 
     // Method to update the cart UI based on the cartItems data
+    
     updateCartUI(cartItems) {
         // Clear the cart container
         this.cartContainer.innerHTML = '';
-        
-        // Loop through each cart item and create HTML elements to display them
-        cartItems.forEach(item => {
+    
+        // Convert object values to an array and then loop through each cart item
+        Object.values(cartItems).forEach(item => {
             // Create a new div element for each cart item
             const cartItem = document.createElement('div');
-            
+    
             // Set inner HTML for the cart item with quantity, name, and remove button
             cartItem.innerHTML = `
                 <p data-name="${item.name}">
@@ -31,4 +32,9 @@ class SelectPizzaView {
             this.cartContainer.appendChild(cartItem);
         });
     }
+    
+
+
+
+
 }
