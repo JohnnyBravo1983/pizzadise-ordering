@@ -1,3 +1,4 @@
+/*
 class SelectPizzaModel {
     // Constructor to initialize the cartItems array
     constructor() {
@@ -55,6 +56,7 @@ class SelectPizzaModel {
         localStorage.setItem('cartItems', JSON.stringify(this.cartItems));
     }
 }
+*/
 
 // Modell for pizzaene
 window.pizzas = [
@@ -71,3 +73,7 @@ window.pizzas = [
     { name: "Thai chicken", category: "italian", description: "Satay-marinated chicken, paprika, red onion, pineapple, satay sauce and peanuts. Topped with fresh coriander and lime zest. Contains: milk, wheat, soya, peanut" },
     { name: "Rio grande", category: "italian", description: "Taco-seasoned minced meat with salsa, jalapeños, paprika and nachips. Topped with lime zest. Contains: milk, wheat" }
 ];
+
+
+
+

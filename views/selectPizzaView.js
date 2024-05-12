@@ -1,3 +1,4 @@
+/*
 class SelectPizzaView {
     // Constructor to initialize the cartContainer element
     constructor() {
@@ -32,6 +33,7 @@ class SelectPizzaView {
         });
     }
 }
+*/
 
 window.showPizza = function(pizza) {
     const pizzaElement = document.createElement("div");
