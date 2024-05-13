@@ -1,6 +1,8 @@
 // Importer modellen
 import { customizeModel } from '../models/customizeModel.js';
 
+
+
 let selectedPizzaIndex = null; // Lagre indeksen til den valgte pizzaen for redigering
 
 const customizeController = {
@@ -91,7 +93,7 @@ handleSizeSelection: function(event) {
     console.log('selectedind: ' + selectedPizzaIndex);
 
     // Hent pizzaene fra Local Storage
-    let cartItems = JSON.parse(localStorage.getItem('cartItems'));
+let cartItems = customizeModel.pizzas;
 
     if (selectedPizzaIndex !== -1) {
         // Oppdater størrelsen til den valgte pizzaen
@@ -117,11 +119,11 @@ handleAddButtonClick: function(event) {
 
         if (extraToppingsParagraph) {
             // Sjekk om toppingen allerede eksisterer i arrayen
-            let existingToppings = extraToppingsParagraph.dataset.toppings ? extraToppingsParagraph.dataset.toppings.split(',') : [];
+            let existingToppings = extraToppingsParagraph.dataset.extraToppings ? extraToppingsParagraph.dataset.extraToppings.split(',') : [];
             if (!existingToppings.includes(selectedTopping)) {
                 existingToppings.push(selectedTopping);
                 extraToppingsParagraph.textContent = "Extra Toppings: " + existingToppings.join(', ');
-                extraToppingsParagraph.dataset.toppings = existingToppings.join(',');
+                extraToppingsParagraph.dataset.extraToppings = existingToppings.join(',');
 
                 // Vis en melding om at toppingen er lagt til
                 const message = `${selectedTopping} has been added to your pizza toppings.`;
@@ -133,10 +135,10 @@ handleAddButtonClick: function(event) {
             }
 
             // Oppdater Local Storage med de oppdaterte ekstra toppings
-            let cartItems = JSON.parse(localStorage.getItem('cartItems'));
+            let cartItems = customizeModel.pizzas;
             const selectedPizzaIndex = cartItems.findIndex(item => item.id === selectedPizzaId);
             if (selectedPizzaIndex !== -1) {
-                cartItems[selectedPizzaIndex].toppings = existingToppings;
+                cartItems[selectedPizzaIndex].extraToppings = existingToppings;
                 localStorage.setItem('cartItems', JSON.stringify(cartItems));
             }
         } else {
