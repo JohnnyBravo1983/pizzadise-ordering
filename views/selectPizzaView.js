@@ -1,39 +1,3 @@
-/*
-class SelectPizzaView {
-    // Constructor to initialize the cartContainer element
-    constructor() {
-        this.cartContainer = document.querySelector('.shopping-cart-item');
-        // Call the updateCartUI method immediately after creating an instance
-        this.updateCartUI([]);
-    }
-
-    // Method to update the cart UI based on the cartItems data
-    updateCartUI(cartItems) {
-        // Clear the cart container
-        this.cartContainer.innerHTML = '';
-        
-        // Loop through each cart item and create HTML elements to display them
-        cartItems.forEach(item => {
-            // Create a new div element for each cart item
-            const cartItem = document.createElement('div');
-            
-            // Set inner HTML for the cart item with quantity, name, and remove button
-            cartItem.innerHTML = `
-                <p data-name="${item.name}">
-                    <span class="quantity">${item.quantity}</span>x ${item.name}
-                </p>
-                <button class="button remove">Remove</button>
-                <br>
-                <br>
-                <hr>
-            `;
-            
-            // Append the cart item to the cart container
-            this.cartContainer.appendChild(cartItem);
-        });
-    }
-}
-*/
 
 window.showPizza = function(pizza) {
     const pizzaElement = document.createElement("div");
@@ -63,6 +27,48 @@ window.showPizza = function(pizza) {
     document.querySelector(".pizza-container").appendChild(pizzaElement);
 };
 
+
+/*
 window.clearPizza = function() {
     document.querySelector(".pizza-container").innerHTML = "";
+};
+*/
+
+
+
+let ShoppingCartView = {
+    renderCart: function(items) {
+        const cartContainer = document.querySelector('.shopping-cart');
+        // Clear previous content
+        cartContainer.innerHTML = '';
+
+        const cartTitle = document.createElement('h1');
+        cartTitle.textContent = 'Shopping Cart';
+        cartContainer.appendChild(cartTitle);
+
+        const cartList = document.createElement('ul');
+        cartContainer.appendChild(cartList);
+
+        items.forEach(function(item, index) {
+            const cartItem = document.createElement('li');
+            cartItem.textContent = item.name; // Assuming 'name' is the property that holds the pizza name
+            
+            // Create remove button
+            const removeButton = document.createElement('button');
+            removeButton.textContent = 'Remove';
+            removeButton.classList.add('remove-button');
+            removeButton.dataset.index = index; // Set index as a data attribute
+            
+            // Attach click event listener to remove button
+            removeButton.addEventListener('click', function() {
+                ShoppingCartController.removeItem(index);
+                ShoppingCartView.renderCart(ShoppingCartModel.items); // Update the view after removing item
+            });
+
+            // Append remove button to cart item
+            cartItem.appendChild(removeButton);
+
+            cartList.appendChild(cartItem);
+        });
+    }
 };
