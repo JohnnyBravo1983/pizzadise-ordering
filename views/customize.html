@@ -33,20 +33,15 @@
                 <h3 id="sizeH">Pizza size:</h3>
             <div class="pizza-size">
                 
-                <input type="radio" id="S" name="size" value="small">
-                <label class="size-label" for="S">
-                    <i class="fas fa-square"></i> S
-                </label>
-            
-                <input type="radio" id="M" name="size" value="medium">
-                <label class="size-label" for="M">
-                    <i class="fas fa-square"></i> M
-                </label>
-            
-                <input type="radio" id="L" name="size" value="large">
-                <label class="size-label" for="L">
-                    <i class="fas fa-square"></i> L
-                </label>
+                <input type="radio" id="S" name="size" value="small" data-index="0">
+                <label class="size-label" for="S">S</label>
+                            
+                <input type="radio" id="M" name="size" value="medium" data-index="1">
+                <label class="size-label" for="M">M</label>
+                            
+                <input type="radio" id="L" name="size" value="large" data-index="2">
+                <label class="size-label" for="L">L</label>
+
             </div>
 
             <!--   
@@ -75,21 +70,18 @@
             -->
              
 
-                <div id="Toppings">
-                <button class="add-button">Add</button>
-                <form>
-                    <label for="toppings-dropdown">Toppings:</label>
-                    <select class="toppings-dropdown">
-                        <option value="pepperoni">Pepperoni</option>
-                        <option value="ham">Ham</option>
-                        <option value="mushrooms">Mushrooms</option>
-                        <option value="beef">Beef</option>
-                        <option value="bacon">Bacon</option>
-                        <!-- Legg til flere toppings her -->
-                    </select>
-                </form>
-
+            <div id="Toppings">
+                <select class="toppings-dropdown">
+                    <option value="pepperoni">Pepperoni</option>
+                    <option value="ham">Ham</option>
+                    <option value="mushrooms">Mushrooms</option>
+                    <option value="beef">Beef</option>
+                    <option value="bacon">Bacon</option>
+                </select>
+                <button class="add-button">Add selected topping</button>
             </div>
+            
+            
             
             <div id="allergies-container">
                 <label for="allergies">Allergies:</label>
@@ -103,10 +95,7 @@
                 <h2>Pizza details</h2>
                 <div class="selectedPizza" id="selectedPizza">
                     <p>Pizza 1</p>
-                    <p id="pizzaSize">Pizza Size</p>
-                    <p id="topping">Toppings</p>
-                    <button class="edit-button">Edit</button>
-
+                 
                 </div>
             </div>
             
