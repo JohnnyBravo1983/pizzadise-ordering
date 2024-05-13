@@ -4,75 +4,58 @@ h1 {
     font-size: 64px;
     font-family: 'Times New Roman', Times, serif;
 }
-
-.button-container {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    margin-top: 20px;
-    width: 100%; /* Ensure the container spans the full width of the viewport */
-}
-
-.logIn, .signUp {
-    margin: 0 10px;
-    color: #0a0a0a;
-    text-decoration: none;
-    padding: 10px 35px;
-    border-radius: 30px;
-    background-color: #ffffff;
-    border: solid;
-    font-weight: bold;
-    font-size: 25px;
-}
-
-#OrderWithoutUser {
-    background-color: #c8c8c8;
-}
-
-.logIn.selected, .signUp.selected {
-    background-color: #000000;
-    color: #ffffff;
+.logOut {
+    display: block;
+  margin: 0 auto;
+  color: #000000; /* Set text color for navigation links */
+    text-decoration: none; /* Remove underline from links */
+    padding: 10px 45px; /* Add padding to the links */
+    border-radius: 30px; /* Add border radius to create rounded buttons */
+    background-color: #ffffff; /* Background color for navigation links */
+    border: solid; /* Add border to the links */
+    font-weight: bold; /* Set font weight to bold */
+    font-size: 25px; /* Set font size */
 }
 
 .inputs {
-    width: 100%;
-    margin-top: 20px;
-    text-align: center; /* Center align the children */
+    margin-top: 7%;
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Sentrerer input-feltene horisontalt */
 }
 
-.inputs label, .inputs input {
-    margin-top: 10px; /* Top margin for spacing */
-    width: 15%; /* Smaller width for better control */
-    display: block; /* Block display to ensure one element per line */
-    margin-left: auto; /* These two margins center the element */
-    margin-right: auto;
-}
-.confirm-btn {
-    margin: 10px auto;       /* Sentrering og litt margin */
-    color: #000000;          /* Sort tekst */
-    text-decoration: none;   /* Ingen understrekning */
-    padding: 5px 22.5px;     /* Halvparten padding av de større knappene */
-    border-radius: 15px;     /* Avrundede kanter, samme som større knapper */
-    background-color: #ffffff;/* Hvit bakgrunn */
-    border: solid;           /* Solid kant */
-    font-weight: bold;       /* Fet tekst */
-    font-size: 12.5px;       /* Mindre tekststørrelse */
-    display: block;          /* Blokk-display for å sikre egen linje */
-    width: 12%;              /* Halvparten bredde i forhold til større knapper */
-    cursor: pointer;         /* Cursor endring for klikkbare elementer */
+#labelF {
+    float: left;
+    text-align: left;
+    
 }
 
+.inputs input {
+    width: 25%;
+    margin-top: 5px;
+    height: 30px;
+    border-style: solid;
+}
 
-
-
+.coupons {
+    display: flex;
+    justify-content: center;
+    
+}
 .couponH {
     font-size: 54px;
-    text-align: center;
 }
 
 .couponBox {
     text-align: center;
     margin-top: 50px;
+}
+
+.marker {
+    position: absolute;
+    height: 100%;
+    width: 2px;
+    background-color: #000;
 }
 
 .progressBar {
@@ -92,9 +75,10 @@ h1 {
     transition: width 0.3s ease;
 }
 
-.marker {
-    position: absolute;
-    height: 100%;
-    width: 2px;
-    background-color: #000;
-}
+
+
+
+
+
+
+
