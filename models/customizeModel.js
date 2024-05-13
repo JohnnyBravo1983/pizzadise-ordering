@@ -63,7 +63,7 @@ getPizzasFromLocalStorage: function() {
 savePizzas: function() {
     localStorage.setItem('cartItems', JSON.stringify(this.pizzas));
     console.log('Pizza objects saved to LocalStorage');
-}
+},
 
 };
 customizeModel.savePizzas();

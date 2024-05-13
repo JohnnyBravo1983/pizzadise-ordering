@@ -60,6 +60,7 @@
 /* Styling for the allergies section */
 #allergies-container {
     display: flex; /* Use flexbox layout */
+    flex-direction: column; /* Set flex direction to column */
     justify-content: center; /* Sentrerer horisontalt */
     align-items: center; /* Align items vertically */
     margin-top: 10%;
@@ -69,6 +70,10 @@
 #allergies {
     margin-left: 10px;
     
+}
+
+.submit {
+    margin-top: 10px; /* Juster toppmargen etter behov */
 }
 
 
