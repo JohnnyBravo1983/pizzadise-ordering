@@ -8,15 +8,14 @@ window.showPizza = function(pizza) {
     pizzaImage.alt = "Pizza";
 
     const pizzaName = document.createElement("h3");
-    pizzaName.textContent = pizza.name;
+    pizzaName.textContent = pizza.pizzaName; // Display the pizza name
 
     const pizzaDescription = document.createElement("p");
-    pizzaDescription.textContent = `${pizza.description}`; // Add description here
+    pizzaDescription.textContent = pizza.description; // Display the pizza description
 
     const selectButton = document.createElement("button");
     selectButton.textContent = "Select";
     selectButton.classList.add("select-pizza-button"); // Add a class to the button
-    
 
     // Append all elements to the pizza container
     pizzaElement.appendChild(pizzaImage);
@@ -28,11 +27,11 @@ window.showPizza = function(pizza) {
 };
 
 
-/*
+
 window.clearPizza = function() {
     document.querySelector(".pizza-container").innerHTML = "";
 };
-*/
+
 
 
 
@@ -61,7 +60,7 @@ let ShoppingCartView = {
             
             // Attach click event listener to remove button
             removeButton.addEventListener('click', function() {
-                ShoppingCartController.removeItem(index);
+                //ShoppingCartController.removeItem(index);
                 ShoppingCartView.renderCart(ShoppingCartModel.items); // Update the view after removing item
             });
 
