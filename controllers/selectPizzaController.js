@@ -14,30 +14,68 @@ window.filterSelection = function(category) {
         pizzas.filter(pizza => pizza.category === category)
               .forEach(pizza => window.showPizza(pizza));
     }
+
+    // Reattach event listeners after displaying pizzas
+    attachEventListeners();
 };
 
-/*
+// Add event listeners to category buttons
+document.querySelectorAll('.button').forEach(item => {
+    item.addEventListener('click', event => {
+        const category = event.target.getAttribute('data-category');
+        window.filterSelection(category);
+    });
+});
+
+// Attach event listeners function
+function attachEventListeners() {
+    document.querySelectorAll('.select-pizza-button').forEach(function(button, index) {
+        button.addEventListener('click', function() {
+            const pizzaNameElement = button.parentNode.querySelector('h3');
+            //console.log('Pizza name element:', pizzaNameElement);
+            if (pizzaNameElement) {
+                const pizzaName = pizzaNameElement.innerText.trim(); // Trim whitespace
+                const pizza = window.pizzas.find(pizza => pizza.pizzaName === pizzaName);
+                if (pizza) {
+                    const item = {
+                        name: pizza.pizzaName,
+                        category: pizza.category,
+                        price: pizza.price
+                        // Add more properties as needed
+                    };
+                    ShoppingCartModel.addItem(item);
+                    ShoppingCartView.renderCart(ShoppingCartModel.items);
+                } else {
+                    console.error('Could not find pizza with name:', pizzaName);
+                }
+            } else {
+                console.error('Could not find pizza name element');
+            }
+        });
+    });
+}
+
 // Call filterSelection function with "all" category when the DOM is fully loaded
 document.addEventListener("DOMContentLoaded", () => {
     window.filterSelection("all");
 });
-*/
 
-// Add click event listener to all buttons with class "button"
-document.querySelectorAll(".button").forEach(button => {
-    button.addEventListener("click", function(event) {
-        const category = this.dataset.category; // Get category from data-category attribute of the clicked button
-        console.log("Button clicked with category:", category); // Log the category
-        window.filterSelection(category); // Call filterSelection function with the clicked category
-       
-        // Remove "selected" class from all buttons
-        document.querySelectorAll(".button").forEach(btn => {
-            btn.classList.remove("selected");
-        });
-        
-        // Add "selected" class to the clicked button
-        this.classList.add("selected");
-    });
+// Load saved items from localStorage
+ShoppingCartModel.loadCart();
+
+// Update the view with loaded items
+ShoppingCartView.renderCart(ShoppingCartModel.items);
+
+// Attach event listener to the parent element of remove buttons
+const cartContainer = document.querySelector('.shopping-cart');
+cartContainer.addEventListener('click', function(event) {
+    if (event.target.classList.contains('remove-button')) {
+        // Get the index of the item to remove from the data-index attribute
+        let index = parseInt(event.target.dataset.index);
+        // Remove the item from the shopping cart model
+        ShoppingCartModel.removeItem(index);
+        // Re-render the shopping cart view to reflect the changes
+        ShoppingCartView.renderCart(ShoppingCartModel.items);
+        //console.log('Item removed from cart at index:', index);
+    }
 });
-
-
