@@ -3,21 +3,14 @@ import { customizeController } from '../controllers/customizeController.js';
 
 const customizeView = {
 
+    
+
 
     // Metode for å hente lagrede data fra Local Storage og oppdatere visningen
     updateFromLocalStorage: function() {
-        const cartItems = JSON.parse(localStorage.getItem('shoppingCart'));
-        console.log('Type of cartItems:', typeof cartItems);
-        console.log('Content of cartItems:', cartItems);
-        // Sjekk om det er lagrede data i Local Storage
-      
             // Oppdater visningen med lagrede data
-            customizeController.updateViewFromLocalStorage(cartItems);
-            // Oppdater radio-knappene med riktig datasett
-            const editRadios = document.querySelectorAll('input[name="edit-pizza"]');
-            editRadios.forEach((radio, index) => {
-                radio.value = index; // Sett indeksen som verdien til hver radio-knapp
-            });
+            customizeController.updateViewFromLocalStorage();
+           
         
     },
     
@@ -37,8 +30,9 @@ const customizeView = {
         customizeController.handleReset();
 
         // Eventuell annen logikk du vil ha når skjemaet sendes
-    }
+    },
 
+  
 
 };
 

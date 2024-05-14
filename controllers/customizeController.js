@@ -9,6 +9,27 @@ let selectedPizzaIndex = null; // Lagre indeksen til den valgte pizzaen for redi
 
 const customizeController = {
 
+
+/*
+// Metode for å hente lagrede data fra Local Storage og oppdatere visningen
+updateFromLocalStorage: function() {
+    let cartItems = customizeModel.pizzas;
+    console.log('Type of cartItems:', typeof cartItems);
+    console.log('Content of cartItems:', cartItems);
+    // Sjekk om det er lagrede data i Local Storage
+  
+    // Oppdater visningen med lagrede data
+    customizeController.updateViewFromLocalStorage(cartItems);
+       
+    
+},
+
+
+*/
+
+
+
+
     // Metode for å lagre den valgte pizzaens indeks for redigering
     setSelectedPizzaIndex: function(index) {
         selectedPizzaIndex = index;
@@ -23,7 +44,11 @@ const customizeController = {
     },
 
   // Metode for å oppdatere visningen basert på data fra Local Storage
-updateViewFromLocalStorage: function(cartItems) {
+updateViewFromLocalStorage: function() {
+    // Hent pizzaene fra Local Storage
+    let cartItems = customizeModel.pizzas;
+    console.log('itemsa:', JSON.stringify(cartItems, null, 2));
+
     // Sjekk om cartItems er et objekt og ikke en matrise og konverter det til en matrise hvis nødvendig
     if (typeof cartItems === 'object' && cartItems !== null && !Array.isArray(cartItems)) {
         cartItems = [cartItems];
@@ -84,7 +109,7 @@ updateViewFromLocalStorage: function(cartItems) {
             if (index < cartItems.length - 1) {
                 const hr = document.createElement('hr');
                 selectedPizzaDiv.appendChild(hr);
-            }
+            }    
         });
 
         // Sjekk om en pizza er valgt for å legge til ekstra pålegg
@@ -107,7 +132,7 @@ updateViewFromLocalStorage: function(cartItems) {
         console.error('cartItems is not an array:', cartItems);
     }
 
-},
+},    
 
   // Metode for å håndtere endring av størrelsen på pizzaen
 handleSizeSelection: function(event) {
