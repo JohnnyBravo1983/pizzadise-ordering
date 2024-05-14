@@ -49,29 +49,28 @@ const customizeModel = {
     }
 ],    */
 
-items: [],
-// Metode for å hente pizzaobjekter fra LocalStorage
-loadCart: function() {
-    const storedCart = localStorage.getItem('shoppingCart');
-    if (storedCart) {
-        this.items = JSON.parse(storedCart);
-        console.log('Cart loaded from local storage:', this.items);
+
+pizzas: [],
+
+loadPizzas: function() {
+    const storedPizzas = localStorage.getItem('shoppingCart');
+    console.log('Pizzas found: ' + storedPizzas);
+    if (storedPizzas) {
+        this.pizzas = JSON.parse(storedPizzas);
+        console.log('Pizzas loaded from local storage:', this.pizzas);
     } else {
-        console.log('No saved cart found in local storage');
+        console.log('No saved pizzas found in local storage');
     }
 },
 
-// Save the pizza objects to LocalStorage
 savePizzas: function() {
     localStorage.setItem('shoppingCart', JSON.stringify(this.pizzas));
-    console.log('Pizza objects saved to LocalStorage');
-},
-
+    console.log('Pizzas saved to LocalStorage');
+}
 };
-customizeModel.savePizzas();
 
-// Kall metoden for å hente pizzaobjekter fra LocalStorage ved oppstart
-customizeModel.loadCart();
+
+customizeModel.loadPizzas();
 
 export { customizeModel };
 

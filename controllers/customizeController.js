@@ -117,6 +117,7 @@ handleSizeSelection: function(event) {
 
     // Hent pizzaene fra Local Storage
 let cartItems = customizeModel.pizzas;
+console.log('Pizzaer i controller:' + cartItems);
 
     if (selectedPizzaIndex !== -1) {
         // Oppdater størrelsen til den valgte pizzaen

@@ -6,7 +6,7 @@ const customizeView = {
 
     // Metode for å hente lagrede data fra Local Storage og oppdatere visningen
     updateFromLocalStorage: function() {
-        const cartItems = JSON.parse(localStorage.getItem('cartItems'));
+        const cartItems = JSON.parse(localStorage.getItem('shoppingCart'));
         console.log('Type of cartItems:', typeof cartItems);
         console.log('Content of cartItems:', cartItems);
         // Sjekk om det er lagrede data i Local Storage
