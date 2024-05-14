@@ -1,18 +1,13 @@
 // Importer kontrolleren
 import { customizeController } from '../controllers/customizeController.js';
 
+
+
 const customizeView = {
 
     
 
 
-    // Metode for å hente lagrede data fra Local Storage og oppdatere visningen
-    updateFromLocalStorage: function() {
-            // Oppdater visningen med lagrede data
-            customizeController.updateViewFromLocalStorage();
-           
-        
-    },
     
     handleEditRadioSelection: function(event) {
         const selectedPizzaIndex = event.target.value;
@@ -31,12 +26,88 @@ const customizeView = {
 
         // Eventuell annen logikk du vil ha når skjemaet sendes
     },
+    
 
   
 
 };
 
-customizeView.updateFromLocalStorage();
+// Metode for å oppdatere visningen basert på data fra Local Storage
+function updateFromLocalStorage() {
+    // Hent pizzaene fra Local Storage
+    let cartItems = customizeController.getCartItems();
+    console.log('itemsa:', JSON.stringify(cartItems, null, 2));
+
+    // Sjekk om cartItems er et objekt og ikke en matrise og konverter det til en matrise hvis nødvendig
+    if (typeof cartItems === 'object' && cartItems !== null && !Array.isArray(cartItems)) {
+        cartItems = [cartItems];
+    }
+
+    // Generer unike ID-er til pizzaene
+    customizeController.generatePizzaIds(cartItems);
+
+    // Sjekk om cartItems er en matrise
+    if (Array.isArray(cartItems)) {
+        // Finn den valgtePizza-diven i HTML-en
+        const selectedPizzaDiv = document.querySelector('.selectedPizza');
+
+        // Tøm innholdet i selectedPizzaDiv for å klargjøre for ny visning
+        selectedPizzaDiv.innerHTML = '';
+
+        // Gå gjennom hver pizza i cartItems
+        cartItems.forEach((item, index) => {
+            // Hent pizzaens ID
+            const pizzaId = item.id;
+
+            // Opprett et nytt div-element for pizzaen
+            const pizzaDiv = document.createElement('div');
+
+            // Opprett et paragraph-element for pizzaens navn og sett innholdet til pizzaens navn
+            const pizzaContent = document.createElement('p');
+            pizzaContent.textContent = `${item.name}`;
+            pizzaDiv.appendChild(pizzaContent);
+
+            // Opprett et paragraph-element for pizzaens størrelse og sett innholdet til størrelsen
+            const sizeParagraph = document.createElement('p');
+            sizeParagraph.className = 'pizza-size';
+            sizeParagraph.textContent = `Size: ${item.size}`;
+            pizzaDiv.appendChild(sizeParagraph);
+
+            // Opprett et paragraph-element for ekstra pålegg og sett innholdet til "Extra Toppings: "
+            const extraToppingsParagraph = document.createElement('p');
+            extraToppingsParagraph.id = `extra-toppings-${pizzaId}`;
+            extraToppingsParagraph.textContent = "Extra Toppings: ";
+            pizzaDiv.appendChild(extraToppingsParagraph);
+
+            // Opprett en radioknapp for å redigere pizzaen og sett attributtene
+            const editRadio = document.createElement('input');
+            editRadio.type = 'radio';
+            editRadio.name = 'edit-pizza';
+            editRadio.value = pizzaId;
+            pizzaDiv.appendChild(editRadio);
+
+            // Opprett en etikett for redigering og sett innholdet til "Edit"
+            const editLabel = document.createElement('label');
+            editLabel.textContent = "Edit";
+            pizzaDiv.appendChild(editLabel);
+
+            // Legg til pizzaDiv til selectedPizzaDiv
+            selectedPizzaDiv.appendChild(pizzaDiv);
+
+            // Legg til en horisontal linje mellom pizzaene, unntatt den siste
+            if (index < cartItems.length - 1) {
+                const hr = document.createElement('hr');
+                selectedPizzaDiv.appendChild(hr);
+            }    
+        });
+    } else {
+        // Gi en feilmelding hvis cartItems ikke er en matrise
+        console.error('cartItems is not an array:', cartItems);
+    }
+}
+
+updateFromLocalStorage();
+
 
 // Legg til hendelseslyttere til HTML-elementer
 document.addEventListener('change', function(event) {

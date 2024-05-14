@@ -5,9 +5,15 @@ import { customizeModel } from '../models/customizeModel.js';
 
 
 
+
+
 let selectedPizzaIndex = null; // Lagre indeksen til den valgte pizzaen for redigering
 
 const customizeController = {
+
+    getCartItems: function() {
+        return customizeModel.pizzas; // Anta at handlekurvobjektene er lagret i customizeModel
+    },
 
 
 /*
@@ -42,6 +48,9 @@ updateFromLocalStorage: function() {
             item.index = index; // Legg til en egenskap for indeksen til pizzaen
         });
     },
+
+
+    /*
 
   // Metode for å oppdatere visningen basert på data fra Local Storage
 updateViewFromLocalStorage: function() {
@@ -134,29 +143,32 @@ updateViewFromLocalStorage: function() {
 
 },    
 
-  // Metode for å håndtere endring av størrelsen på pizzaen
+*/
+
 handleSizeSelection: function(event) {
-    const selectedSize = event.target.value; // Hent størrelsen fra verdien av den valgte radio-knappen
-    const selectedPizzaIndex = Array.from(document.querySelectorAll('input[name="edit-pizza"]')).findIndex(input => input.checked); // Finn indeksen til den valgte radio-knappen
+    const selectedSize = event.target.value;
+    const selectedPizzaIndex = Array.from(document.querySelectorAll('input[name="edit-pizza"]')).findIndex(input => input.checked);
     console.log('selectedind: ' + selectedPizzaIndex);
 
-    // Hent pizzaene fra Local Storage
-let cartItems = customizeModel.pizzas;
-console.log('Pizzaer i controller:' + cartItems);
+    let cartItems = customizeModel.pizzas;
 
     if (selectedPizzaIndex !== -1) {
-        // Oppdater størrelsen til den valgte pizzaen
         cartItems[selectedPizzaIndex].size = selectedSize;
-
-        // Lagre oppdaterte data til Local Storage
         customizeModel.savePizzas();
 
-        // Oppdater visningen med den nye størrelsen
-        customizeController.updateViewFromLocalStorage(cartItems);
+        // Oppdater visningen direkte her
+        const sizeParagraph = document.querySelector('.selectedPizza').querySelectorAll('.pizza-size')[selectedPizzaIndex];
+        if (sizeParagraph) {
+            sizeParagraph.textContent = `Size: ${selectedSize}`;
+        } else {
+            console.error('Size paragraph not found');
+        }
     } else {
         console.error('No pizza selected for size change');
     }
 },
+
+
 
 handleAddButtonClick: function(event) {
     const selectedPizzaRadio = document.querySelector('input[name="edit-pizza"]:checked');
@@ -198,18 +210,28 @@ handleAddButtonClick: function(event) {
     }
 },
 
- // Metode for å tilbakestille størrelses- og toppings-inputene
+ // Metode for å tilbakestille størrelses- og toppings-inputene for alle pizzaer
  handleReset: function() {
-    // Tilbakestill størrelses-inputen
+    // Tilbakestill størrelses-inputen for alle pizzaer
     const sizeInputs = document.querySelectorAll('input[type="radio"][name="size"]');
     sizeInputs.forEach(input => {
         input.checked = false;
     });
 
-    // Tilbakestill toppings-dropdown
-    const toppingsDropdown = document.querySelector('.toppings-dropdown');
-    toppingsDropdown.selectedIndex = 0; // Sett den første opsjonen som valgt
-}
+    // Hent handlekurvobjektene
+    const cartItems = customizeController.getCartItems();
+
+    // Tilbakestill størrelsen på alle pizzaer i handlekurven til tom streng
+    cartItems.forEach(item => {
+        item.size = '';
+    });
+    customizeModel.savePizzas(); // Lagre endringene i Local Storage
+
+    // Oppdater visningen med den nye størrelsen for alle pizzaer
+    cartItems.forEach(item => {
+        customizeView.updatePizzaSizeView(item.id, ''); // Bruk updatePizzaSizeView-metoden for å oppdatere størrelsen
+    });
+},
 
 
 
