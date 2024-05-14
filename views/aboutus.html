@@ -8,6 +8,7 @@
     <script src="https://www.gstatic.com/firebasejs/9.6.4/firebase-app.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.6.4/firebase-database.js"></script>
     <script src="aboutUsapp.js"></script>
+    <script src="/controllers/contactformController.js"></script>
 
 </head>
 <body>
@@ -146,36 +147,19 @@
 <script>
  // Initialize Firebase
  const firebaseConfig = {
-apiKey: "AIzaSyAtWMekg6bX4ydo3AWUdr_pb5KPzTqnMIk",
-  authDomain: "pizzadise-database.firebaseapp.com",
-  projectId: "pizzadise-database",
-  storageBucket: "pizzadise-database.appspot.com",
-  messagingSenderId: "804911238987",
-  appId: "1:804911238987:web:b6c1cc3f51cf17d2ed22ce",
-  measurementId: "G-2X3VGENKTE"
+apiKey: "",
+  authDomain: "",
+  projectId: "",
+  storageBucket: "",
+  messagingSenderId: "",
+  appId: "",
+  measurementId: ""
     };
     firebase.initializeApp(firebaseConfig);
 
     // Reference to the Firebase Realtime Database
     const database = firebase.database();
 
-    // Handle form submission
-    const form = document.getElementById('contactForm');
-    form.addEventListener('submit', (e) => {
-        e.preventDefault(); // Prevent the default form submission
-        const formData = new FormData(form);
-        const contactData = Object.fromEntries(formData.entries());
-
-        // Store data in Firebase database
-        database.ref('contacts').push(contactData)
-            .then(() => {
-                alert('Message sent successfully!');
-                form.reset(); // Reset the form after successful submission
-            })
-            .catch((error) => {
-                console.error('Error sending message:', error);
-            });
-    });
 </script>
 </body>
 </html>
