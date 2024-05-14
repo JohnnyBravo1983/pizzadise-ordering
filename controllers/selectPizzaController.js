@@ -40,7 +40,9 @@ function attachEventListeners() {
                     const item = {
                         name: pizza.pizzaName,
                         category: pizza.category,
-                        price: pizza.price
+                        price: pizza.price,
+                        size: pizza.size,
+                        extraToppings:pizza.extraToppings
                         // Add more properties as needed
                     };
                     ShoppingCartModel.addItem(item);
