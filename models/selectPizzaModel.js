@@ -1,5 +1,3 @@
-
-
 // Modell for pizzaene
 window.pizzas = [
     { pizzaName: "Ham", category: "gluten-free", description: "Ham og oregano. Contains: milk, wheat", price: 150, size: "", extraToppings: [] },

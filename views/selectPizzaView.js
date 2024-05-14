@@ -1,4 +1,3 @@
-
 window.showPizza = function(pizza) {
     const pizzaElement = document.createElement("div");
     pizzaElement.className = `individual-pizza ${pizza.category}`;
