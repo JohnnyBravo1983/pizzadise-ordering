@@ -1,3 +1,9 @@
+
+
+
+
+
+
 let ShoppingCartViewAccesories = {
     renderCart: function(items) {
         const cartContainer = document.querySelector('.shopping-cart');
@@ -20,7 +26,8 @@ let ShoppingCartViewAccesories = {
             const itemInfo = document.createElement('span');
             itemInfo.textContent = `${item.name}`;
             cartItem.appendChild(itemInfo);
-            
+
+
             // Add item price to the total price
             totalPrice += item.price;
             
@@ -33,13 +40,18 @@ let ShoppingCartViewAccesories = {
             // Attach click event listener to remove button
             removeButton.addEventListener('click', function() {
                 //ShoppingCartController.removeItem(index);
-                ShoppingCartView.renderCart(ShoppingCartModel.items); // Update the view after removing item
+                //ShoppingCartView.renderCart(ShoppingCartModel.items); // Update the view after removing item
             });
 
             // Append remove button to cart item
             cartItem.appendChild(removeButton);
 
             cartList.appendChild(cartItem);
+
+            // Add space between items
+            cartItem.appendChild(document.createElement('br'));
+            // Add space between items
+            cartItem.appendChild(document.createElement('br'));
         });
 
         // Create element to display total price
@@ -48,3 +60,4 @@ let ShoppingCartViewAccesories = {
         cartContainer.appendChild(totalPriceElement);
     }
 };
+

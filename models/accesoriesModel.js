@@ -1,13 +1,13 @@
 window.accesories = [
-    { name: "cola", category: "drinks",  price: 50},
-    { name: "fanta", category: "drinks",  price: 50},
-    { name: "sprite", category: "drinks",  price: 50},
-    { name: "burn", category: "drinks",  price: 50},
+    { name: "Cola", category: "drinks",  price: 50},
+    { name: "Fanta", category: "drinks",  price: 50},
+    { name: "Sprite", category: "drinks",  price: 50},
+    { name: "Burn", category: "drinks",  price: 50},
 
-    { name: "garlic", category: "sauce",  price: 30},
-    { name: "mayo", category: "sauce",  price: 30},
-    { name: "ketchup", category: "sauce",  price: 30},
-    { name: "mustard", category: "sauce",  price: 30},
+    { name: "Garlic", category: "sauce",  price: 30},
+    { name: "Mayo", category: "sauce",  price: 30},
+    { name: "Ketchup", category: "sauce",  price: 30},
+    { name: "ustard", category: "sauce",  price: 30},
 ];
 
 // Define the model first
@@ -40,7 +40,7 @@ let ShoppingCartModelAccesories = {
         if (storedCart) {
             this.items = JSON.parse(storedCart);
             console.log('Cart loaded from local storage:', this.items);
-            // ShoppingCartViewAccesories.renderCart(this.items); // Render the view after loading items
+            //ShoppingCartViewAccesories.renderCart(this.items); // Render the view after loading items
         } else {
             console.log('No saved cart found in local storage');
         }

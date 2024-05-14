@@ -19,32 +19,42 @@ const addDrinkButton = document.getElementById('addDrink');
 addDrinkButton.addEventListener('click', function() {
     const selectedDrink = document.getElementById('drink-dropdown').value;
     //const quantity = parseInt(document.querySelector('.quantity-input').value) || 1;
+
+    const price = calculatePrice(selectedDrink, "drinks");
+
     const drinkItem = {
         name: selectedDrink,
         category: "drinks",
-        price: calculatePrice(selectedDrink) //* quantity
+        price: price //* quantity
     };
     ShoppingCartModelAccesories.addItem(drinkItem);
     ShoppingCartViewAccesories.renderCart(ShoppingCartModelAccesories.items);
 });
 
 // Attach event listener to detect when a sauce is added
+// Attach event listener to detect when a sauce is added
 const addSauceButton = document.getElementById('addSauce');
 addSauceButton.addEventListener('click', function() {
     const selectedSauce = document.getElementById('sauce-dropdown').value;
     //const quantity = parseInt(document.querySelector('.quantity-input').value) || 1;
+    const price = calculatePrice(selectedSauce, "sauce");
     const sauceItem = {
         name: selectedSauce,
         category: "sauce",
-        price: calculatePrice(selectedSauce) //* quantity
+        price: price //* quantity
     };
     ShoppingCartModelAccesories.addItem(sauceItem);
     ShoppingCartViewAccesories.renderCart(ShoppingCartModelAccesories.items);
 });
 
 // Function to calculate the price of a drink or sauce
-function calculatePrice(itemName) {
-    // Add your price calculation logic here based on the itemName
-    // For demonstration, let's assume all items have the same price
-
+function calculatePrice(itemName, category) {
+    // Find the item in the accessories array
+    const item = window.accesories.find(acc => acc.name === itemName && acc.category === category);
+    if (item) {
+        return item.price;
+    } else {
+        console.error("Item not found in the accessories array:", itemName);
+        return 0; // Or whatever default price you want to set
+    }
 }
