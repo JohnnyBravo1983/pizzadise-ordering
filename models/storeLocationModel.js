@@ -13,3 +13,13 @@ class StoreLocationModel {
         return this.locations;
     }
 }
+
+window.accesories = [
+    { storeLocation: "Stolenbergs gate 6"},
+    { storeLocation: "Strandprominaden 3"},
+    { storeLocation: "Revetalgata 2"},
+    
+    { takeAwayOption: "Take away"},
+    { takeAwayOption: "Dine-in"},
+    { takeAwayOption: "Order home"},
+];
