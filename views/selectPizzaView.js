@@ -11,6 +11,9 @@ window.showPizza = function(pizza) {
 
     const pizzaDescription = document.createElement("p");
     pizzaDescription.textContent = pizza.description; // Display the pizza description
+    
+    const pizzaPrice = document.createElement("p");
+    pizzaPrice.textContent = "Price: $" + pizza.price.toFixed(2); // Display the pizza price
 
     const selectButton = document.createElement("button");
     selectButton.textContent = "Select";
@@ -20,6 +23,7 @@ window.showPizza = function(pizza) {
     pizzaElement.appendChild(pizzaImage);
     pizzaElement.appendChild(pizzaName);
     pizzaElement.appendChild(pizzaDescription);
+    pizzaElement.appendChild(pizzaPrice);
     pizzaElement.appendChild(selectButton);
 
     document.querySelector(".pizza-container").appendChild(pizzaElement);
@@ -47,9 +51,18 @@ let ShoppingCartView = {
         const cartList = document.createElement('ul');
         cartContainer.appendChild(cartList);
 
+        let totalPrice = 0; // Variable to store the total price
+
         items.forEach(function(item, index) {
             const cartItem = document.createElement('li');
-            cartItem.textContent = item.name; // Assuming 'name' is the property that holds the pizza name
+            
+            // Display item name
+            const itemInfo = document.createElement('span');
+            itemInfo.textContent = `${item.name}`;
+            cartItem.appendChild(itemInfo);
+            
+            // Add item price to the total price
+            totalPrice += item.price;
             
             // Create remove button
             const removeButton = document.createElement('button');
@@ -68,5 +81,11 @@ let ShoppingCartView = {
 
             cartList.appendChild(cartItem);
         });
+
+        // Create element to display total price
+        const totalPriceElement = document.createElement('p');
+        totalPriceElement.textContent = `Total Price: $${totalPrice.toFixed(2)}`;
+        cartContainer.appendChild(totalPriceElement);
     }
 };
+
