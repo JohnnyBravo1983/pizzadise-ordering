@@ -1,8 +1,13 @@
 let ShoppingCartViewAccesories = {
     renderCart: function(items) {
+        console.log("Rendering shopping cart with items:", items); // Log the items being rendered
+
         const cartList = document.querySelector('.shopping-cart');
+        console.log("Cart list element:", cartList); // Log the cart list element
+        
         // Clear previous content
         cartList.innerHTML = '';
+        console.log("Cleared previous content");
 
         let totalPrice = 0; // Variable to store the total price
 
@@ -26,6 +31,7 @@ let ShoppingCartViewAccesories = {
             // Attach click event listener to remove button
             removeButton.addEventListener('click', function() {
                 //ShoppingCartController.removeItem(index);
+                console.log("Remove button clicked for item at index:", index);
                 ShoppingCartViewAccesories.renderCart(ShoppingCartModelAccesories.items); // Update the view after removing item
             });
 
@@ -37,6 +43,8 @@ let ShoppingCartViewAccesories = {
 
         // Update total price element
         const totalPriceElement = document.querySelector('.total-price');
+        console.log("Total price element:", totalPriceElement); // Log the total price element
         totalPriceElement.textContent = `Total Price: $${totalPrice.toFixed(2)}`;
+        console.log("Updated total price:", totalPrice.toFixed(2)); // Log the updated total price
     }
 };

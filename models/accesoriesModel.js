@@ -10,6 +10,7 @@ window.accesories = [
     { name: "mustard", category: "sauce",  price: 30},
 ];
 
+// Define the model first
 let ShoppingCartModelAccesories = {
     items: [],
 
@@ -39,11 +40,19 @@ let ShoppingCartModelAccesories = {
         if (storedCart) {
             this.items = JSON.parse(storedCart);
             console.log('Cart loaded from local storage:', this.items);
-            ShoppingCartViewAccesories.renderCart(this.items); // Render the view after loading items
+            // ShoppingCartViewAccesories.renderCart(this.items); // Render the view after loading items
         } else {
             console.log('No saved cart found in local storage');
         }
     }
 };
 
-ShoppingCartModelAccesories();
+// Define the view
+let ShoppingCartViewAccesories = {
+    renderCart: function(items) {
+        // Your rendering logic here
+    }
+};
+
+// Load saved items from localStorage
+ShoppingCartModelAccesories.loadCart();

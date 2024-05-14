@@ -1,4 +1,3 @@
-
 // Attach event listener to the parent element of remove buttons
 const cartContainer = document.querySelector('.shopping-cart');
 cartContainer.addEventListener('click', function(event) {
@@ -12,8 +11,5 @@ cartContainer.addEventListener('click', function(event) {
     }
 });
 
-// Load saved items from localStorage
-ShoppingCartModelAccesories.loadCart();
-
-// Update the view with loaded items
+// Render the view after loading items
 ShoppingCartViewAccesories.renderCart(ShoppingCartModelAccesories.items);
