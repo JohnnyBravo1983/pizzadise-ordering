@@ -47,12 +47,5 @@ let ShoppingCartModelAccesories = {
     }
 };
 
-// Define the view
-let ShoppingCartViewAccesories = {
-    renderCart: function(items) {
-        // Your rendering logic here
-    }
-};
-
 // Load saved items from localStorage
 ShoppingCartModelAccesories.loadCart();

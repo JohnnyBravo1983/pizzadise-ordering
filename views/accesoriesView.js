@@ -1,13 +1,15 @@
 let ShoppingCartViewAccesories = {
     renderCart: function(items) {
-        console.log("Rendering shopping cart with items:", items); // Log the items being rendered
-
-        const cartList = document.querySelector('.shopping-cart');
-        console.log("Cart list element:", cartList); // Log the cart list element
-        
+        const cartContainer = document.querySelector('.shopping-cart');
         // Clear previous content
-        cartList.innerHTML = '';
-        console.log("Cleared previous content");
+        cartContainer.innerHTML = '';
+
+        const cartTitle = document.createElement('h1');
+        cartTitle.textContent = 'Shopping Cart';
+        cartContainer.appendChild(cartTitle);
+
+        const cartList = document.createElement('ul');
+        cartContainer.appendChild(cartList);
 
         let totalPrice = 0; // Variable to store the total price
 
@@ -31,8 +33,7 @@ let ShoppingCartViewAccesories = {
             // Attach click event listener to remove button
             removeButton.addEventListener('click', function() {
                 //ShoppingCartController.removeItem(index);
-                console.log("Remove button clicked for item at index:", index);
-                ShoppingCartViewAccesories.renderCart(ShoppingCartModelAccesories.items); // Update the view after removing item
+                ShoppingCartView.renderCart(ShoppingCartModel.items); // Update the view after removing item
             });
 
             // Append remove button to cart item
@@ -41,10 +42,9 @@ let ShoppingCartViewAccesories = {
             cartList.appendChild(cartItem);
         });
 
-        // Update total price element
-        const totalPriceElement = document.querySelector('.total-price');
-        console.log("Total price element:", totalPriceElement); // Log the total price element
+        // Create element to display total price
+        const totalPriceElement = document.createElement('p');
         totalPriceElement.textContent = `Total Price: $${totalPrice.toFixed(2)}`;
-        console.log("Updated total price:", totalPrice.toFixed(2)); // Log the updated total price
+        cartContainer.appendChild(totalPriceElement);
     }
 };
