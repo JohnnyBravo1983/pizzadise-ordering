@@ -1,5 +1,5 @@
 const customizeModel = {
-   // Define the pizza objects
+ /*  // Define the pizza objects
    pizzas: [
     {
         name: "Margherita",
@@ -47,11 +47,12 @@ const customizeModel = {
         price: 140,
         id: 5
     }
-],
+],    */
+pizzas: [],
 
 // Metode for å hente pizzaobjekter fra LocalStorage
 getPizzasFromLocalStorage: function() {
-    const storedPizzas = localStorage.getItem('cartItems');
+    const storedPizzas = localStorage.getItem('shoppingCart');
     if (storedPizzas) {
         this.pizzas = JSON.parse(storedPizzas);
     } else {
@@ -61,7 +62,7 @@ getPizzasFromLocalStorage: function() {
 
 // Save the pizza objects to LocalStorage
 savePizzas: function() {
-    localStorage.setItem('cartItems', JSON.stringify(this.pizzas));
+    localStorage.setItem('shoppingCart', JSON.stringify(this.pizzas));
     console.log('Pizza objects saved to LocalStorage');
 },
 
