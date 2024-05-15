@@ -1,17 +1,17 @@
-// Function to filter and display pizzas based on category
-window.filterSelection = function(category) {
-    console.log("Category selected:", category); // Log the category parameter
+// Function to filter and display pizzas based on type
+window.filterSelection = function(type) {
+    console.log("type selected:", type); // Log the type parameter
     window.clearPizza(); // Clear the pizza container
     const pizzas = window.pizzas; // Get pizzas data
     console.log("Pizzas data:", pizzas); // Log the pizzas data to ensure it's accessible
 
-    // Check if the category is "all" or specific category
-    if (category === "all") {
+    // Check if the type is "all" or specific type
+    if (type === "all") {
         // If "all", display all pizzas
         pizzas.forEach(pizza => window.showPizza(pizza));
     } else {
-        // If specific category, filter pizzas by category and display
-        pizzas.filter(pizza => pizza.category === category)
+        // If specific type, filter pizzas by type and display
+        pizzas.filter(pizza => pizza.type === type)
               .forEach(pizza => window.showPizza(pizza));
     }
 
@@ -19,11 +19,11 @@ window.filterSelection = function(category) {
     attachEventListeners();
 };
 
-// Add event listeners to category buttons
+// Add event listeners to type buttons
 document.querySelectorAll('.button').forEach(item => {
     item.addEventListener('click', event => {
-        const category = event.target.getAttribute('data-category');
-        window.filterSelection(category);
+        const type = event.target.getAttribute('data-type');
+        window.filterSelection(type);
     });
 });
 
@@ -40,6 +40,7 @@ function attachEventListeners() {
                     const item = {
                         name: pizza.pizzaName,
                         category: pizza.category,
+                        type: pizza.type,
                         price: pizza.price,
                         size: pizza.size,
                         extraToppings:pizza.extraToppings
@@ -57,7 +58,7 @@ function attachEventListeners() {
     });
 }
 
-// Call filterSelection function with "all" category when the DOM is fully loaded
+// Call filterSelection function with "all" type when the DOM is fully loaded
 document.addEventListener("DOMContentLoaded", () => {
     window.filterSelection("all");
 });

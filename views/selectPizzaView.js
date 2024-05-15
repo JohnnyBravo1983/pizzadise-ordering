@@ -1,6 +1,6 @@
 window.showPizza = function(pizza) {
     const pizzaElement = document.createElement("div");
-    pizzaElement.className = `individual-pizza ${pizza.category}`;
+    pizzaElement.className = `individual-pizza ${pizza.category}`; //idk om det skal være category eller type
     
     const pizzaImage = document.createElement("img");
     pizzaImage.src = "../assets/images/Pizza-placeholder-img.jpg"; // Placeholder image
