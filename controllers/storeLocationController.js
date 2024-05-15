@@ -1,15 +1,20 @@
-// This file handles the controller logic for the store location page
-
 const StoreLocationController = {
     init: function() {
         // Initialize any setup tasks for the controller
         const nextButton = document.querySelector('.footer .next');
         const radioButtons = document.querySelectorAll('input[name="drone"]');
+        const addressList = document.getElementById('adress-list');
 
         nextButton.addEventListener('click', function(e) {
             e.preventDefault(); // Prevent default link behavior
 
             const checkedOption = document.querySelector('input[name="drone"]:checked').value;
+            const selectedAddress = addressList.value;
+
+            // Save selected address and order option in local storage
+            LocationModel.setAddress(selectedAddress);
+            LocationModel.setOrderOption(checkedOption);
+            console.log(selectedAddress);
             
             // Redirect based on selected option
             if (checkedOption === 'dinein') {

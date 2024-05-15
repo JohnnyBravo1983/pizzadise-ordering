@@ -1,3 +1,5 @@
+/*
+
 document.addEventListener('DOMContentLoaded', () => {
     const model = new StoreConfirmationModel();
     const view = new StoreConfirmationView();
@@ -22,4 +24,23 @@ document.addEventListener('DOMContentLoaded', () => {
       // For example: window.location.href = 'previousPage.html';
     });
   });
+
+  */
+
+// Controller
+const ShoppingCartController = {
+    init: function() {
+        const items = ShoppingCartModel.getData();
+        ShoppingCartView.renderPizza(items);
+        ShoppingCartView.renderAccessories(items);
+        const totalPrice = ShoppingCartModel.calculateTotalPrice(items);
+        ShoppingCartView.renderTotalPrice(totalPrice);
+        console.log("items ", items);
+    }
+};
+
+// Initialize the application
+document.addEventListener('DOMContentLoaded', () => {
+    ShoppingCartController.init();
+});
   

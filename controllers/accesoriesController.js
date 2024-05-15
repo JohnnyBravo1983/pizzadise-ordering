@@ -40,7 +40,7 @@ addSauceButton.addEventListener('click', function() {
     const price = calculatePrice(selectedSauce, "sauce");
     const sauceItem = {
         name: selectedSauce,
-        category: "sauce",
+        category: "sauce",  
         price: price //* quantity
     };
     ShoppingCartModelAccesories.addItem(sauceItem);
