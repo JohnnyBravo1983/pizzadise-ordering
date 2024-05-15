@@ -29,14 +29,20 @@ document.addEventListener('DOMContentLoaded', () => {
 
 // Controller
 const ShoppingCartController = {
-    init: function() {
-        const items = ShoppingCartModel.getData();
-        ShoppingCartView.renderPizza(items);
-        ShoppingCartView.renderAccessories(items);
-        const totalPrice = ShoppingCartModel.calculateTotalPrice(items);
-        ShoppingCartView.renderTotalPrice(totalPrice);
-        console.log("items ", items);
-    }
+  init: function() {
+      const items = ShoppingCartModel.getData();
+      const pizzas = items.filter(item => item.category === 'pizza');
+      const saucesAndDrinks = items.filter(item => item.category !== 'pizza');
+      ShoppingCartView.renderPizza(pizzas);
+      ShoppingCartView.renderSauceAndDrinks(saucesAndDrinks);
+      const deliveryOption = items.find(item => item.deliveryOption);
+      ShoppingCartView.renderDeliveryOption(deliveryOption);
+      const reservationDetails = items.find(item => item.reservationDetails);
+      ShoppingCartView.renderReservationDetails(reservationDetails);
+      const totalPrice = ShoppingCartModel.calculateTotalPrice(items);
+      ShoppingCartView.renderTotalPrice(totalPrice);
+      console.log("items ", items);
+  }
 };
 
 // Initialize the application
