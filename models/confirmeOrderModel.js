@@ -1,3 +1,5 @@
+/*
+
 class StoreConfirmationModel {
     constructor() {
       // You can define any data and methods relevant to the confirmation model here
@@ -20,4 +22,21 @@ class StoreConfirmationModel {
       };
     }
   }
+
+
+  */
+  // Model
+  
+const ShoppingCartModel = {
+  getData: function() {
+      return JSON.parse(localStorage.getItem('shoppingCart')) || [];
+
+  },
+  calculateTotalPrice: function(items) {
+      return items.reduce((total, item) => total + item.price, 0);
+  }
+};
+
+
+
   

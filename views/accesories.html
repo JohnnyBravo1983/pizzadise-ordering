@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-
 <html>
     <head>
         <meta charset="utf-8">
@@ -33,8 +32,11 @@
 
                 <div id="Accesories">
                     <h3>Drinks:</h3>
+
                     <div class="quantity-container">
+                    <!--
                     <label for="quantity-input">Quantity: </label> <input type="number" class="quantity-input"> 
+                    -->
                 </div>
                     <div id="Drinks">
                     <form>
@@ -58,14 +60,16 @@
                 <div id="Accesories">
                     <h3>Sauces:</h3>
                     <div class="quantity-container">
+                        <!--
                     <label for="quantity-input">Quantity: </label> <input type="number" class="quantity-input"> 
+                    -->
                 </div>
                 <div id="Sauces">
                     <form>
                         <select class="accesories-dropdown" id="sauce-dropdown">
                             <option value="Garlic">Garlic</option>
                             <option value="Mayo">Mayo</option>
-                            <option value="Tomato">Tomato</option>
+                            <option value="Ketchup">Ketchup</option>
                             <!-- Legg til flere drink her -->
                         </select>
                     </form>
@@ -85,21 +89,24 @@
                 </div>
                 
             </div>
+
+
+            
     </div>
         
-        <script type="module" src="models/accesoriesModel.js"></script>
-        <script type="module" src="controllers/accesoriesController.js"></script>
-        <script type="module" src="accesoriesView.js"></script>
+    <script src="../models/accesoriesModel.js"></script>
+    <script src="../views/accesoriesView.js"></script>
+    <script src="../controllers/accesoriesController.js"></script>
+
+
+
 
         <div class="footer">
             <a href="storeLocation.html" class="next">Next</a>
             <a href="customize.html" class="back">Back</a>
         </div>
 
-        <script src="../controllers/shoppingCartController.js"></script>
-        <script src="../models/shoppingCartModel.js"></script>
-        <script src="../views/shoppingCartView.js"></script>
-        
+
 
         <br>
         <br>
