@@ -21,7 +21,7 @@ export class historyView {
             detailsRow.innerHTML = `
                 <td colspan="4">
                     <div class="details-box">
-                        <p>Pizza Type: ${purchase.items.map(item => item.name).join(", ")}</p>
+                        <p>Items: ${purchase.items.map(item => item.name).join(", ")}</p>
                         <p>Drinks: ${purchase.items.filter(item => item.category === 'drinks').map(item => item.name).join(", ")}</p>
                         <p>Accessories: ${purchase.items.filter(item => item.category === 'accessory').map(item => item.name).join(", ")}</p>
                         <p>Items:</p>
