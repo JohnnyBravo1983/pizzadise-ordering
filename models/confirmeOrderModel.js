@@ -26,11 +26,9 @@ class StoreConfirmationModel {
 
   */
   // Model
-  
-const ShoppingCartModel = {
+    const ShoppingCartModel = {
   getData: function() {
       return JSON.parse(localStorage.getItem('shoppingCart')) || [];
-
   },
   calculateTotalPrice: function(items) {
       return items.reduce((total, item) => total + item.price, 0);
