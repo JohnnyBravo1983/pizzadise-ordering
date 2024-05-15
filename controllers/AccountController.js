@@ -7,7 +7,8 @@
  * 
  * Date:14.05.2024
  */
-import { database } from './firebaseConfig.js'
+
+import { database } from '../configs/firebaseConfig.js';
 import { ref, push, set  } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js'
 
 class AccountController {
