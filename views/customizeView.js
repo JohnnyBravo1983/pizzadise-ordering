@@ -73,11 +73,12 @@ function updateFromLocalStorage() {
             sizeParagraph.textContent = `Size: ${item.size}`;
             pizzaDiv.appendChild(sizeParagraph);
 
-            // Opprett et paragraph-element for ekstra pålegg og sett innholdet til "Extra Toppings: "
-            const extraToppingsParagraph = document.createElement('p');
-            extraToppingsParagraph.id = `extra-toppings-${pizzaId}`;
-            extraToppingsParagraph.textContent = "Extra Toppings: ";
-            pizzaDiv.appendChild(extraToppingsParagraph);
+           // Opprett et paragraph-element for ekstra pålegg og sett innholdet til "Extra Toppings: "
+           const extraToppingsParagraph = document.createElement('p');
+           extraToppingsParagraph.id = `extra-toppings-${pizzaId}`;
+           extraToppingsParagraph.textContent = "Extra Toppings: " + (item.extraToppings ? item.extraToppings.join(', ') : "");
+           extraToppingsParagraph.dataset.extraToppings = item.extraToppings ? item.extraToppings.join(', ') : "";
+           pizzaDiv.appendChild(extraToppingsParagraph);
 
             // Opprett en radioknapp for å redigere pizzaen og sett attributtene
             const editRadio = document.createElement('input');
