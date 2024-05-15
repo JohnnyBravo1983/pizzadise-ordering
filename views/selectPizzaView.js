@@ -55,7 +55,7 @@ let ShoppingCartView = {
 
         items.forEach(function(item, index) {
             const cartItem = document.createElement('li');
-            
+           
             // Display item name
             const itemInfo = document.createElement('span');
             itemInfo.textContent = `${item.name}`;
@@ -80,11 +80,6 @@ let ShoppingCartView = {
             cartItem.appendChild(removeButton);
 
             cartList.appendChild(cartItem);
-
-                        // Add space between items
-                        cartItem.appendChild(document.createElement('br'));
-                        // Add space between items
-                        cartItem.appendChild(document.createElement('br'));
         });
 
         // Create element to display total price

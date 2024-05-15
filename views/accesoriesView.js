@@ -1,9 +1,3 @@
-
-
-
-
-
-
 let ShoppingCartViewAccesories = {
     renderCart: function(items) {
         const cartContainer = document.querySelector('.shopping-cart');
