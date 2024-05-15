@@ -32,39 +32,55 @@ class StoreConfirmationView {
   
 
 
-  // View
-  const ShoppingCartView = {
+// View
+const ShoppingCartView = {
     renderPizza: function(pizzaItems) {
-        const pizzaTableBody = document.querySelector('.pizza tbody');
-        pizzaTableBody.innerHTML = '<h3>Pizza:</h3>';
+        const pizzaTableBody = document.querySelector('.confirmation .order tbody');
+        pizzaTableBody.innerHTML = '';
+
         pizzaItems.forEach(item => {
             pizzaTableBody.innerHTML += `
                 <tr>
                     <td scope="row" class="pizza-name">${item.name}</td>
-                    <td class="extraToppings">${item.type ? item.type : 'No type'}</td>
-                    <td class="price">${item.price}kr</td>
+                    <td scope="row" class="extraToppings">${item.type ? item.type : 'No type'}</td>
+                    <td scope="row" class="price">${item.price}kr</td>
                 </tr>
             `;
         });
     },
     renderSauceAndDrinks: function(sauceAndDrinkItems) {
-        const sauceAndDrinksDiv = document.querySelector('.accessories');
-        sauceAndDrinksDiv.innerHTML = '<h3>Accessories:</h3>';
+        const sauceAndDrinksTableBody = document.querySelector('.confirmation .order tbody:nth-of-type(2)');
+        if (!sauceAndDrinksTableBody) {
+            console.error("Could not find tbody element for sauce and drinks.");
+            return;
+        }
+        sauceAndDrinksTableBody.innerHTML = '';
+    
         sauceAndDrinkItems.forEach(item => {
-            sauceAndDrinksDiv.innerHTML += `
-
-            <p class="accessory">${item.name} ${item.price}kr</p>`
-
-            
+            sauceAndDrinksTableBody.innerHTML += `
+                <tr>
+                    <td scope="row" class="accessories-name">${item.name}</td>
+                    <td scope="row"></td>
+                    <td scope="row" class="price">${item.price}kr</td>
+                </tr>
+            `;
         });
     },
+    
+
+    renderTotalPrice: function(totalPrice) {
+        document.querySelector('.confirmation .order .total-price').innerText = `${totalPrice}kr`;
+    },
+
+    
+    
     renderDeliveryOption: function(deliveryOption) {
         document.querySelector('.delivery-option').innerText = deliveryOption ? `${deliveryOption.address}, ${deliveryOption.location}` : '';
     },
     renderReservationDetails: function(reservationDetails) {
         document.querySelector('.reservation-details').innerText = reservationDetails || '';
-    },
-    renderTotalPrice: function(totalPrice) {
-        document.querySelector('.total-price').innerText = `${totalPrice}kr`;
     }
 };
+
+
+

@@ -26,7 +26,7 @@ class StoreConfirmationModel {
 
   */
   // Model
-    const ShoppingCartModel = {
+const ShoppingCartModel = {
   getData: function() {
       return JSON.parse(localStorage.getItem('shoppingCart')) || [];
   },
