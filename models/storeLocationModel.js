@@ -21,6 +21,7 @@ let LocationModel = {
         return localStorage.getItem('orderOption') || ''; // Get stored order option from local storage
     },
     setOrderOption: function(orderOption) {
-        localStorage.setItem('orderOption', orderOption); // Set order option in local storage
+        localStorage.setItem('orderOption', String(orderOption)); // Convert orderOption to string and set in local storage
     }
 };
+

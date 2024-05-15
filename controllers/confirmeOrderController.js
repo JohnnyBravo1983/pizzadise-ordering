@@ -31,11 +31,13 @@ document.addEventListener('DOMContentLoaded', () => {
 const ShoppingCartController = {
   init: function() {
       const items = ShoppingCartModel.getData();
+      console.log('Items: ' + JSON.stringify(items));
       const pizzas = items.filter(item => item.category === 'pizza');
       const saucesAndDrinks = items.filter(item => item.category !== 'pizza');
       ShoppingCartView.renderPizza(pizzas);
       ShoppingCartView.renderSauceAndDrinks(saucesAndDrinks);
       const deliveryOption = items.find(item => item.deliveryOption);
+      console.log('Deliveryoption: ' + deliveryOption);
       ShoppingCartView.renderDeliveryOption(deliveryOption);
       const reservationDetails = items.find(item => item.reservationDetails);
       ShoppingCartView.renderReservationDetails(reservationDetails);
