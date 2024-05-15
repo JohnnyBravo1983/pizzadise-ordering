@@ -26,6 +26,25 @@ const customizeView = {
 
         // Eventuell annen logikk du vil ha når skjemaet sendes
     },
+
+  // Metode for å håndtere innsending av allergier
+handleAllergySubmit: function() {
+    const allergiesInput = document.getElementById('allergies');
+    const allergyText = allergiesInput.value.trim();
+
+    // Lagre allergien ved hjelp av customizeController-metoden
+    customizeController.saveAllergies(allergyText);
+
+    // Vis en bekreftelsesmelding om at allergien ble lagt til
+    const confirmationMessage = document.createElement('p');
+    confirmationMessage.textContent = 'Allergy added successfully.';
+    allergiesInput.parentNode.appendChild(confirmationMessage);
+
+    // Fjern bekreftelsesmeldingen etter noen sekunder
+    setTimeout(function() {
+        confirmationMessage.remove();
+    }, 3000); // Fjern meldingen etter 3 sekunder
+}
     
 
   
@@ -120,7 +139,12 @@ document.addEventListener('change', function(event) {
 });
 document.querySelector('.add-button').addEventListener('click', customizeView.handleAddButtonClick);
 
+// Legg til hendelseslytter for "Submit"-knappen
+document.querySelector('.submit').addEventListener('click', customizeView.handleAllergySubmit);
+
 // Legg til hendelseslytter for skjemainnsending
 document.querySelector('.reset-button').addEventListener('click', customizeView.handleFormReset);
+
+
 
 export { customizeView };

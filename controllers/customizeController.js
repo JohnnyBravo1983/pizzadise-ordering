@@ -95,13 +95,17 @@ handleAddButtonClick: function(event) {
     }
 },
 
- // Metode for å tilbakestille størrelses- og toppings-inputene for alle pizzaer
- handleReset: function() {
+// Metode for å tilbakestille størrelses- og toppings-inputene for alle pizzaer
+handleReset: function() {
     // Tilbakestill størrelses-inputen for alle pizzaer
     const sizeInputs = document.querySelectorAll('input[type="radio"][name="size"]');
     sizeInputs.forEach(input => {
         input.checked = false;
     });
+
+    // Tilbakestill allergier
+    const allergiesInput = document.getElementById('allergies');
+    allergiesInput.value = ''; // Sett verdien til tom streng
 
     // Hent handlekurvobjektene
     const cartItems = customizeController.getCartItems();
@@ -111,6 +115,10 @@ handleAddButtonClick: function(event) {
         item.size = '';
         item.extraToppings = []; // Tilbakestill toppings til en tom liste
     });
+
+    // Tilbakestill allergier i Local Storage
+    localStorage.setItem('allergies', ''); // Sett verdien til tom streng
+
     customizeModel.savePizzas(); // Lagre endringene i Local Storage
 
     // Oppdater visningen direkte
@@ -123,7 +131,21 @@ handleAddButtonClick: function(event) {
     selectedPizzaDiv.querySelectorAll('[id^="extra-toppings-"]').forEach(toppingsParagraph => {
         toppingsParagraph.textContent = 'Extra Toppings: ';
     });
-}
+},
+
+
+
+
+
+   // Metode for å lagre allergier ved hjelp av customizeModel
+   saveAllergies: function(allergies) {
+    customizeModel.saveAllergies(allergies);
+},
+
+// Metode for å laste allergier ved hjelp av customizeModel
+loadAllergies: function() {
+    return customizeModel.loadAllergies();
+},
 
 
 
