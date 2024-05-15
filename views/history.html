@@ -1,72 +1,68 @@
 <!DOCTYPE html>
-
 <html>
-    <head>
-        <meta charset="utf-8">
-        <meta http-equiv="X-UA-Compatible" content="IE=edge">
-        <title>Purchase History</title>
-        <meta name="description" content="">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <link rel="stylesheet" href="../assets/css/style.css">
-        <link rel="stylesheet" href="../assets/css/history.css">
-        
-    </head>
-    <body>
-
-      <header class="main-header">
-        
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>Purchase History</title>
+    <meta name="description" content="">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/history.css">
+</head>
+<body>
+    <header class="main-header">
         <div class="logo">
-          
             <a href="../index.html">
                 <img src="../assets/images/Logo.png" alt="Logo">
             </a>
         </div>
         <nav class="top-nav">
             <ul>
-              <li><a href="../index.html">Home</a></li>
-              <li><a href="../aboutus.html">About us</a></li>
-              <li><a href="../account.html">Account</a></li>
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="../aboutus.html">About us</a></li>
+                <li><a href="../account.html">Account</a></li>
             </ul>
         </nav>
-       </header>
+    </header>
 
-       
-      
-<div class="left-half-box">
-    <!-- Title box for purchase history -->
-    <div class="purchase-history-titlebox">
-      <h1>Purchase History</h1>
-    </div>
-  
-    <!-- Sorting dropdown placeholder -->
-    <div class="sort-options">
-      <label for="sortby">Sort By</label>
-      <select name="sortby" id="sortby">
-        <option value="date-desc">Purchase Date (Latest - Oldest)</option>
-        <option value="date-asc">Purchase Date (Oldest - Latest)</option>
-        <option value="price-desc">Price (Highest - Lowest)</option>
-        <option value="price-asc">Price (Lowest - Highest)</option>
-      </select>
-    </div>
-  
-    <!-- List container for purchase history items -->
-    <div class="purchase-history-list">
-      <!-- Placeholder content. This is where your JavaScript will dynamically insert actual data -->
-      <div class="purchase-history-item">
-        <div class="purchase-date">dd / mm / yyyy</div>
-        <div class="pizza-type">Pizza Type</div>
-        <div class="price">Price</div>
-        <div class="reorder-action">Expand To Reorder</div>
-      </div>
-      <!-- Repeat the above block for each item or dynamically generate with JavaScript -->
-    </div>
-  </div>
-       <script src="" async defer></script>
+    <div class="left-half-box">
+        <!-- Title box for purchase history -->
+        <div class="purchase-history-titlebox">
+            <h1>Purchase History</h1>
+        </div>
 
+        <!-- Sorting dropdown -->
+        <div class="sort-options">
+            <label for="sortby">Sort By:</label>
+            <select name="sortby" id="sortby">
+                <option value="date-desc">Purchase Date (Latest - Oldest)</option>
+                <option value="date-asc">Purchase Date (Oldest - Latest)</option>
+                <option value="price-desc">Price (Highest - Lowest)</option>
+                <option value="price-asc">Price (Lowest - Highest)</option>
+            </select>
+        </div>
 
-       <div class="footer">
+        <!-- Table for purchase history items -->
+        <table>
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Items</th>
+                    <th>Price</th>
+                    <th>Expand To Reorder</th>
+                </tr>
+            </thead>
+            <tbody class="purchase-history-list">
+                <!-- Dynamic content will be loaded here by JavaScript -->
+            </tbody>
+        </table>
+    </div>
+
+    <div class="footer">
         <button class="next">Next</button>
         <button class="back">Back</button>
     </div>
-    </body>
+
+    <script src="../controllers/historyController.js" type="module"></script>
+</body>
 </html>
