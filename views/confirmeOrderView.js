@@ -66,6 +66,46 @@ const ShoppingCartView = {
             `;
         });
     },
+
+    /*
+    renderDeliveryOption: function(deliveryOption) {
+        const deliveryTableBody = document.querySelector('.confirmation .order tbody:nth-of-type(3)');
+        if (!sauceAndDrinksTableBody) {
+            console.error("Could not find tbody element for order.");
+            return;
+        }
+        sauceAndDrinksTableBody.innerHTML = '';
+    
+        sauceAndDrinkItems.forEach(item => {
+            sauceAndDrinksTableBody.innerHTML += `
+                <tr>
+                    <td scope="row" class="accessories-name">${item.name}</td>
+                    <td scope="row"></td>
+                    <td scope="row" class="price">${item.price}kr</td>
+                </tr>
+            `;
+        });
+    },
+
+    renderReservationDetails: function(reservationDetails) {
+        const sauceAndDrinksTableBody = document.querySelector('.confirmation .order tbody:nth-of-type(2)');
+        if (!sauceAndDrinksTableBody) {
+            console.error("Could not find tbody element for sauce and drinks.");
+            return;
+        }
+        sauceAndDrinksTableBody.innerHTML = '';
+    
+        sauceAndDrinkItems.forEach(item => {
+            sauceAndDrinksTableBody.innerHTML += `
+                <tr>
+                    <td scope="row" class="accessories-name">${item.name}</td>
+                    <td scope="row"></td>
+                    <td scope="row" class="price">${item.price}kr</td>
+                </tr>
+            `;
+        });
+    },
+    */
     
 
     renderTotalPrice: function(totalPrice) {
@@ -81,6 +121,3 @@ const ShoppingCartView = {
         document.querySelector('.reservation-details').innerText = reservationDetails || '';
     }
 };
-
-
-
