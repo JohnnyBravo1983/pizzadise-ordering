@@ -31,15 +31,18 @@
             <h1>Purchase History</h1>
         </div>
 
-        <!-- Sorting dropdown -->
-        <div class="sort-options">
-            <label for="sortby">Sort By:</label>
-            <select name="sortby" id="sortby">
-                <option value="date-desc">Purchase Date (Latest - Oldest)</option>
-                <option value="date-asc">Purchase Date (Oldest - Latest)</option>
-                <option value="price-desc">Price (Highest - Lowest)</option>
-                <option value="price-asc">Price (Lowest - Highest)</option>
-            </select>
+        <!-- Sorting dropdown and Go to Cart button -->
+        <div class="header-controls">
+            <div class="sort-options">
+                <label for="sortby">Sort By:</label>
+                <select name="sortby" id="sortby">
+                    <option value="date-desc">Purchase Date (Latest - Oldest)</option>
+                    <option value="date-asc">Purchase Date (Oldest - Latest)</option>
+                    <option value="price-desc">Price (Highest - Lowest)</option>
+                    <option value="price-asc">Price (Lowest - Highest)</option>
+                </select>
+            </div>
+            <button class="go-to-cart" onclick="location.href='../views/confirmeOrder.html'">Go to Cart</button>
         </div>
 
         <!-- Table for purchase history items -->
