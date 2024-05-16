@@ -14,12 +14,15 @@ let LocationModel = {
         return localStorage.getItem('address') || ''; // Get stored address from local storage
     },
     setAddress: function(address) {
-        localStorage.setItem('address', address); // Set address in local storage
+        localStorage.setItem('address', JSON.stringify(address));
+        
     },
     getOrderOption: function() {
         return localStorage.getItem('orderOption') || ''; // Get stored order option from local storage
     },
     setOrderOption: function(orderOption) {
-        localStorage.setItem('orderOption', orderOption); // Set order option in local storage
+        // Lagre leveringsalternativet i localStorage
+localStorage.setItem('orderOption', JSON.stringify(orderOption));
+
     }
 };

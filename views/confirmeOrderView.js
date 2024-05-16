@@ -114,9 +114,17 @@ const ShoppingCartView = {
 
     
     
-    renderDeliveryOption: function(deliveryOption) {
-        document.querySelector('.delivery-option').innerText = deliveryOption ? `${deliveryOption.address}, ${deliveryOption.location}` : '';
+    renderDeliveryOption: function(deliveryAddress) {
+        const deliveryOptionElement = document.querySelector('.delivery-option');
+
+        // Fjern hermetegn fra adressen og lokasjonen før de settes inn i HTML
+        const deliveryAddressString = (deliveryAddress.address || '').replace(/"/g, '');
+        const deliveryLocationString = (deliveryAddress.location || '').replace(/"/g, '');
+
+        // Sett inn adressen og lokasjonen uten hermetegn i HTML
+        deliveryOptionElement.innerText = deliveryAddressString + (deliveryLocationString ? `, ${deliveryLocationString}` : '');
     },
+    
     renderReservationDetails: function(reservationDetails) {
         document.querySelector('.reservation-details').innerText = reservationDetails || '';
     }
