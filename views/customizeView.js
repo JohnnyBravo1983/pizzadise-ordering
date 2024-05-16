@@ -16,6 +16,7 @@ const customizeView = {
 
     handleSizeSelection: customizeController.handleSizeSelection,
     
+    
     handleAddButtonClick: customizeController.handleAddButtonClick,
 
     handleFormReset: function(event) {
@@ -123,11 +124,25 @@ function updateFromLocalStorage() {
                 }
             }    
         });
-    } else {
-        // Gi en feilmelding hvis cartItems ikke er en matrise
-        console.error('cartItems is not an array:', cartItems);
-    }
+     // Beregn totalprisen
+     const totalPrice = customizeController.calculateTotalPrice();
+     // Finn det nye HTML-elementet for totalprisen
+     let totalPriceParagraph = document.querySelector('#totalPrice');
+     // Hvis elementet ikke finnes, opprett det
+     if (!totalPriceParagraph) {
+         totalPriceParagraph = document.createElement('p');
+         totalPriceParagraph.id = 'totalPrice';
+         selectedPizzaDiv.appendChild(totalPriceParagraph);
+     }
+     // Oppdater innholdet til det nye HTML-elementet med den beregnede totalprisen
+     totalPriceParagraph.textContent = `Total Price: ${totalPrice} NOK`;
+ } else {
+     // Gi en feilmelding hvis cartItems ikke er en matrise
+     console.error('cartItems is not an array:', cartItems);
+ }
 }
+
+
 
 
 

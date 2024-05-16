@@ -51,6 +51,7 @@ handleSizeSelection: function(event) {
     } else {
         console.error('No pizza selected for size change');
     }
+    customizeController.updateView();
 },
 
 
@@ -93,6 +94,7 @@ handleAddButtonClick: function(event) {
     } else {
         console.error('No pizza selected for adding toppings');
     }
+    customizeController.updateView();
 },
 
 // Metode for å tilbakestille størrelses- og toppings-inputene for alle pizzaer
@@ -132,6 +134,7 @@ handleReset: function() {
         toppingsParagraph.textContent = 'Extra Toppings: '; // Tilbakestill ekstra toppings
         toppingsParagraph.dataset.extraToppings = ''; // Tilbakestill datasettet
     });
+    customizeController.updateView();
 },
 
 
@@ -147,6 +150,50 @@ handleReset: function() {
 // Metode for å laste allergier ved hjelp av customizeModel
 loadAllergies: function() {
     return customizeModel.loadAllergies();
+},
+
+
+// Metode for å beregne totalprisen for alle pizzaene i handlekurven
+calculateTotalPrice: function() {
+    const cartItems = customizeModel.pizzas.filter(item => item.category === 'pizza');
+    let totalPrice = 0;
+
+    cartItems.forEach(item => {
+        // Legg til basisprisen
+        totalPrice += item.price;
+
+        // Juster prisen basert på størrelsen
+        if (item.size === 'small') {
+            totalPrice *= 1.0;
+        } else if (item.size === 'medium') {
+            totalPrice *= 1.2;
+        } else if (item.size === 'large') {
+            totalPrice *= 1.5;
+        }
+
+        // Legg til prisen for ekstra pålegg
+        item.extraToppings.forEach(topping => {
+            // Anta at hver ekstra topping har en fast pris på 20
+            const toppingPrice = 20;
+            totalPrice += toppingPrice;
+        });
+    });
+
+    return totalPrice;
+},
+
+
+ // Metode for å oppdatere visningen etter endringer i handlekurven
+ updateView: function() {
+    // Oppdater totalprisen
+    const totalPrice = this.calculateTotalPrice();
+    let totalPriceParagraph = document.querySelector('#totalPrice');
+    if (!totalPriceParagraph) {
+        totalPriceParagraph = document.createElement('p');
+        totalPriceParagraph.id = 'totalPrice';
+        document.querySelector('.selectedPizza').appendChild(totalPriceParagraph);
+    }
+    totalPriceParagraph.textContent = `Total Price: ${totalPrice} NOK`;
 },
 
 
