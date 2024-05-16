@@ -59,13 +59,6 @@ const ShoppingCartController = {
     // Send leveringsadressen til view for å bli vist i HTML uten hermetegn
     ShoppingCartView.renderDeliveryOption(deliveryAddress);
 
-
-
-
-
-
-      const reservationDetails = items.find(item => item.reservationDetails);
-      ShoppingCartView.renderReservationDetails(reservationDetails);
       const totalPrice = ShoppingCartModel.calculateTotalPrice(items);
       ShoppingCartView.renderTotalPrice(totalPrice);
       console.log("items ", items);
