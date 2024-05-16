@@ -41,7 +41,7 @@ class StoreConfirmationView {
             pizzaTableBody.innerHTML += `
                 <tr>
                     <td scope="row" class="pizza-name">${item.name}</td>
-                    <td scope="row" class="extraToppings">${item.type ? item.type : 'No type'}</td>
+                    <td scope="row" class="extraToppings"> <b> Type: </b> ${item.type ? item.type :'No type'}, <b> Extra toppings: </b>${item.extraToppings}</td>
                     <td scope="row" class="price">${item.price} kr</td>
                 </tr>
             `;
