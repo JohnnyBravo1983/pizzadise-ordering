@@ -80,6 +80,11 @@ let ShoppingCartView = {
             cartItem.appendChild(removeButton);
 
             cartList.appendChild(cartItem);
+
+                                    // Add space between items
+                                    cartItem.appendChild(document.createElement('br'));
+                                    // Add space between items
+                                    cartItem.appendChild(document.createElement('br'));
         });
 
         // Create element to display total price
