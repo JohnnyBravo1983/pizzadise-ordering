@@ -4,7 +4,6 @@ window.accesories = [
     { storeLocation: "Revetalgata 2"},
     
     { takeAwayOption: "Take away"},
-    { takeAwayOption: "Dine-in"},
     { takeAwayOption: "Order home"},
 ];
 
