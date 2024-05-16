@@ -16,11 +16,8 @@ const StoreLocationController = {
             LocationModel.setOrderOption(checkedOption);
             console.log(selectedAddress);
             
-            // Redirect based on selected option
-            if (checkedOption === 'dinein') {
-                // Redirect to the reservation page for Dine-in
-                window.location.href = 'reservation.html';
-            } else if (checkedOption === 'takeaway' || checkedOption === 'orderhome') {
+
+            if (checkedOption === 'takeaway' || checkedOption === 'orderhome') {
                 // Redirect to the confirmation page for Take away or Order home
                 window.location.href = 'confirmeOrder.html';
             } else {

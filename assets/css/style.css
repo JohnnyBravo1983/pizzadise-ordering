@@ -93,6 +93,13 @@ header {
     font-size: 25px; /* Set font size */
 }
 
+.remove-button {
+    position: fixed;
+    margin-left: 1rem;
+}
+
+
+
 
 /* Responsive Layout */
 @media screen and (max-width: 768px) {
