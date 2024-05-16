@@ -133,12 +133,16 @@ body {
   margin-top: 10px;
 }
 
-.collapse-btn {
+.collapse-btn, .add-to-cart-btn {
   background-color: #f4f4f4;
   border: 1px solid #ddd;
   padding: 5px 10px;
   cursor: pointer;
   margin-top: 10px;
+}
+
+.collapse-btn {
+  margin-right: 10px;
 }
 
 /* Style for the entire purchase history table */

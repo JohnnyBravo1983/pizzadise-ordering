@@ -49,6 +49,7 @@ const ShoppingCartController = {
 
 // Initialize the application
 document.addEventListener('DOMContentLoaded', () => {
-    ShoppingCartController.init();
+  // Your code here
+  ShoppingCartController.init();
 });
   

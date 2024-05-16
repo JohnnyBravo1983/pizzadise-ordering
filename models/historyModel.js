@@ -17,7 +17,7 @@ export class historyModel {
                     "purchaseDate": "2023-10-04",
                     "totalPrice": "34.95",
                     "items": [
-                        { name: "Ham and Pepperoni", category: "lactose-free", price: 200 },
+                        { name: "Ham", type: "gluten-free", category: "pizza", description: "Ham og oregano. Contains: milk, wheat", price: 150, size: "", extraToppings: [] },
                         { name: "Cola", category: "drinks", price: 50 }
                     ]
                 },
@@ -25,10 +25,10 @@ export class historyModel {
                     "purchaseDate": "2023-10-05",
                     "totalPrice": "45.00",
                     "items": [
-                        { name: "Pepperoni", category: "meat", price: 300 },
-                        { name: "Root Beer", category: "drinks", price: 50 },
-                        { name: "Garlic Bread", category: "accessory", price: 100 },
-                        { name: "Chicken Wings", category: "accessory", price: 150 }
+                        { name: "Pepperoni", type: "italian", category: "pizza", description: "Pepperoni and oregano. Contains: milk, wheat", price: 160, size: "", extraToppings: [] },
+                        { name: "Fanta", category: "drinks", price: 50 },
+                        { name: "Garlic", category: "sauce", price: 30 },
+                        { name: "Mayo", category: "sauce", price: 30 }
                     ]
                 }
             };
