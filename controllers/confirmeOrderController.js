@@ -31,10 +31,12 @@ document.addEventListener('DOMContentLoaded', () => {
 const ShoppingCartController = {
   init: function() {
       const items = ShoppingCartModel.getData();
+      console.log('Items: ' + JSON.stringify(items));
       const pizzas = items.filter(item => item.category === 'pizza');
       const saucesAndDrinks = items.filter(item => item.category !== 'pizza');
       ShoppingCartView.renderPizza(pizzas);
       ShoppingCartView.renderSauceAndDrinks(saucesAndDrinks);
+
 
 
 
@@ -56,6 +58,7 @@ const ShoppingCartController = {
 
     // Send leveringsadressen til view for å bli vist i HTML uten hermetegn
     ShoppingCartView.renderDeliveryOption(deliveryAddress);
+
 
 
 

@@ -21,8 +21,11 @@ let LocationModel = {
         return localStorage.getItem('orderOption') || ''; // Get stored order option from local storage
     },
     setOrderOption: function(orderOption) {
+
         // Lagre leveringsalternativet i localStorage
 localStorage.setItem('orderOption', JSON.stringify(orderOption));
 
+
     }
 };
+
