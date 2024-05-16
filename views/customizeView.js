@@ -75,49 +75,52 @@ function updateFromLocalStorage() {
 
         // Gå gjennom hver pizza i cartItems
         cartItems.forEach((item, index) => {
-            // Hent pizzaens ID
-            const pizzaId = item.id;
+            // Sjekk om pizzaen tilhører kategorien 'pizza'
+            if (item.category === 'pizza') {
+                // Hent pizzaens ID
+                const pizzaId = item.id;
 
-            // Opprett et nytt div-element for pizzaen
-            const pizzaDiv = document.createElement('div');
+                // Opprett et nytt div-element for pizzaen
+                const pizzaDiv = document.createElement('div');
 
-            // Opprett et paragraph-element for pizzaens navn og sett innholdet til pizzaens navn
-            const pizzaContent = document.createElement('p');
-            pizzaContent.textContent = `${item.name}`;
-            pizzaDiv.appendChild(pizzaContent);
+                // Opprett et paragraph-element for pizzaens navn og sett innholdet til pizzaens navn
+                const pizzaContent = document.createElement('p');
+                pizzaContent.textContent = `${item.name}`;
+                pizzaDiv.appendChild(pizzaContent);
 
-            // Opprett et paragraph-element for pizzaens størrelse og sett innholdet til størrelsen
-            const sizeParagraph = document.createElement('p');
-            sizeParagraph.className = 'pizza-size';
-            sizeParagraph.textContent = `Size: ${item.size}`;
-            pizzaDiv.appendChild(sizeParagraph);
+                // Opprett et paragraph-element for pizzaens størrelse og sett innholdet til størrelsen
+                const sizeParagraph = document.createElement('p');
+                sizeParagraph.className = 'pizza-size';
+                sizeParagraph.textContent = `Size: ${item.size}`;
+                pizzaDiv.appendChild(sizeParagraph);
 
-            // Opprett et paragraph-element for ekstra pålegg og sett innholdet til "Extra Toppings: "
-            const extraToppingsParagraph = document.createElement('p');
-            extraToppingsParagraph.id = `extra-toppings-${pizzaId}`;
-            extraToppingsParagraph.textContent = "Extra Toppings: " + (item.extraToppings ? item.extraToppings.join(', ') : "");
-            extraToppingsParagraph.dataset.extraToppings = item.extraToppings ? item.extraToppings.join(', ') : "";
-            pizzaDiv.appendChild(extraToppingsParagraph);
+                // Opprett et paragraph-element for ekstra pålegg og sett innholdet til "Extra Toppings: "
+                const extraToppingsParagraph = document.createElement('p');
+                extraToppingsParagraph.id = `extra-toppings-${pizzaId}`;
+                extraToppingsParagraph.textContent = "Extra Toppings: " + (item.extraToppings ? item.extraToppings.join(', ') : "");
+                extraToppingsParagraph.dataset.extraToppings = item.extraToppings ? item.extraToppings.join(', ') : "";
+                pizzaDiv.appendChild(extraToppingsParagraph);
 
-            // Opprett en radioknapp for å redigere pizzaen og sett attributtene
-            const editRadio = document.createElement('input');
-            editRadio.type = 'radio';
-            editRadio.name = 'edit-pizza';
-            editRadio.value = pizzaId;
-            pizzaDiv.appendChild(editRadio);
+                // Opprett en radioknapp for å redigere pizzaen og sett attributtene
+                const editRadio = document.createElement('input');
+                editRadio.type = 'radio';
+                editRadio.name = 'edit-pizza';
+                editRadio.value = pizzaId;
+                pizzaDiv.appendChild(editRadio);
 
-            // Opprett en etikett for redigering og sett innholdet til "Edit"
-            const editLabel = document.createElement('label');
-            editLabel.textContent = "Edit";
-            pizzaDiv.appendChild(editLabel);
+                // Opprett en etikett for redigering og sett innholdet til "Edit"
+                const editLabel = document.createElement('label');
+                editLabel.textContent = "Edit";
+                pizzaDiv.appendChild(editLabel);
 
-            // Legg til pizzaDiv til selectedPizzaDiv
-            selectedPizzaDiv.appendChild(pizzaDiv);
+                // Legg til pizzaDiv til selectedPizzaDiv
+                selectedPizzaDiv.appendChild(pizzaDiv);
 
-            // Legg til en horisontal linje mellom pizzaene, unntatt den siste
-            if (index < cartItems.length - 1) {
-                const hr = document.createElement('hr');
-                selectedPizzaDiv.appendChild(hr);
+                // Legg til en horisontal linje mellom pizzaene, unntatt den siste
+                if (index < cartItems.length - 1) {
+                    const hr = document.createElement('hr');
+                    selectedPizzaDiv.appendChild(hr);
+                }
             }    
         });
     } else {
@@ -125,6 +128,7 @@ function updateFromLocalStorage() {
         console.error('cartItems is not an array:', cartItems);
     }
 }
+
 
 
 updateFromLocalStorage();
