@@ -68,6 +68,18 @@ savePizzas: function() {
     console.log('Pizzas saved to LocalStorage');
 },
 
+/*
+// Metode for å oppdatere prisen til en pizza med gitt indeks
+updatePizzaPrice: function(index, newPrice) {
+    if (index >= 0 && index < this.pizzas.length) {
+        this.pizzas[index].price = newPrice;
+        this.savePizzas(); // Lagre de oppdaterte pizzaene til Local Storage
+    } else {
+        console.error('Invalid index provided');
+    }
+},
+*/
+
 // Legg til en metode for å lagre allergier i Local Storage
 saveAllergies: function(allergies) {
     localStorage.setItem('allergies', JSON.stringify(allergies));

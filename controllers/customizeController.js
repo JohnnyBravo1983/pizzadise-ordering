@@ -95,6 +95,7 @@ handleAddButtonClick: function(event) {
         console.error('No pizza selected for adding toppings');
     }
     customizeController.updateView();
+    
 },
 
 // Metode for å tilbakestille størrelses- og toppings-inputene for alle pizzaer
@@ -153,34 +154,43 @@ loadAllergies: function() {
 },
 
 
-// Metode for å beregne totalprisen for alle pizzaene i handlekurven
 calculateTotalPrice: function() {
     const cartItems = customizeModel.pizzas.filter(item => item.category === 'pizza');
     let totalPrice = 0;
 
     cartItems.forEach(item => {
-        // Legg til basisprisen
-        totalPrice += item.price;
-
         // Juster prisen basert på størrelsen
+        let adjustedPrice = item.price;
         if (item.size === 'small') {
-            totalPrice *= 1.0;
+            adjustedPrice *= 1.0;
         } else if (item.size === 'medium') {
-            totalPrice *= 1.2;
+            adjustedPrice *= 1.2;
         } else if (item.size === 'large') {
-            totalPrice *= 1.5;
+            adjustedPrice *= 1.5;
         }
 
         // Legg til prisen for ekstra pålegg
         item.extraToppings.forEach(topping => {
             // Anta at hver ekstra topping har en fast pris på 20
-            const toppingPrice = 20;
-            totalPrice += toppingPrice;
+            adjustedPrice += 20;
         });
+
+        // Legg til justert pris i totalprisen
+        totalPrice += adjustedPrice;
+
+     /*   // Oppdater prisen til pizzaen i customizeModel
+        const pizzaIndex = customizeModel.pizzas.findIndex(pizza => pizza.id === item.id);
+        if (pizzaIndex !== -1) {
+            customizeModel.updatePizzaPrice(pizzaIndex, adjustedPrice);
+        } else {
+            console.error('Pizza not found in customizeModel');
+        }    */
     });
 
     return totalPrice;
 },
+
+
 
 
  // Metode for å oppdatere visningen etter endringer i handlekurven
