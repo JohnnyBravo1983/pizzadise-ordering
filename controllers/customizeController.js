@@ -129,9 +129,11 @@ handleReset: function() {
         sizeParagraph.textContent = 'Size: ';
     });
     selectedPizzaDiv.querySelectorAll('[id^="extra-toppings-"]').forEach(toppingsParagraph => {
-        toppingsParagraph.textContent = 'Extra Toppings: ';
+        toppingsParagraph.textContent = 'Extra Toppings: '; // Tilbakestill ekstra toppings
+        toppingsParagraph.dataset.extraToppings = ''; // Tilbakestill datasettet
     });
 },
+
 
 
 
