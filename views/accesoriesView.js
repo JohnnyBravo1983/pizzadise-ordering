@@ -50,7 +50,7 @@ let ShoppingCartViewAccesories = {
 
         // Create element to display total price
         const totalPriceElement = document.createElement('p');
-        totalPriceElement.textContent = `Total Price: $${totalPrice.toFixed(2)}`;
+        totalPriceElement.textContent = `Total Price: ${totalPrice.toFixed(2)} NOK`;
         cartContainer.appendChild(totalPriceElement);
     }
 };
