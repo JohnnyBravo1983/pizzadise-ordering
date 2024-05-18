@@ -20,13 +20,18 @@ const customizeController = {
         selectedPizzaIndex = index;
     },
 
-    // Metode for å generere unike ID-er til pizzaene
     generatePizzaIds: function(cartItems) {
         cartItems.forEach((item, index) => {
-            item.id = `pizza-${index + 1}`;
-            item.index = index; // Legg til en egenskap for indeksen til pizzaen
+            if (item.category === 'pizza') {
+                item.id = `pizza-${index + 1}`;
+                item.index = index; // Legg til en egenskap for indeksen til pizzaen
+            } else {
+                // Fjern id fra objekter som ikke er pizza
+                delete item.id;
+            }
         });
     },
+    
 
 
 
