@@ -58,3 +58,4 @@ function calculatePrice(itemName, category) {
         return 0; // Or whatever default price you want to set
     }
 }
+
