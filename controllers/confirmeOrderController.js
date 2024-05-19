@@ -29,6 +29,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 // Controller
 // confirmeOrderController.js
+// confirmeOrderController.js
 
 import { ShoppingCartModel } from '../models/confirmeOrderModel.js';
 import { ShoppingCartView } from '../views/confirmeOrderView.js';

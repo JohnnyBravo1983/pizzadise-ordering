@@ -32,7 +32,7 @@ class StoreConfirmationView {
   
 
 
-// confirmeOrderView.js
+  // confirmeOrderView.js
 
 const ShoppingCartView = {
   renderPizza: function(pizzaItems) {
@@ -44,38 +44,14 @@ const ShoppingCartView = {
         <tr>
           <td scope="row" class="pizza-name">${item.name}</td>
           <td scope="row" class="extraToppings"><b> Type: </b> ${item.type ? item.type : 'No type'}, <b> Extra toppings: </b>${item.extraToppings ? item.extraToppings.join(", ") : ''}</td>
-          <td scope="row" class="price">${item.price} NOK</td>
+          <td scope="row" class="price">${item.price} kr</td>
         </tr>
-      `;
-    });
-
-    this.renderMobilePizza(pizzaItems);
-  },
-
-  renderMobilePizza: function(pizzaItems) {
-    const mobileOrderContainer = document.querySelector('.confirmation .mobile-order');
-    mobileOrderContainer.innerHTML = '';
-
-    pizzaItems.forEach(item => {
-      mobileOrderContainer.innerHTML += `
-        <div class="mobile-order-item">
-          <div class="label">Pizza:</div>
-          <div class="pizza-name">${item.name}</div>
-          <div class="label">Customize:</div>
-          <div class="extraToppings"><b>Type:</b> ${item.type ? item.type : 'No type'}, <b>Extra toppings:</b> ${item.extraToppings ? item.extraToppings.join(", ") : ''}</div>
-          <div class="label">Price:</div>
-          <div class="price">${item.price} NOK</div>
-        </div>
       `;
     });
   },
 
   renderSauceAndDrinks: function(sauceAndDrinkItems) {
     const sauceAndDrinksTableBody = document.querySelector('.confirmation .order tbody.sauceAndDrinks');
-    if (!sauceAndDrinksTableBody) {
-      console.error("Could not find tbody element for sauce and drinks.");
-      return;
-    }
     sauceAndDrinksTableBody.innerHTML = '';
 
     sauceAndDrinkItems.forEach(item => {
@@ -83,58 +59,23 @@ const ShoppingCartView = {
         <tr>
           <td scope="row" class="accessories-name">${item.name}</td>
           <td scope="row"></td>
-          <td scope="row" class="price">${item.price} NOK</td>
+          <td scope="row" class="price">${item.price} kr</td>
         </tr>
-      `;
-    });
-
-    this.renderMobileSauceAndDrinks(sauceAndDrinkItems);
-  },
-
-  renderMobileSauceAndDrinks: function(sauceAndDrinkItems) {
-    const mobileOrderContainer = document.querySelector('.confirmation .mobile-order');
-    sauceAndDrinkItems.forEach(item => {
-      mobileOrderContainer.innerHTML += `
-        <div class="mobile-order-item">
-          <div class="label">Accessories:</div>
-          <div class="accessories-name">${item.name}</div>
-          <div class="label">Price:</div>
-          <div class="price">${item.price} NOK</div>
-        </div>
       `;
     });
   },
 
   renderTotalPrice: function(totalPrice) {
     const totalPriceElement = document.querySelector('.confirmation .total-price');
-    const mobileTotalPriceElement = document.querySelector('.confirmation .mobile-total-price');
     if (totalPriceElement) {
-      totalPriceElement.innerText = `${totalPrice} NOK`;
+      totalPriceElement.innerText = `${totalPrice} kr`;
     } else {
       console.error("Total price element not found.");
     }
-
-    if (mobileTotalPriceElement) {
-      mobileTotalPriceElement.innerText = `Total price: ${totalPrice} NOK`;
-    } else {
-      console.error("Mobile total price element not found.");
-    }
-  },
-
-  calculateTotalPrice: function(pizzaItems, sauceAndDrinkItems) {
-    let totalPrice = 0;
-    pizzaItems.forEach(item => {
-      totalPrice += item.price;
-    });
-    sauceAndDrinkItems.forEach(item => {
-      totalPrice += item.price;
-    });
-    return totalPrice;
   },
 
   renderDeliveryOption: function(deliveryAddress) {
     const deliveryOptionElement = document.querySelector('.delivery-option');
-
     const deliveryAddressString = (deliveryAddress.address || '').replace(/"/g, '');
     const deliveryLocationString = (deliveryAddress.location || '').replace(/"/g, '');
 
@@ -146,7 +87,19 @@ const ShoppingCartView = {
     this.renderSauceAndDrinks(sauceAndDrinkItems);
     const totalPrice = this.calculateTotalPrice(pizzaItems, sauceAndDrinkItems);
     this.renderTotalPrice(totalPrice);
+  },
+
+  calculateTotalPrice: function(pizzaItems, sauceAndDrinkItems) {
+    let totalPrice = 0;
+    pizzaItems.forEach(item => {
+      totalPrice += item.price;
+    });
+    sauceAndDrinkItems.forEach(item => {
+      totalPrice += item.price;
+    });
+    return totalPrice;
   }
 };
 
 export { ShoppingCartView };
+

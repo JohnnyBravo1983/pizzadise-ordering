@@ -25,8 +25,7 @@ class StoreConfirmationModel {
 
 
   */
-  // Model
-// confirmeOrderModel.js
+  // Model// confirmeOrderModel.js
 
 const ShoppingCartModel = {
   getData: function() {
@@ -47,7 +46,6 @@ const ShoppingCartModel = {
 };
 
 export { ShoppingCartModel };
-
 
 
 
