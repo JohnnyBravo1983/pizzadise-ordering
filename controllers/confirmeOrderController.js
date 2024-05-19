@@ -28,46 +28,62 @@ document.addEventListener('DOMContentLoaded', () => {
   */
 
 // Controller
+// confirmeOrderController.js
+
+import { ShoppingCartModel } from '../models/confirmeOrderModel.js';
+import { ShoppingCartView } from '../views/confirmeOrderView.js';
+import { database } from '../configs/firebaseConfig.js';
+import { ref, push } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js';
+
 const ShoppingCartController = {
   init: function() {
-      const items = ShoppingCartModel.getData();
-      console.log('Items: ' + JSON.stringify(items));
-      const pizzas = items.filter(item => item.category === 'pizza');
-      const saucesAndDrinks = items.filter(item => item.category !== 'pizza');
-      ShoppingCartView.renderPizza(pizzas);
-      ShoppingCartView.renderSauceAndDrinks(saucesAndDrinks);
+    const items = ShoppingCartModel.getData();
+    console.log('Items: ' + JSON.stringify(items));
+    const pizzas = items.filter(item => item.category === 'pizza');
+    const saucesAndDrinks = items.filter(item => item.category !== 'pizza');
+    ShoppingCartView.renderPizza(pizzas);
+    ShoppingCartView.renderSauceAndDrinks(saucesAndDrinks);
 
+    const orderOption = ShoppingCartModel.getDataOrderOption() || "";
+    console.log("Order option from controller:", orderOption);
 
+    const address = ShoppingCartModel.getAddress() || "";
+    console.log("Address from controller:", address);
 
-
-
-       // Hent orderOption
-    const orderOption = ShoppingCartModel.getDataOrderOption() || ""; // Sørg for at det alltid er en verdi
-
-    console.log("Order option from controller:", orderOption); // Sjekk verdien av orderOption
-
-    // Hent adressen
-    const address = ShoppingCartModel.getAddress() || ""; // Sørg for at det alltid er en verdi
-
-    console.log("Address from controller:", address); // Sjekk verdien av address
-
-    // Bygg opp leveringsadressen som et objekt
     const deliveryAddress = { address: address, location: orderOption };
-
-    console.log("Delivery address from controller:", deliveryAddress); // Sjekk verdien av deliveryAddress
-
-    // Send leveringsadressen til view for å bli vist i HTML uten hermetegn
+    console.log("Delivery address from controller:", deliveryAddress);
     ShoppingCartView.renderDeliveryOption(deliveryAddress);
 
-      const totalPrice = ShoppingCartModel.calculateTotalPrice(items);
-      ShoppingCartView.renderTotalPrice(totalPrice);
-      console.log("items ", items);
+    const totalPrice = ShoppingCartModel.calculateTotalPrice(items);
+    ShoppingCartView.renderTotalPrice(totalPrice);
+    console.log("items ", items);
+
+    document.querySelector('.confirm-order').addEventListener('click', this.handleConfirmOrderClick.bind(this, items, deliveryAddress, totalPrice));
+  },
+
+  handleConfirmOrderClick: function(items, deliveryAddress, totalPrice) {
+    const orderData = {
+      items,
+      deliveryAddress,
+      totalPrice,
+      paymentMethod: 'Vipps',
+      orderDate: new Date().toISOString()
+    };
+
+    const ordersRef = ref(database, 'orders');
+    push(ordersRef, orderData)
+      .then(() => {
+        alert('Order successfully placed!');
+        window.location.href = 'confirmationPage.html';
+      })
+      .catch(error => {
+        console.error('Error placing order: ', error);
+      });
   }
 };
 
-// Initialize the application
 document.addEventListener('DOMContentLoaded', () => {
-  // Your code here
   ShoppingCartController.init();
 });
-  
+
+export { ShoppingCartController };

@@ -31,78 +31,74 @@ class StoreConfirmationView {
   */
   
 
+// confirmeOrderView.js
 
-  const ShoppingCartView = {
+const ShoppingCartView = {
     renderPizza: function(pizzaItems) {
-        const pizzaTableBody = document.querySelector('.confirmation .order tbody');
-        pizzaTableBody.innerHTML = '';
-
-        pizzaItems.forEach(item => {
-            pizzaTableBody.innerHTML += `
-                <tr>
-                    <td scope="row" class="pizza-name">${item.name}</td>
-                    <td scope="row" class="extraToppings"> <b> Type: </b> ${item.type ? item.type :'No type'}, <b> Extra toppings: </b>${item.extraToppings}</td>
-                    <td scope="row" class="price">${item.price} kr</td>
-                </tr>
-            `;
-        });
+      const pizzaTableBody = document.querySelector('.confirmation .order tbody.pizzas');
+      pizzaTableBody.innerHTML = '';
+  
+      pizzaItems.forEach(item => {
+        pizzaTableBody.innerHTML += `
+          <tr>
+            <td scope="row" class="pizza-name">${item.name}</td>
+            <td scope="row" class="extraToppings"><b> Type: </b> ${item.type ? item.type : 'No type'}, <b> Extra toppings: </b>${item.extraToppings ? item.extraToppings.join(", ") : ''}</td>
+            <td scope="row" class="price">${item.price} kr</td>
+          </tr>
+        `;
+      });
     },
-
+  
     renderSauceAndDrinks: function(sauceAndDrinkItems) {
-        const sauceAndDrinksTableBody = document.querySelector('.confirmation .order tbody:nth-of-type(2)');
-        if (!sauceAndDrinksTableBody) {
-            console.error("Could not find tbody element for sauce and drinks.");
-            return;
-        }
-        sauceAndDrinksTableBody.innerHTML = '';
-    
-        sauceAndDrinkItems.forEach(item => {
-            sauceAndDrinksTableBody.innerHTML += `
-                <tr>
-                    <td scope="row" class="accessories-name">${item.name}</td>
-                    <td scope="row"></td>
-                    <td scope="row" class="price">${item.price} kr</td>
-                </tr>
-            `;
-        });
+      const sauceAndDrinksTableBody = document.querySelector('.confirmation .order tbody.sauceAndDrinks');
+      sauceAndDrinksTableBody.innerHTML = '';
+  
+      sauceAndDrinkItems.forEach(item => {
+        sauceAndDrinksTableBody.innerHTML += `
+          <tr>
+            <td scope="row" class="accessories-name">${item.name}</td>
+            <td scope="row"></td>
+            <td scope="row" class="price">${item.price} kr</td>
+          </tr>
+        `;
+      });
     },
-
+  
     renderTotalPrice: function(totalPrice) {
-        const totalPriceElement = document.querySelector('.confirmation .total-price');
-        if (totalPriceElement) {
-            totalPriceElement.innerText = `${totalPrice} kr`;
-        } else {
-            console.error("Total price element not found.");
-        }
-    },   
-
-    calculateTotalPrice: function(pizzaItems, sauceAndDrinkItems) {
-        let totalPrice = 0;
-        pizzaItems.forEach(item => {
-            totalPrice += item.price;
-        });
-        sauceAndDrinkItems.forEach(item => {
-            totalPrice += item.price;
-        });
-        return totalPrice;
+      const totalPriceElement = document.querySelector('.confirmation .total-price');
+      if (totalPriceElement) {
+        totalPriceElement.innerText = `${totalPrice} kr`;
+      } else {
+        console.error("Total price element not found.");
+      }
     },
-
+  
     renderDeliveryOption: function(deliveryAddress) {
-        const deliveryOptionElement = document.querySelector('.delivery-option');
-
-        // Remove quotes from the address and location before inserting into HTML
-        const deliveryAddressString = (deliveryAddress.address || '').replace(/"/g, '');
-        const deliveryLocationString = (deliveryAddress.location || '').replace(/"/g, '');
-
-        // Insert the address and location without quotes into HTML
-        deliveryOptionElement.innerText = deliveryAddressString + (deliveryLocationString ? `, ${deliveryLocationString}` : '');
+      const deliveryOptionElement = document.querySelector('.delivery-option');
+      const deliveryAddressString = (deliveryAddress.address || '').replace(/"/g, '');
+      const deliveryLocationString = (deliveryAddress.location || '').replace(/"/g, '');
+  
+      deliveryOptionElement.innerText = deliveryAddressString + (deliveryLocationString ? `, ${deliveryLocationString}` : '');
     },
-
+  
     render: function(pizzaItems, sauceAndDrinkItems) {
-        this.renderPizza(pizzaItems);
-        this.renderSauceAndDrinks(sauceAndDrinkItems);
-        const totalPrice = this.calculateTotalPrice(pizzaItems, sauceAndDrinkItems);
-        this.renderTotalPrice(totalPrice);
+      this.renderPizza(pizzaItems);
+      this.renderSauceAndDrinks(sauceAndDrinkItems);
+      const totalPrice = this.calculateTotalPrice(pizzaItems, sauceAndDrinkItems);
+      this.renderTotalPrice(totalPrice);
+    },
+  
+    calculateTotalPrice: function(pizzaItems, sauceAndDrinkItems) {
+      let totalPrice = 0;
+      pizzaItems.forEach(item => {
+        totalPrice += item.price;
+      });
+      sauceAndDrinkItems.forEach(item => {
+        totalPrice += item.price;
+      });
+      return totalPrice;
     }
-};
-
+  };
+  
+  export { ShoppingCartView };
+  
