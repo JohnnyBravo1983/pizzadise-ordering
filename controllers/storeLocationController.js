@@ -1,36 +1,45 @@
-// Wait for the DOM content to be fully loaded
-document.addEventListener('DOMContentLoaded', () => {
-    // Create an instance of StoreLocationModel and StoreLocationView
-    const model = new StoreLocationModel();
-    const view = new StoreLocationView();
+const StoreLocationController = {
+    init: function() {
+        // Initialize any setup tasks for the controller
+        const nextButton = document.querySelector('.footer .next');
+        const radioButtons = document.querySelectorAll('input[name="drone"]');
+        const addressList = document.getElementById('adress-list');
 
-    // Get store locations from the model
-    const locations = model.getLocations();
-    
-    // Render store locations in the view
-    view.renderLocations(locations);
+        nextButton.addEventListener('click', function(e) {
+            e.preventDefault(); // Prevent default link behavior
 
-    // Add click event listener to the 'Next' link
-    const nextLink = document.querySelector('.next a');
-    nextLink.addEventListener('click', (event) => {
-        event.preventDefault(); // Prevent default link behavior
+            const checkedOption = document.querySelector('input[name="drone"]:checked').value;
+            const selectedAddress = addressList.value;
 
-        // Get the value of the selected order option
-        const selectedOption = document.querySelector('input[name="order-option"]:checked').value;
-        
-        // Check if Dine-in is selected
-        if (selectedOption === 'dewey') {
-            // Redirect to reservation page
-            window.location.href = 'reservation.html';
-        } else {
-            // Handle other options (if needed)
-            console.log('Handle other options');
-        }
-    });
+            // Save selected address and order option in local storage
+            LocationModel.setAddress(selectedAddress);
+            LocationModel.setOrderOption(checkedOption);
+            console.log(selectedAddress);
+            
 
-    // Add click event listener to the 'Back' button
-    const backButton = document.querySelector('.back');
-    backButton.addEventListener('click', () => {
-        // Handle back button click
-    });
+            if (checkedOption === 'takeaway' || checkedOption === 'orderhome') {
+                // Redirect to the confirmation page for Take away or Order home
+                window.location.href = 'confirmeOrder.html';
+            } else {
+                // Handle unexpected option selection
+                console.log("Unexpected option selected.");
+            }
+        });
+
+        // Enable/disable Next button based on initial radio button state
+        radioButtons.forEach(function(radioButton) {
+            radioButton.addEventListener('change', function() {
+                if (this.value === 'dinein') {
+                    nextButton.classList.remove('disabled');
+                } else {
+                    nextButton.classList.add('disabled');
+                }
+            });
+        });
+    }
+};
+
+// Initialize the controller
+document.addEventListener('DOMContentLoaded', function() {
+    StoreLocationController.init();
 });

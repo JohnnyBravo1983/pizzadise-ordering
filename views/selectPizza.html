@@ -40,11 +40,13 @@
 
         <nav class="pizza-nav">
             <ul>
-                <li><button class="button" id="american">American</button></li>
-                <li><button class="button" id="italian">Italian</button></li>
-                <li><button class="button" id="chicago">Chicago</button></li>
-                <li><button class="button" id="gluten-free">Gluten free</button></li>
-                <li><button class="button" id="lactose-free">Lactose free</button></li>
+
+                <li><button class="button" data-type="all">All</button></li>
+                <li><button class="button" data-type="american">American</button></li>
+                <li><button class="button" data-type="italian">Italian</button></li>
+                <li><button class="button" data-type="chicago">Chicago</button></li>
+                <li><button class="button" data-type="gluten-free">Gluten free</button></li>
+                <li><button class="button" data-type="lactose-free">Lactose free</button></li>
             </ul>
         </nav>
 
@@ -52,7 +54,7 @@
 
         <div class="flex-container">
             <div class="pizza-container">
-                <div class="individual-pizza">
+                <div class="individual-pizza" id="Ham">
 
                     <img src="../assets/images/Pizza-placeholder-img.jpg" alt="">
 
@@ -60,11 +62,11 @@
 
                     <p>Ham og oregano. Contains: milk, wheat</p>
                     
-                    <button class="button">Select</button>
+                    <button class="select-pizza-button">Select</button>
             
                 </div>
 
-                <div class="individual-pizza">
+                <div class="individual-pizza" id="Pepperoni">
 
                     <img src="../assets/images/Pizza-placeholder-img.jpg" alt="">
 
@@ -72,11 +74,11 @@
 
                     <p>Pepperoni and oregano. Contains: milk, wheat</p>
                 
-                    <button class="button">Select</button>
+                    <button class="select-pizza-button">Select</button>
 
                 </div>
 
-                <div class="individual-pizza">
+                <div class="individual-pizza" id="Ham and Pepperoni">
 
                     <img src="../assets/images/Pizza-placeholder-img.jpg" alt="">
 
@@ -84,11 +86,11 @@
 
                     <p>Ham, pepperoni and oregano. Contains: milk, wheat</p>
                 
-                    <button class="button">Select</button>
+                    <button class="select-pizza-button">Select</button>
 
                 </div>
 
-                <div class="individual-pizza">
+                <div class="individual-pizza" id="Tropical">
 
                     <img src="../assets/images/Pizza-placeholder-img.jpg" alt="">
 
@@ -96,11 +98,11 @@
 
                     <p>Pepperoni, pineapple and oregano. Contains: milk, wheat</p>
                 
-                    <button class="button">Select</button>
+                    <button class="select-pizza-button">Select</button>
 
                 </div>
 
-                <div class="individual-pizza">
+                <div class="individual-pizza" id="Ham and mushroom">
 
                     <img src="../assets/images/Pizza-placeholder-img.jpg" alt="">
 
@@ -108,12 +110,12 @@
 
                     <p>Ham, marinated mushrooms and oregano. Contains: milk, wheat </p>
                 
-                    <button class="button">Select</button>
+                    <button class="select-pizza-button">Select</button>
 
                 </div>
 
                 
-                <div class="individual-pizza">
+                <div class="individual-pizza" id="Pepper steak">
 
                     <img src="../assets/images/Pizza-placeholder-img.jpg" alt="">
 
@@ -121,11 +123,11 @@
 
                     <p>Marinated beef, paprika and oregano. Contains: milk, wheat</p>
                 
-                    <button class="button">Select</button>
+                    <button class="select-pizza-button">Select</button>
 
                 </div>
 
-                <div class="individual-pizza">
+                <div class="individual-pizza" id="Chicken dinner">
 
                     <img src="../assets/images/Pizza-placeholder-img.jpg" alt="">
 
@@ -133,11 +135,11 @@
 
                     <p>Marinated chicken, corn, leek and red pepper. Contains: milk, wheat, soya </p>
                 
-                    <button class="button">Select</button>
+                    <button class="select-pizza-button">Select</button>
 
                 </div>
 
-                <div class="individual-pizza">
+                <div class="individual-pizza" id="Beef'n ham">
 
                     <img src="../assets/images/Pizza-placeholder-img.jpg" alt="">
 
@@ -145,11 +147,11 @@
 
                     <p>Marinated beef, ham and oregano. Contains: milk, wheat</p>
                 
-                    <button class="button">Select</button>
+                    <button class="select-pizza-button">Select</button>
 
                 </div>
 
-                <div class="individual-pizza">
+                <div class="individual-pizza" id="The green">
 
                     <img src="../assets/images/Pizza-placeholder-img.jpg" alt="">
 
@@ -160,11 +162,11 @@
                         cheese mixture. Topped with freshly ground pepper and
                         lime zest. Contains: milk, wheat. Olives may contain olive stones</p>
                 
-                    <button class="button">Select</button>
+                    <button class="select-pizza-button">Select</button>
 
                 </div>
 
-                <div class="individual-pizza">
+                <div class="individual-pizza" id="Garden">
 
                     <img src="../assets/images/Pizza-placeholder-img.jpg" alt="">
 
@@ -175,11 +177,11 @@
                         tasty vegan aioli. Topped with freshly ground pepper
                         and lime zest. Contains: wheat, mustard. Olives may contain olive stones </p>
                 
-                    <button class="button">Select</button>
+                    <button class="select-pizza-button">Select</button>
 
                 </div>
 
-                <div class="individual-pizza">
+                <div class="individual-pizza" id="Thai chicken">
 
                     <img src="../assets/images/Pizza-placeholder-img.jpg" alt="">
 
@@ -189,11 +191,11 @@
                         satay sauce and peanuts. Topped with fresh coriander
                         and lime zest. Contains: milk, wheat, soya, peanut </p>
                 
-                    <button class="button">Select</button>
+                    <button class="select-pizza-button">Select</button>
 
                 </div>
 
-                <div class="individual-pizza">
+                <div class="individual-pizza" id="Rio grande">
 
                     <img src="../assets/images/Pizza-placeholder-img.jpg" alt="">
 
@@ -202,7 +204,7 @@
                     <p>Taco-seasoned minced meat with salsa, jalapeños, paprika and
                         nachips. Topped with lime zest. Contains: milk, wheat</p>
                 
-                    <button class="button">Select</button>
+                    <button class="select-pizza-button">Select</button>
 
                 </div>
 
@@ -237,13 +239,16 @@
     <a href="../index.html" class="back">Back</a>
 </div>
 
-
-
+<br>
+<br>
+<br>
+<br>
+<br>
+<br> 
 
 <script src="../models/selectPizzaModel.js"></script>
 <script src="../views/selectPizzaView.js"></script>
 <script src="../controllers/selectPizzaController.js"></script>
-
 
 
 </body>

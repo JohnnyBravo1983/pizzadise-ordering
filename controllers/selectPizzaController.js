@@ -1,38 +1,84 @@
-// Wait for the DOM content to be fully loaded
-document.addEventListener("DOMContentLoaded", () => {
-    // Create an instance of SelectPizzaModel and SelectPizzaView
-    const model = new SelectPizzaModel();
-    const view = new SelectPizzaView();
+// Function to filter and display pizzas based on type
+window.filterSelection = function(type) {
+    console.log("type selected:", type); // Log the type parameter
+    window.clearPizza(); // Clear the pizza container
+    const pizzas = window.pizzas; // Get pizzas data
+    console.log("Pizzas data:", pizzas); // Log the pizzas data to ensure it's accessible
 
-    // Get all the select buttons for individual pizzas
-    const selectButtons = document.querySelectorAll('.individual-pizza .button');
+    // Check if the type is "all" or specific type
+    if (type === "all") {
+        // If "all", display all pizzas
+        pizzas.forEach(pizza => window.showPizza(pizza));
+    } else {
+        // If specific type, filter pizzas by type and display
+        pizzas.filter(pizza => pizza.type === type)
+              .forEach(pizza => window.showPizza(pizza));
+    }
 
-    // Add click event listeners to each select button
-    selectButtons.forEach(button => {
-        button.addEventListener('click', () => {
-            // Get the pizza name from the button's parent node
-            const pizzaName = button.parentNode.querySelector('h3').innerText;
-            
-            // Add the selected pizza to the cart in the model
-            model.addToCart(pizzaName);
-            
-            // Update the cart UI in the view
-            view.updateCartUI(model.cartItems);
+    // Reattach event listeners after displaying pizzas
+    attachEventListeners();
+};
+
+// Add event listeners to type buttons
+document.querySelectorAll('.button').forEach(item => {
+    item.addEventListener('click', event => {
+        const type = event.target.getAttribute('data-type');
+        window.filterSelection(type);
+    });
+});
+
+// Attach event listeners function
+function attachEventListeners() {
+    document.querySelectorAll('.select-pizza-button').forEach(function(button, index) {
+        button.addEventListener('click', function() {
+            const pizzaNameElement = button.parentNode.querySelector('h3');
+            //console.log('Pizza name element:', pizzaNameElement);
+            if (pizzaNameElement) {
+                const pizzaName = pizzaNameElement.innerText.trim(); // Trim whitespace
+                const pizza = window.pizzas.find(pizza => pizza.pizzaName === pizzaName);
+                if (pizza) {
+                    const item = {
+                        name: pizza.pizzaName,
+                        category: pizza.category,
+                        type: pizza.type,
+                        price: pizza.price,
+                        size: pizza.size,
+                        extraToppings:pizza.extraToppings
+                        // Add more properties as needed
+                    };
+                    ShoppingCartModel.addItem(item);
+                    ShoppingCartView.renderCart(ShoppingCartModel.items);
+                } else {
+                    console.error('Could not find pizza with name:', pizzaName);
+                }
+            } else {
+                console.error('Could not find pizza name element');
+            }
         });
     });
+}
 
-    // Add click event listener to the document to handle remove button clicks
-    document.addEventListener('click', event => {
-        // Check if the clicked element has the 'remove' class
-        if (event.target.classList.contains('remove')) {
-            // Get the pizza name from the clicked element's parent node
-            const pizzaName = event.target.parentNode.querySelector('p').dataset.name;
-            
-            // Remove the selected pizza from the cart in the model
-            model.removeFromCart(pizzaName);
-            
-            // Update the cart UI in the view
-            view.updateCartUI(model.cartItems);
-        }
-    });
+// Call filterSelection function with "all" type when the DOM is fully loaded
+document.addEventListener("DOMContentLoaded", () => {
+    window.filterSelection("all");
+});
+
+// Load saved items from localStorage
+ShoppingCartModel.loadCart();
+
+// Update the view with loaded items
+ShoppingCartView.renderCart(ShoppingCartModel.items);
+
+// Attach event listener to the parent element of remove buttons
+const cartContainer = document.querySelector('.shopping-cart');
+cartContainer.addEventListener('click', function(event) {
+    if (event.target.classList.contains('remove-button')) {
+        // Get the index of the item to remove from the data-index attribute
+        let index = parseInt(event.target.dataset.index);
+        // Remove the item from the shopping cart model
+        ShoppingCartModel.removeItem(index);
+        // Re-render the shopping cart view to reflect the changes
+        ShoppingCartView.renderCart(ShoppingCartModel.items);
+        //console.log('Item removed from cart at index:', index);
+    }
 });

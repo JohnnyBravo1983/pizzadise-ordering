@@ -105,3 +105,20 @@ filter: blur(2px);
     background-color: #878787;
   }
   
+  /* Responsive Layout */
+@media screen and (max-width: 768px) {
+  .buttons-container a {
+    width: 40%;
+  }
+
+}
+
+@media screen and (min-width: 769px) and (max-width: 1024px) {
+
+
+
+}
+
+@media screen and (min-width: 1025px) {
+
+}

@@ -1,23 +1,36 @@
 /* Styling for the main container */
 .container {
-    display: grid; /* Use grid layout */
-    grid-template-columns: 1fr 1fr; /* Two columns with equal width */
-    grid-gap: 20%; /* Gap between grid items */
-    margin-top: 50px; /* Add margin at the top */
+    display: flex;
+    justify-content: center;
+    margin: 1%;
 }
 
-/* Styling for each box */
-.box {
-    background-color: #FFD873; /* Background color for boxes */
-    padding: 20px; /* Add padding inside boxes */
-    border: 2px solid black; /* Add border around boxes */
-    box-sizing: border-box; /* Include padding and border in total width and height */
-    position: relative; /* Positioning context for child elements */
-}
-#left-box {
-    width: 70%;
+
+
+.accesories {
+    background-color: #FFD873;
+    padding: 1%;
+    margin: 1%;
+    width: 30%;
+    height: 20rem;
+    justify-content: center;
+    text-align: center;
     
 }
+
+.accesories h3 {
+    text-align: left;
+
+}
+
+.shopping-cart {
+    width: 20%;
+    height: 100%; /* Set height to 100% */
+    padding: 1%;
+    margin: 1%;
+    background-color: #FFD873;
+}
+
 .quantity-container {
     display: flex; 
 }
@@ -80,4 +93,49 @@
 
 h2 {
     text-align: center;
+}
+
+
+/* Responsive Layout */
+@media screen and (max-width: 768px) {
+    .container {
+        flex-direction: column; /* Change flex direction to column for smaller screens */
+    }
+
+    .accesories {
+        width: 98%; /* Set width to 100% */
+        grid-template-columns: repeat(1, 1fr);
+    }
+
+    .shopping-cart {
+        width: 95%;
+    }
+
+}
+
+@media screen and (min-width: 769px) and (max-width: 1024px) {
+    .container {
+        flex-direction: column; /* Change flex direction to column for smaller screens */
+    }
+
+    .accesories {
+        grid-template-columns: repeat(2, 1fr); /* Two columns layout for medium-sized screens */
+        width: 98%; /* Set width to 100% */
+    }
+
+    .shopping-cart {
+        width: 95%;
+    }
+
+
+}
+
+@media screen and (min-width: 1025px) {
+    .pizza-container {
+        grid-template-columns: repeat(3, 1fr); /* Four columns layout for large screens */
+    }
+
+    .shopping-cart {
+        /*position: fixed; */
+    }
 }

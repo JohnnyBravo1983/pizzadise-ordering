@@ -1,116 +1,60 @@
+// Attach event listener to the parent element of remove buttons
+const cartContainer = document.querySelector('.shopping-cart');
+cartContainer.addEventListener('click', function(event) {
+    if (event.target.classList.contains('remove-button')) {
+        // Get the index of the item to remove from the data-index attribute
+        let index = parseInt(event.target.dataset.index);
+        // Remove the item from the shopping cart model
+        ShoppingCartModelAccesories.removeItem(index);
+        // Re-render the shopping cart view to reflect the changes
+        ShoppingCartViewAccesories.renderCart(ShoppingCartModelAccesories.items);
+    }
+});
 
-const accesoriesController = {
+// Render the view after loading items
+ShoppingCartViewAccesories.renderCart(ShoppingCartModelAccesories.items);
 
-    handleDrinksSelection: function(event) {
-        const selectedDrink = event.target.value;
-        const paragraph = document.getElementById('drink');
-        paragraph.textContent = `Drinks: ${selectedDrink}`;
-    },
-   
-    handleAddButtonClickD: function() {
-    const drinksContainer = document.getElementById('Drinks');
-    const newDropdown = document.createElement('select');
-    newDropdown.className = 'accesories-dropdown';
-    newDropdown.innerHTML = `
-    <div class="quantity-container">
-    <label for="quantity-input">Quantity: </label> 
-    <input type="number" class="quantity-input"> 
-</div>
-<select class="accessories-dropdown">
-    <option value="Cola">Cola</option>
-    <option value="Fanta">Fanta</option>
-    <option value="Sprite">Sprite</option>
-    <option value="Burn">Burn</option>
-</select>
-<button class="add-button">Add new</button>
-`;
-    const uniqueID = `dropdown-${document.querySelectorAll('.accesories-dropdown').length + 1}`;
-    newDropdown.id = uniqueID;
+// Attach event listener to detect when a drink is added
+const addDrinkButton = document.getElementById('addDrink');
+addDrinkButton.addEventListener('click', function() {
+    const selectedDrink = document.getElementById('drink-dropdown').value;
+    //const quantity = parseInt(document.querySelector('.quantity-input').value) || 1;
 
-    const deleteButton = document.createElement('button');
-    deleteButton.textContent = 'Delete';
-    deleteButton.className = 'delete-button';
+    const price = calculatePrice(selectedDrink, "drinks");
 
-    const dropdownWrapper = document.createElement('div');
-    dropdownWrapper.className = 'dropdown-wrapper';
-    dropdownWrapper.style.display = 'flex'; // Gjør dette for å bruke flexbox
-    dropdownWrapper.style.alignItems = 'center'; // Sentrerer elementene vertikalt
-    dropdownWrapper.style.justifyContent = 'space-between'; // Fordeler plass mellom dropdown og knappen
-    dropdownWrapper.appendChild(newDropdown);
-    dropdownWrapper.appendChild(deleteButton);
+    const drinkItem = {
+        name: selectedDrink,
+        category: "drinks",
+        price: price //* quantity
+    };
+    ShoppingCartModelAccesories.addItem(drinkItem);
+    ShoppingCartViewAccesories.renderCart(ShoppingCartModelAccesories.items);
+});
 
-    drinksContainer.appendChild(dropdownWrapper);
+// Attach event listener to detect when a sauce is added
+// Attach event listener to detect when a sauce is added
+const addSauceButton = document.getElementById('addSauce');
+addSauceButton.addEventListener('click', function() {
+    const selectedSauce = document.getElementById('sauce-dropdown').value;
+    //const quantity = parseInt(document.querySelector('.quantity-input').value) || 1;
+    const price = calculatePrice(selectedSauce, "sauce");
+    const sauceItem = {
+        name: selectedSauce,
+        category: "sauce",  
+        price: price //* quantity
+    };
+    ShoppingCartModelAccesories.addItem(sauceItem);
+    ShoppingCartViewAccesories.renderCart(ShoppingCartModelAccesories.items);
+});
 
-  /*  const newParagraph = document.createElement('p');
-    newParagraph.id = `drink-${uniqueID}`;
-    newParagraph.textContent = "Drinks: ";
-    document.querySelector('.selectedPizza').appendChild(newParagraph);  */
-
-/*    newDropdown.addEventListener('change', function(event) {
-        const selectedValue = event.target.value;
-        document.getElementById(`drink-${uniqueID}`).textContent = `Drinks: ${selectedValue}`;
-    });    */
-
-    deleteButton.addEventListener('click', function() {
-        dropdownWrapper.remove();
-    //    document.getElementById(`drink-${uniqueID}`).remove();
-    });
-    },
-
-    handleDrinksSelection: function(event) {
-        const selectedSauce = event.target.value;
-        const paragraph = document.getElementById('sauce');
-        paragraph.textContent = `Sauces: ${selectedSauce}`;
-    },
-
-    handleAddButtonClickS: function() {
-        const saucesContainer = document.getElementById('Sauces');
-        const newDropdown = document.createElement('select');
-        newDropdown.className = 'accesories-dropdown';
-        newDropdown.innerHTML = `
-        <div class="quantity-container">
-        <label for="quantity-input">Quantity: </label> 
-        <input type="number" class="quantity-input"> 
-    </div>
-    <select class="accessories-dropdown">
-        <option value="Garlic">Garlic</option>
-        <option value="Mayo">Mayo</option>
-        <option value="Tomato">Tomato</option>
-    </select>
-    <button class="add-button">Add new</button>
-    `;
-        const uniqueID = `dropdown-${document.querySelectorAll('.accesories-dropdown').length + 1}`;
-        newDropdown.id = uniqueID;
-    
-        const deleteButton = document.createElement('button');
-        deleteButton.textContent = 'Delete';
-        deleteButton.className = 'delete-button';
-    
-        const dropdownWrapper = document.createElement('div');
-        dropdownWrapper.className = 'dropdown-wrapper';
-        dropdownWrapper.style.display = 'flex'; // Gjør dette for å bruke flexbox
-        dropdownWrapper.style.alignItems = 'center'; // Sentrerer elementene vertikalt
-        dropdownWrapper.style.justifyContent = 'space-between'; // Fordeler plass mellom dropdown og knappen
-        dropdownWrapper.appendChild(newDropdown);
-        dropdownWrapper.appendChild(deleteButton);
-    
-        saucesContainer.appendChild(dropdownWrapper);
-    
-      /*  const newParagraph = document.createElement('p');
-        newParagraph.id = `drink-${uniqueID}`;
-        newParagraph.textContent = "Drinks: ";
-        document.querySelector('.selectedPizza').appendChild(newParagraph);  */
-    
-      /*  newDropdown.addEventListener('change', function(event) {
-            const selectedValue = event.target.value;
-            document.getElementById(`sauce-${uniqueID}`).textContent = `Sauces: ${selectedValue}`;
-        });   */
-    
-        deleteButton.addEventListener('click', function() {
-            dropdownWrapper.remove();
-        //    document.getElementById(`sauce-${uniqueID}`).remove();
-        });
-        }
-};
-
-export { accesoriesController };
+// Function to calculate the price of a drink or sauce
+function calculatePrice(itemName, category) {
+    // Find the item in the accessories array
+    const item = window.accesories.find(acc => acc.name === itemName && acc.category === category);
+    if (item) {
+        return item.price;
+    } else {
+        console.error("Item not found in the accessories array:", itemName);
+        return 0; // Or whatever default price you want to set
+    }
+}

@@ -2,28 +2,24 @@
     padding: 1%;
 }
 
-.pizza table {
+.order table {
     width: 100%;
 }
 
-.pizza th {
+.order th {
 
     padding: 1%;
     text-align: left;
 
 }
 
-.pizza tr {
+.order tr {
     width: 100%;
 }
 
-.pizza td {
+.order td {
     padding-left: 1%;
 
-}
-
-.accessories p {
-    padding-left: 1%;
 }
 
 .delivery p {

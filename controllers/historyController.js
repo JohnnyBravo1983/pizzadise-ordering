@@ -1,0 +1,49 @@
+import { historyModel } from '../models/historyModel.js';
+import { historyView } from '../views/historyView.js';
+
+class historyController {
+    constructor(model, view) {
+        this.model = model;
+        this.view = view;
+        this.purchases = [];
+        this.view.bindSortChange(this.handleSortChange.bind(this));
+        this.model.getPurchases(purchases => {
+            this.purchases = purchases;
+            this.view.renderPurchases(this.purchases);
+        });
+    }
+
+    handleSortChange(sortBy) {
+        const sortedPurchases = this.sortPurchases(this.purchases, sortBy);
+        this.view.renderPurchases(sortedPurchases);
+    }
+
+    sortPurchases(purchases, sortBy) {
+        const sortedArray = Object.keys(purchases).map(key => purchases[key]);
+        switch (sortBy) {
+            case 'date-asc':
+                sortedArray.sort((a, b) => new Date(a.purchaseDate) - new Date(b.purchaseDate));
+                break;
+            case 'date-desc':
+                sortedArray.sort((a, b) => new Date(b.purchaseDate) - new Date(a.purchaseDate));
+                break;
+            case 'price-asc':
+                sortedArray.sort((a, b) => parseFloat(a.totalPrice) - parseFloat(b.totalPrice));
+                break;
+            case 'price-desc':
+                sortedArray.sort((a, b) => parseFloat(b.totalPrice) - parseFloat(a.totalPrice));
+                break;
+            default:
+                break;
+        }
+        const sortedPurchases = {};
+        sortedArray.forEach((purchase, index) => {
+            sortedPurchases[`purchase${index + 1}`] = purchase;
+        });
+        return sortedPurchases;
+    }
+}
+
+const model = new historyModel();
+const view = new historyView();
+new historyController(model, view);
