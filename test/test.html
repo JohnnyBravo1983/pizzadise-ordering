@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Storage Test</title>
+</head>
+<body>
+    <h1>Storage Test</h1>
+    <label for="key">Key:</label>
+    <input type="text" id="key">
+    <label for="value">Value:</label>
+    <input type="text" id="value">
+    <button onclick="saveToLocalStorage()">Save to LocalStorage</button>
+    <button onclick="saveToSessionStorage()">Save to SessionStorage</button>
+    <button onclick="saveToCookie()">Save to Cookie</button>
+    <br><br>
+    <button onclick="getFromLocalStorage()">Get from LocalStorage</button>
+    <button onclick="getFromSessionStorage()">Get from SessionStorage</button>
+    <button onclick="getFromCookie()">Get from Cookie</button>
+
+    <script src="test.js"></script>
+</body>
+</html>

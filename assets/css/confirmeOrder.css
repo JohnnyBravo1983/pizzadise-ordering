@@ -1,0 +1,35 @@
+.confirmation {
+    padding: 1%;
+}
+
+.order table {
+    width: 100%;
+}
+
+.order th {
+
+    padding: 1%;
+    text-align: left;
+
+}
+
+.order tr {
+    width: 100%;
+}
+
+.order td {
+    padding-left: 1%;
+
+}
+
+.delivery p {
+    padding-left: 1%;
+}
+
+.reservation p {
+    padding-left: 1%;
+}
+
+.payment p {
+    padding-left: 1%;
+}

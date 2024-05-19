@@ -1,0 +1,124 @@
+html, body, ul, li {
+  margin: 0;
+  padding: 0;
+}
+
+/* Set background color for the body */
+body::before {
+  content: '';
+  position: fixed; /* Fixed position */
+  top: 0;
+  left: 0;
+  right: 0
+;
+bottom: 0;
+z-index: -1; /* Sit behind the content */
+
+background-image: url("../images/Homepizza.png");
+background-color: #FFF6E0;
+background-size: cover;
+background-repeat: no-repeat;
+background-position: center center;
+
+/* Apply the blur effect */
+filter: blur(2px);
+}
+  
+
+/* Styling for the header section */
+.main-header {
+  display: flex; /* Use flexbox for layout */
+  justify-content: space-between; /* Space evenly between elements */
+  align-items: center; /* Center items vertically */
+  background-color: #FFD873; /* Background color for the header */
+}
+    
+/* Styling for the logo */
+.logo img {
+  max-width: 100px;
+  ; /* Limit maximum width of the logo */
+
+}
+
+/* Styling for the top navigation */
+.top-nav ul {
+  list-style-type: none; /* Remove default list styles */
+  margin: 0; /* Remove default margin */
+  padding: 20px; /* Add padding around the navigation */
+}
+
+.top-nav ul li {
+  display: inline; /* Display list items inline */
+  margin-right: 30px; /* Add margin between list items */
+}
+
+.top-nav a {
+  color: #000000; /* Set text color for navigation links */
+  text-decoration: none; /* Remove underline from links */
+  padding: 5px 15px; /* Add padding to the links */
+  border-radius: 30px; /* Add border radius to create rounded buttons */
+  background-color: #ffffff; /* Background color for navigation links */
+  border: solid; /* Add border to the links */
+  font-weight: bold; /* Set font weight to bold */
+  font-size: 25px; /* Set font size */
+}
+
+.top-nav a:hover {
+  background-color: #969696; /* Change background color on hover */
+}
+
+  
+  
+
+  .main-content {
+    text-align: center;
+    padding: 50px 20px;
+  }
+  
+  
+  
+  .buttons-container {
+    margin: 20px 0;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 50px;
+  }
+  
+  .button {
+    background-color: #ffffff; 
+    border: 2.5px solid black;
+    border-radius: 30px;
+    color: rgb(0, 0, 0);
+    padding: 15px 30px;
+    text-align: center;
+    text-decoration: none;
+
+    display: block;
+    font-size: 16px;
+    margin: 50px auto;
+    cursor: pointer;
+    width: 17%;
+    box-sizing: border-box;
+  }
+  
+  .button:hover {
+    background-color: #878787;
+  }
+  
+  /* Responsive Layout */
+@media screen and (max-width: 768px) {
+  .buttons-container a {
+    width: 40%;
+  }
+
+}
+
+@media screen and (min-width: 769px) and (max-width: 1024px) {
+
+
+
+}
+
+@media screen and (min-width: 1025px) {
+
+}

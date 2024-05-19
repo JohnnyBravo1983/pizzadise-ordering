@@ -1,0 +1,126 @@
+/* Styling for the top navigation */
+.pizza-nav ul {
+    list-style-type: none; /* Remove default list styles */
+    margin: 1%;
+    padding: 0; /* Remove default padding */
+}
+
+.pizza-nav ul li {
+    display: inline-block; /* Change display to inline-block for better alignment */
+    margin-right: 20px; /* Adjust margin for better spacing */
+}
+
+.pizza-nav a {
+    color: #000000; /* Set text color for navigation links */
+    text-decoration: none; /* Remove underline from links */
+    padding: 0.5em 1em; /* Adjust padding for better spacing */
+    font-size: 14px; /* Adjust font size for smaller screens */
+    border-radius: 30px; /* Add border radius to create rounded buttons */
+    background-color: #b1b1b1; /* Background color for navigation links */
+    border: solid 2px; /* Add border to the links */
+}
+
+.pizza-nav a:hover {
+    background-color: #8a8a8a; /* Change background color on hover */
+}
+
+.pizza-nav button {
+    margin: 5px;
+}
+
+.pizza-container {
+    display: grid;
+    grid-template-columns: auto auto auto auto;
+    width: 80%; /* Set width to 100% */
+    padding: 1%; /* Add padding around the container */
+    text-align: center; /* Center the individual pizzas horizontally */
+}
+
+.individual-pizza {
+    display: inline-block;
+    height: 21rem;
+    margin: 10px;
+    padding: 10px;
+    background-color: #f0eeee;
+}
+
+.individual-pizza img {
+    width: 30%;
+    padding: 1%;
+}
+
+.shopping-cart {
+    width: 20%;
+    height: 100%; /* Set height to 100% */
+    padding: 1%;
+    margin: 1%;
+    background-color: #FFD873;
+}
+
+.button {
+    padding: 1em 1em; /* Add padding to the links */
+    border-radius: 30px; /* Add border radius to create rounded buttons */
+    background-color: #D9D9D9; /* Background color for navigation links */
+    font-size: 15px; /* Set font size */
+    border: none;
+}
+
+.button:hover {
+    background-color: #969696; /* Change background color on hover */
+}
+
+.select-pizza-button {
+    padding: 1em 1em; /* Add padding to the links */
+    border-radius: 30px; /* Add border radius to create rounded buttons */
+    background-color: #D9D9D9; /* Background color for navigation links */
+    font-size: 15px; /* Set font size */
+    border: none;
+}
+
+.select-pizza-button:hover {
+    background-color: #969696; /* Change background color on hover */
+}
+
+/* Responsive Layout */
+@media screen and (max-width: 768px) {
+    .flex-container {
+        flex-direction: column; /* Change flex direction to column for smaller screens */
+    }
+
+    .pizza-container {
+        width: 98%; /* Set width to 100% */
+        grid-template-columns: repeat(1, 1fr);
+    }
+
+    .shopping-cart {
+        width: 95%;
+    }
+
+}
+
+@media screen and (min-width: 769px) and (max-width: 1024px) {
+    .flex-container {
+        flex-direction: column; /* Change flex direction to column for smaller screens */
+    }
+
+    .pizza-container {
+        grid-template-columns: repeat(2, 1fr); /* Two columns layout for medium-sized screens */
+        width: 98%; /* Set width to 100% */
+    }
+
+    .shopping-cart {
+        width: 95%;
+    }
+
+
+}
+
+@media screen and (min-width: 1025px) {
+    .pizza-container {
+        grid-template-columns: repeat(3, 1fr); /* Four columns layout for large screens */
+    }
+
+    .shopping-cart {
+        /*position: fixed; */
+    }
+}

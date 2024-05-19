@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-
 <html>
     <head>
         <meta charset="utf-8">
@@ -7,21 +6,21 @@
         <title>Accesories</title>
         <meta name="description" content="">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <link rel="stylesheet" href="../css/accesoriesStyle.css">
-        <link rel="stylesheet" href="../css/style.css">
+        <link rel="stylesheet" href="../assets/css/accesoriesStyle.css">
+        <link rel="stylesheet" href="../assets/css/style.css">
         
     </head>
     <body>
         <header class="main-header">
             <div class="logo">
-                <a href="homepage.html">
-                    <img src="../images/Logo.png" alt="Logo">
+                <a href="../index.html">
+                    <img src="../assets/images/Logo.png" alt="Logo">
                 </a>
             </div>
             <nav class="top-nav">
                 <ul>
-                    <li><a href="homepage.html">Home</a></li>
-                    <li><a href="selectPizza.html">Order</a></li>
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="aboutus.html">About us</a></li>
                     <li><a href="account.html">Account</a></li>
                 </ul>
             </nav>
@@ -29,17 +28,19 @@
 
         <div class="container">
 
-            <div class="box" id="left-box">
-                
-                <h3>Drink</h3>
+            <div class="accesories">
 
                 <div id="Accesories">
+                    <h3>Drinks:</h3>
+
                     <div class="quantity-container">
+                    <!--
                     <label for="quantity-input">Quantity: </label> <input type="number" class="quantity-input"> 
+                    -->
                 </div>
-                    <button class="addSauce-button">Add</button>
+                    <div id="Drinks">
                     <form>
-                        <select class="drink-dropdown">
+                        <select class="accesories-dropdown" id="drink-dropdown">
                             <option value="Cola">Cola</option>
                             <option value="Fanta">Fanta</option>
                             <option value="Sprite">Sprite</option>
@@ -47,36 +48,72 @@
                             <!-- Legg til flere drink her -->
                         </select>
                     </form>
-                    <button class="Add-Drink">Add</button>
+                    <button class="Add-button" id="addDrink">Add new</button>
                 </div>
-                
-                <h3>Sauce:</h3>
+                    
+                </div>
+   
+                <br>
+                <br>
+                <hr>
 
                 <div id="Accesories">
+                    <h3>Sauces:</h3>
                     <div class="quantity-container">
+                        <!--
                     <label for="quantity-input">Quantity: </label> <input type="number" class="quantity-input"> 
+                    -->
                 </div>
-                    <button class="add-button">Add</button>
+                <div id="Sauces">
                     <form>
-                        <select class="drink-dropdown">
+                        <select class="accesories-dropdown" id="sauce-dropdown">
                             <option value="Garlic">Garlic</option>
                             <option value="Mayo">Mayo</option>
-                            <option value="Tomato">Tomato</option>
+                            <option value="Ketchup">Ketchup</option>
                             <!-- Legg til flere drink her -->
                         </select>
                     </form>
-                    <button class="Add-Drink">Add</button>
+                    <button class="Add-button" id="addSauce">Add new</button>
+                </div>
                 </div>
             
+            </div>
+            <div class="shopping-cart">
+
+                <h1>Shopping cart</h1>
+
+                <hr>
+                
+                <div class="shopping-cart-item">
+                    
+                </div>
+                
+            </div>
+
+
             
-        </div>
+    </div>
         
-        <script src="" async defer></script>
+    <script src="../models/accesoriesModel.js"></script>
+    <script src="../views/accesoriesView.js"></script>
+    <script src="../controllers/accesoriesController.js"></script>
+
+
+
 
         <div class="footer">
             <a href="storeLocation.html" class="next">Next</a>
             <a href="customize.html" class="back">Back</a>
         </div>
+
+
+
+        <br>
+        <br>
+        <br>
+        <br>
+        <br>
+        <br>
 
 
     </body>
