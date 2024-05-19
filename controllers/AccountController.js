@@ -1,4 +1,3 @@
-// AccountController.js
 import { userModel } from '../models/userModel.js';
 import { accountView } from '../views/accountView.js';
 
@@ -21,7 +20,8 @@ class AccountController {
         const logInFields = document.getElementById('login-fields');
         const buttons = document.querySelectorAll('.button-container button');
         const signUpConfirmButton = document.getElementById('signup-confirm-btn');
-
+        const loginConfirmButton = document.getElementById('login-confirm-btn'); 
+        
         signUpButton.addEventListener('click', () => {
             accountView.toggleFormDisplay(signUpFields, logInFields, buttons, signUpButton);
         });
@@ -34,6 +34,10 @@ class AccountController {
 
         logInButton.addEventListener('click', () => {
             accountView.toggleFormDisplay(logInFields, signUpFields, buttons, logInButton);
+        });
+
+        loginConfirmButton.addEventListener('click', () => {
+            this.logInUser();
         });
 
         orderWithoutUserButton.addEventListener('click', () => {
@@ -76,13 +80,28 @@ class AccountController {
             email: document.getElementById('email').value
         };
 
-        userModel.createUser(userData)
+    // Use the correct function name from UserModel.js
+    userModel.createUserWithEmail(userData)
+        .then(() => {
+            alert('Signup Successful!');
+        })
+        .catch((error) => {
+            console.error("Error adding user: ", error);
+            alert('Error signing up.');
+        });
+}
+    logInUser() {
+        const email = document.getElementById('email-login').value; // Updated ID reference
+        const password = document.getElementById('password-login').value;
+
+        userModel.signInWithEmail(email, password)
             .then(() => {
-                alert('Signup Successful!');
+                console.log("User logged in");
+                // Redirect or update UI
             })
             .catch((error) => {
-                console.error("Error adding user: ", error);
-                alert('Error signing up.');
+                console.error("Error logging in: ", error);
+                alert('Error logging in.');
             });
     }
 }
