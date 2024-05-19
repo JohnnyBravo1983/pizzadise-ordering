@@ -1,4 +1,21 @@
+// Author: Henrik Paus Torgersen
+// Date: 2024-05-19
+
+/**
+ * This object represents the view for the shopping cart.
+ * It contains methods to render the shopping cart and handle user interactions.
+ * @namespace ShoppingCartViewAccesories
+ */
 let ShoppingCartViewAccesories = {
+    /**
+     * Renders the shopping cart with the given items.
+     * Clears the previous content, displays the cart title,
+     * lists the items with their names and remove buttons,
+     * and displays the total price.
+     * @param {Array} items - The items to be displayed in the shopping cart.
+     * Each item is an object with properties: name (string), price (number).
+     * @memberof ShoppingCartViewAccesories
+     */
     renderCart: function(items) {
         const cartContainer = document.querySelector('.shopping-cart');
         // Clear previous content
@@ -20,7 +37,6 @@ let ShoppingCartViewAccesories = {
             const itemInfo = document.createElement('span');
             itemInfo.textContent = `${item.name}`;
             cartItem.appendChild(itemInfo);
-
 
             // Add item price to the total price
             totalPrice += item.price;
@@ -54,7 +70,3 @@ let ShoppingCartViewAccesories = {
         cartContainer.appendChild(totalPriceElement);
     }
 };
-
-
-
-
