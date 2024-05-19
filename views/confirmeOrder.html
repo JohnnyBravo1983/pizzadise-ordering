@@ -1,3 +1,8 @@
+<!--
+Author: Henrik Paus Torgersen
+Date: 2024-05-19
+-->
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,15 +10,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Order Confirmation</title>
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <!-- Link to the main CSS file -->
     <link rel="stylesheet" href="../assets/css/style.css">
+    <!-- Link to the CSS file specific to this page -->
     <link rel="stylesheet" href="../assets/css/confirmeOrder.css">
 </head>
 <body>
+    <!-- Header section -->
     <header class="main-header">
         <div class="logo">
+            <!-- Logo image -->
             <img src="../assets/images/logo.png" alt="Logo">
         </div>
         <nav class="top-nav">
+            <!-- Navigation menu -->
             <ul>
               <li><a href="../index.html">Home</a></li>
               <li><a href="aboutus.html">About us</a></li>
@@ -22,12 +32,15 @@
         </nav>
     </header>
 
+    <!-- Order confirmation section -->
     <div class="confirmation">
         <h1>Order confirmation</h1>
         <hr>
         <div class="order">
+            <!-- Order details table -->
             <div class="table-responsive">
                 <table>
+                    <!-- Table headers -->
                     <thead>
                         <tr>
                             <th scope="col" id="pizzaCol">Pizza</th>
@@ -35,13 +48,18 @@
                             <th scope="col" id="priceCol">Price</th>
                         </tr>
                     </thead>
+                    <!-- Table body -->
                     <tbody>
                         <tr>
+                            <!-- Pizza name -->
                             <td scope="row" class="pizza-name"></td>
+                            <!-- Extra toppings -->
                             <td scope="row" class="extraToppings"></td>
+                            <!-- Price -->
                             <td scope="row" class="price"></td>
                         </tr>
                     </tbody>
+                    <!-- More table headers -->
                     <thead>
                         <tr>
                             <th scope="col" id="accessoriesCol">Accessories</th>
@@ -49,24 +67,31 @@
                             <th scope="col"></th>
                         </tr>
                     </thead>
+                    <!-- More table body -->
                     <tbody>
                         <tr>
+                            <!-- Accessories name -->
                             <td scope="row" class="accessories-name"></td>
                             <td scope="row" class=""></td>
+                            <!-- Price -->
                             <td scope="row" class="price"></td>
                         </tr>
                     </tbody>
+                    <!-- More table headers -->
                     <thead>
                         <tr>
                             <th scope="col"></th>
                             <th scope="col"></th>
+                            <!-- Total price -->
                             <th scope="col" id="totalpriceCol">Total Price:</th>
                         </tr>
                     </thead>
+                    <!-- More table body -->
                     <tbody>
                         <tr>
                             <td></td>
                             <td></td>
+                            <!-- Total price -->
                             <td scope="row" class="">
                                 <div class="total-price"></div>
                             </td>
@@ -74,20 +99,24 @@
                     </tbody>
                 </table>
             </div>
+            <!-- Mobile view order details -->
             <div class="mobile-order"></div>
+            <!-- Mobile view total price -->
             <div class="mobile-total-price"></div>
         </div>
         <br>
         <hr>
         <br>
+        <!-- Delivery details -->
         <div class="delivery">
-            <h3>Delivery
-
+            <h3>Delivery</h3>
+            <!-- Delivery option -->
             <p class="delivery-option"></p>
         </div>
         <br>
         <hr>
         <br>
+        <!-- Payment method -->
         <div class="payment">
             <h3>Payment method</h3>
             <p>Vipps</p>
@@ -95,13 +124,19 @@
     </div>
 
     <br><br><br><br><br>
+    <!-- Footer section -->
     <div class="footer">
+      <!-- Next button -->
       <a href="" class="next">Next</a>
+      <!-- Back button -->
       <a href="storeLocation.html" class="back">Back</a>
     </div>
 
+    <!-- Link to the Model file -->
     <script src="../models/confirmeOrderModel.js"></script>
+    <!-- Link to the View file -->
     <script src="../views/confirmeOrderView.js"></script>
+    <!-- Link to the Controller file -->
     <script src="../controllers/confirmeOrderController.js"></script>
 </body>
 </html>

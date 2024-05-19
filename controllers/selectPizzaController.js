@@ -1,4 +1,10 @@
-// Function to filter and display pizzas based on type
+// Author: Henrik Paus Torgersen
+// Date: 2024-05-19
+
+/**
+ * Function to filter and display pizzas based on type
+ * @param {string} type - The type of pizza to filter by
+ */
 window.filterSelection = function(type) {
     console.log("type selected:", type); // Log the type parameter
     window.clearPizza(); // Clear the pizza container
@@ -12,7 +18,7 @@ window.filterSelection = function(type) {
     } else {
         // If specific type, filter pizzas by type and display
         pizzas.filter(pizza => pizza.type === type)
-              .forEach(pizza => window.showPizza(pizza));
+             .forEach(pizza => window.showPizza(pizza));
     }
 
     // Reattach event listeners after displaying pizzas
@@ -27,7 +33,9 @@ document.querySelectorAll('.button').forEach(item => {
     });
 });
 
-// Attach event listeners function
+/**
+ * Attach event listeners function
+ */
 function attachEventListeners() {
     document.querySelectorAll('.select-pizza-button').forEach(function(button, index) {
         button.addEventListener('click', function() {
