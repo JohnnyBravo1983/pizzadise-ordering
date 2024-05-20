@@ -4,29 +4,32 @@
  * Function to filter and display pizzas based on type
  * @param {string} type - The type of pizza to filter by
  */
+/**
+ * Function to filter and display pizzas based on type
+ * @param {string} type - The type of pizza to filter by
+ */
 window.filterSelection = function(type) {
     console.log("type selected:", type); // Log the type parameter
     window.clearPizza(); // Clear the pizza container
     const pizzas = window.pizzas; // Get pizzas data
     console.log("Pizzas data:", pizzas); // Log the pizzas data to ensure it's accessible
+
     // Remove active class from all buttons
     document.querySelectorAll('.filtering-button').forEach(item => {
         item.classList.remove('active');
     });
-    // Check if the type is "all" or specific type
-    if (type === "all") {
-        // If "all", display all pizzas
-        pizzas.forEach(pizza => window.showPizza(pizza));
-    } else {
-        // If specific type, filter pizzas by type and display
-        pizzas.filter(pizza => pizza.type === type)
-             .forEach(pizza => window.showPizza(pizza));
-    }
+
+    // Filter pizzas by type and display
+    pizzas.filter(pizza => pizza.type === type)
+          .forEach(pizza => window.showPizza(pizza));
+
     // Add active class to the clicked button
-    event.target.classList.add('active');
+    document.querySelector(`.filtering-button[data-type="${type}"]`).classList.add('active');
+
     // Reattach event listeners after displaying pizzas
     attachEventListeners();
 };
+
 // Add event listeners to type buttons
 document.querySelectorAll('.filtering-button').forEach(item => {
     item.addEventListener('click', event => {
@@ -34,6 +37,7 @@ document.querySelectorAll('.filtering-button').forEach(item => {
         window.filterSelection(type);
     });
 });
+
 /**
  * Attach event listeners function
  */
@@ -66,15 +70,20 @@ function attachEventListeners() {
         });
     });
 }
-// Call filterSelection function with "all" type when the DOM is fully loaded
+
+// Call filterSelection function with "american" type when the DOM is fully loaded
 document.addEventListener("DOMContentLoaded", () => {
-    window.filterSelection("all");
+    window.filterSelection("american");
+    // Set active class for the default "american" button
+    document.querySelector('.filtering-button[data-type="american"]').classList.add('active');
 });
+
 // Load saved items from localStorage
 ShoppingCartModel.loadCart();
     
 // Update the view with loaded items
 ShoppingCartView.renderCart(ShoppingCartModel.items);
+
 // Attach event listener to the parent element of remove buttons
 const cartContainer = document.querySelector('.shopping-cart');
 cartContainer.addEventListener('click', function(event) {
@@ -85,6 +94,6 @@ cartContainer.addEventListener('click', function(event) {
         ShoppingCartModel.removeItem(index);
         // Re-render the shopping cart view to reflect the changes
         ShoppingCartView.renderCart(ShoppingCartModel.items);
-        //console.log('Item removed from cart at index:', index);
+        console.log('Item removed from cart at index:', index);
     }
 });
