@@ -11,26 +11,25 @@
  */
 window.showPizza = function(pizza) {
     const pizzaElement = document.createElement("div");
-    pizzaElement.className = `individual-pizza ${pizza.category}`; //idk om det skal være category eller type
-    
+    pizzaElement.className = `individual-pizza ${pizza.category}`;
+
     const pizzaImage = document.createElement("img");
-    pizzaImage.src = "../assets/images/Pizza-placeholder-img.jpg"; // Placeholder image
-    pizzaImage.alt = "Pizza";
+    pizzaImage.src = pizza.imageUrl;
+    pizzaImage.alt = pizza.pizzaName;
 
     const pizzaName = document.createElement("h3");
-    pizzaName.textContent = pizza.pizzaName; // Display the pizza name
+    pizzaName.textContent = pizza.pizzaName;
 
     const pizzaDescription = document.createElement("p");
-    pizzaDescription.textContent = pizza.description; // Display the pizza description
-    
+    pizzaDescription.textContent = pizza.description;
+
     const pizzaPrice = document.createElement("p");
-    pizzaPrice.textContent = "Price: " + pizza.price.toFixed(2) + " NOK"; // Display the pizza price
+    pizzaPrice.textContent = "Price: " + pizza.price.toFixed(2) + " NOK";
 
     const selectButton = document.createElement("button");
     selectButton.textContent = "Select";
-    selectButton.classList.add("select-pizza-button"); // Add a class to the button
+    selectButton.classList.add("select-pizza-button");
 
-    // Append all elements to the pizza container
     pizzaElement.appendChild(pizzaImage);
     pizzaElement.appendChild(pizzaName);
     pizzaElement.appendChild(pizzaDescription);
