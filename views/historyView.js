@@ -6,7 +6,8 @@ export class historyView {
 
     renderPurchases(purchases) {
         this.purchaseListContainer.innerHTML = '';
-        purchases.forEach(purchase => {
+        Object.keys(purchases).forEach(key => {
+            const purchase = purchases[key];
             const row = document.createElement('tr');
             row.className = 'purchase-history-item';
             row.innerHTML = `

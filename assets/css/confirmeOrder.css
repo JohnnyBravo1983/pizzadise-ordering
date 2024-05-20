@@ -7,8 +7,10 @@
 }
 
 .order th {
+
     padding: 1%;
     text-align: left;
+
 }
 
 .order tr {
@@ -17,6 +19,7 @@
 
 .order td {
     padding-left: 1%;
+
 }
 
 .delivery p {

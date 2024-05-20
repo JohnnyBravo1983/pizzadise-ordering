@@ -1,12 +1,15 @@
-import { database } from '../controllers/firebaseConfig.js';
-import { ref, onValue } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js';
-
 export class historyModel {
     constructor() {
-        this.useDummyData = false;  // Ensure this is set to false to fetch real data
+        this.useDummyData = true;  // Ensure this is set to true to use dummy data
+        if (!this.useDummyData) {
+            // Initialize Firebase only if not using dummy data
+            const { database } = require("../controllers/firebaseConfig.js");
+            const { ref, onValue } = require('https://cdn.skypack.dev/firebase/database');
+            this.dbRef = ref(database, 'purchases/');
+        }
     }
 
-    getPurchases(userEmail, callback) {
+    getPurchases(callback) {
         if (this.useDummyData) {
             // Providing hardcoded dummy data
             const dummyData = {
@@ -59,18 +62,13 @@ export class historyModel {
                 }
             };
             console.log('Dummy data to be sent to view:', dummyData); // Debugging log
+            // Immediately invoking the callback with dummy data
             callback(dummyData);
         } else {
-            const sanitizedEmail = userEmail.replace(/\./g, ',');
-            const dbRef = ref(database, `users/${sanitizedEmail}/orders`);
-            onValue(dbRef, snapshot => {
+            // Fetching data from Firebase
+            onValue(this.dbRef, snapshot => {
                 const data = snapshot.val();
-                // Convert data to an array with keys to match the view's expected format
-                const purchases = Object.keys(data).map(key => ({
-                    ...data[key],
-                    purchaseDate: data[key].orderDate // Ensure correct date field is used
-                }));
-                callback(purchases);
+                callback(data);
             });
         }
     }
