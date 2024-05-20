@@ -30,7 +30,6 @@ document.addEventListener('DOMContentLoaded', () => {
 // Controller
 // confirmeOrderController.js
 // confirmeOrderController.js
-
 import { ShoppingCartModel } from '../models/confirmeOrderModel.js';
 import { ShoppingCartView } from '../views/confirmeOrderView.js';
 import { database } from '../configs/firebaseConfig.js';
@@ -63,6 +62,13 @@ const ShoppingCartController = {
   },
 
   handleConfirmOrderClick: function(items, deliveryAddress, totalPrice) {
+    const loggedInUserEmail = localStorage.getItem('loggedInUserEmail');
+
+    if (!loggedInUserEmail) {
+      alert('Please log in to place the order.');
+      return;
+    }
+
     const orderData = {
       items,
       deliveryAddress,
@@ -71,8 +77,9 @@ const ShoppingCartController = {
       orderDate: new Date().toISOString()
     };
 
-    const ordersRef = ref(database, 'orders');
-    push(ordersRef, orderData)
+    // Save order under the user in Firebase
+    const userOrdersRef = ref(database, 'users/' + encodeURIComponent(loggedInUserEmail) + '/orders');
+    push(userOrdersRef, orderData)
       .then(() => {
         alert('Order successfully placed!');
         window.location.href = 'confirmationPage.html';
