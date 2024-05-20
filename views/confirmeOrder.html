@@ -18,7 +18,6 @@ Date: 2024-05-19
 <body>
     <header class="main-header">
         <div class="logo">
-            <!-- Logo image -->
             <a href="../index.html">
                 <img src="../assets/images/Logo.png" alt="Logo">
             </a>
@@ -41,11 +40,9 @@ Date: 2024-05-19
     <div class="confirmation">
         <h1>Order confirmation</h1>
         <hr>
-        <div class="order">
-            <!-- Order details table -->
-            <div class="table-responsive">
+        <div class="pc-view">
+            <div class="order">
                 <table>
-                    <!-- Table headers -->
                     <thead>
                         <tr>
                             <th scope="col" id="pizzaCol">Pizza</th>
@@ -53,18 +50,8 @@ Date: 2024-05-19
                             <th scope="col" id="priceCol">Price</th>
                         </tr>
                     </thead>
-                    <!-- Table body -->
-                    <tbody>
-                        <tr>
-                            <!-- Pizza name -->
-                            <td scope="row" class="pizza-name"></td>
-                            <!-- Extra toppings -->
-                            <td scope="row" class="extraToppings"></td>
-                            <!-- Price -->
-                            <td scope="row" class="price"></td>
-                        </tr>
+                    <tbody class="pizzas">
                     </tbody>
-                    <!-- More table headers -->
                     <thead>
                         <tr>
                             <th scope="col" id="accessoriesCol">Accessories</th>
@@ -72,47 +59,34 @@ Date: 2024-05-19
                             <th scope="col"></th>
                         </tr>
                     </thead>
-                    <!-- More table body -->
-                    <tbody>
-                        <tr>
-                            <!-- Accessories name -->
-                            <td scope="row" class="accessories-name"></td>
-                            <td scope="row" class=""></td>
-                            <!-- Price -->
-                            <td scope="row" class="price"></td>
-                        </tr>
+                    <tbody class="sauceAndDrinks">
                     </tbody>
-                    <!-- More table headers -->
                     <thead>
                         <tr>
                             <th scope="col"></th>
                             <th scope="col"></th>
-                            <!-- Total price -->
                             <th scope="col" id="totalpriceCol">Total Price:</th>
                         </tr>
                     </thead>
-                    <!-- More table body -->
                     <tbody>
                         <tr>
                             <td></td>
                             <td></td>
-                            <!-- Total price -->
-                            <td scope="row" class="">
+                            <td scope="row">
                                 <div class="total-price"></div>
                             </td>
                         </tr>
                     </tbody>
                 </table>
             </div>
-            <!-- Mobile view order details -->
+        </div>
+        <div class="mobile-view">
             <div class="mobile-order"></div>
-            <!-- Mobile view total price -->
             <div class="mobile-total-price"></div>
         </div>
         <br>
         <hr>
         <br>
-        <!-- Delivery details -->
         <div class="delivery">
             <h3>Delivery</h3>
             <!-- Delivery option -->
@@ -121,32 +95,18 @@ Date: 2024-05-19
         <br>
         <hr>
         <br>
-        <!-- Payment method -->
         <div class="payment">
             <h3>Payment method</h3>
             <p>Vipps</p>
         </div>
     </div>
-
-    <br><br><br><br><br>
-    <!-- Footer section -->
+    <br><br><br><br><br><p></p>
     <div class="footer">
-      <!-- Next button -->
-      <a href="" class="next">Next</a>
-      <!-- Back button -->
-      <a href="storeLocation.html" class="back">Back</a>
+        <button class="confirm-order">Confirm Order</button>
+        <a href="storeLocation.html" class="back">Back</a>
     </div>
-
-    <!-- Link to the Model file -->
-    <script src="../models/confirmeOrderModel.js"></script>
-    <!-- Link to the View file -->
-    <script src="../views/confirmeOrderView.js"></script>
-    <!-- Link to the Controller file -->
-    <script src="../controllers/confirmeOrderController.js"></script>
-    <!-- Link to the Hambruger menu controller file -->
-    <script src="../controllers/hamburgerMenuController.js"></script>
+    <script type="module" src="../models/confirmeOrderModel.js"></script>
+    <script type="module" src="../views/confirmeOrderView.js"></script>
+    <script type="module" src="../controllers/confirmeOrderController.js"></script>
 </body>
-
-
-
 </html>
