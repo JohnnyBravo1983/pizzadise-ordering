@@ -23,7 +23,7 @@ const ShoppingCartView = {
             pizzaTableBody.innerHTML += `
                 <tr>
                     <td scope="row" class="pizza-name">${item.name}</td>
-                    <td scope="row" class="extraToppings"> <b> Type: </b> ${item.type ? item.type : 'No type'}, <b> Extra toppings: </b>${item.extraToppings}</td>
+                    <td scope="row" class="extraToppings"> <b> Type: </b> ${item.type ? item.type : 'No type'}, <b> Extra toppings: </b>${item.extraToppings}, <b>Size:</b> ${item.size}</td>
                     <td scope="row" class="price">${item.price} NOK</td>
                 </tr>
             `;
@@ -44,7 +44,7 @@ const ShoppingCartView = {
                         <div class="label">Pizza:</div>
                         <div class="pizza-name">${item.name}</div>
                         <div class="label">Customize:</div>
-                        <div class="extraToppings"><b>Type:</b> ${item.type ? item.type : 'No type'}, <b>Extra toppings:</b> ${item.extraToppings}</div>
+                        <div class="extraToppings"><b>Type:</b> ${item.type ? item.type : 'No type'}, <b>Extra toppings:</b> ${item.extraToppings}, <b>Size:</b> ${item.size}</div>
                         <div class="label">Price:</div>
                         <div class="price">${item.price} NOK</div>
                     </div>
