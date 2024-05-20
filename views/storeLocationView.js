@@ -1,27 +1,35 @@
-// This file handles the view-related logic for the store location page
+// Author: Henrik Paus Torgersen
+// Date: 2024-05-19
 
+/**
+ * This file handles the view-related logic for the store location page.
+ */
+
+/**
+ * StoreLocationView is an object that contains methods related to the store location view.
+ * @namespace StoreLocationView
+ */
 
 const StoreLocationView = {
+    /**
+     * Initializes the store location view.
+     * @function init
+     * @memberof StoreLocationView
+     */
     init: function() {
-        // Initialize event listeners or any other setup tasks
-      //  const dineInRadio = document.getElementById('dewey');
-        const nextButton = document.querySelector('.footer .next');
-
-     /*  dineInRadio.addEventListener('change', function() {
-            // When the "Dine-in" radio button is selected, enable the "Next" button
-            if (dineInRadio.checked) {
-                nextButton.classList.remove('disabled');
-            } else {
-                nextButton.classList.add('disabled');
-            }
-        });     */
+        /**
+         * The next button in the footer.
+         * @type {HTMLElement}
+         */
+        const nextButton = document.querySelector('.footer.next');
     }  
 };
 
-// Initialize the view
+/**
+ * Initializes the store location view when the DOM content has been loaded.
+ * @function DOMContentLoaded
+ * @listens DOMContentLoaded
+ */
 document.addEventListener('DOMContentLoaded', function() {
     StoreLocationView.init();
-   
 });
-
-

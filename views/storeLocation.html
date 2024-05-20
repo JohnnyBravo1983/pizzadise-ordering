@@ -1,3 +1,8 @@
+<!--
+Author: Henrik Paus Torgersen
+Date: 2024-05-19
+-->
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,21 +10,26 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Store Location</title>
 
+    <!-- Meta tags for compatibility and SEO -->
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <title></title>
     <meta name="description" content="">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Linking CSS files -->
     <link rel="stylesheet" href="../assets/css/style.css">
     <link rel="stylesheet" href="../assets/css/storeLocation.css">
 
 </head>
 <body>
 
+    <!-- Header section -->
     <header class="main-header">
         <div class="logo">
+            <!-- Logo image -->
             <img src="../assets/images/logo.png" alt="Logo">
         </div>
         <nav class="top-nav">
+            <!-- Navigation menu -->
             <ul>
                 <li><a href="../index.html">Home</a></li>
                 <li><a href="aboutus.html">About us</a></li>
@@ -28,53 +38,48 @@
         </nav>
     </header>
 
+    <!-- Main content section -->
     <div class="location-content">
 
-            <div class="adress-container">
+        <!-- Address selection container -->
+        <div class="adress-container">
+            <h1>Store Location</h1>
 
-                    <h1>Store Location</h1>
+            <!-- Dropdown list for address selection -->
+            <select name="adress-list" id="adress-list">
+                <option value="Stolenbergs">Stolenbergs gate 6</option>
+                <option value="Strandprominaden">Strandprominaden 3</option>
+                <option value="Revetalgata">Revetalgata 2</option>
+            </select>
+        </div>
 
-                    <select name="adress-list" id="adress-list">
-                        <option value="Stolenbergs">Stolenbergs gate 6</option>
-                        <option value="Strandprominaden">Strandprominaden 3</option>
-                        <option value="Revetalgata">Revetalgata 2</option>
-                    </select>
-    
+        <!-- Order option container -->
+        <div class="order-option-container">
+            <!-- Radio buttons for order options -->
+            <div>
+                <img src="../assets/images/Pizza-placeholder-img.jpg" alt="">
+                <label for="takeaway">Take away </label>
+                <input type="radio" id="takeaway" name="drone" value="takeaway" checked />
             </div>
-
-            <div class="order-option-container">
-
-                   <div>
-                    <img src="../assets/images/Pizza-placeholder-img.jpg" alt="">
-                    <label for="takeaway">Take away </label>
-                    <input type="radio" id="takeaway" name="drone" value="takeaway" checked />
-                    
-                  </div>
-                
-                  <div>
-                    <img src="../assets/images/Pizza-placeholder-img.jpg" alt="">
-                        <label for="orderhome">Order home</label>
-                    <input type="radio" id="orderhome" name="drone" value="orderhome" />
-
-                  </div>
-
+            <div>
+                <img src="../assets/images/Pizza-placeholder-img.jpg" alt="">
+                <label for="orderhome">Order home</label>
+                <input type="radio" id="orderhome" name="drone" value="orderhome" />
             </div>
-
+        </div>
     </div>
 
+    <!-- Footer section -->
     <div class="footer">
+        <!-- Navigation links -->
         <a href="confirmeOrder.html" class="next">Next</a>
         <a href="accesories.html" class="back">Back</a>
     </div>
 
+    <!-- Linking JavaScript files -->
     <script src="../models/storeLocationModel.js"></script>
     <script src="../views/storeLocationView.js"></script>
     <script src="../controllers/storeLocationController.js"></script>
 
-
-    
-</body>
-</html>
-    
 </body>
 </html>
