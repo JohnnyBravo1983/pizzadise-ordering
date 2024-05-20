@@ -1,3 +1,14 @@
+// Author: Henrik Paus Torgersen
+// Date: 2024-05-19
+
+/**
+ * Function to display a pizza in the pizza container.
+ * @param {Object} pizza - The pizza object to be displayed.
+ * @param {string} pizza.pizzaName - The name of the pizza.
+ * @param {string} pizza.description - The description of the pizza.
+ * @param {number} pizza.price - The price of the pizza.
+ * @param {string} pizza.category - The category of the pizza.
+ */
 window.showPizza = function(pizza) {
     const pizzaElement = document.createElement("div");
     pizzaElement.className = `individual-pizza ${pizza.category}`; //idk om det skal være category eller type
@@ -13,7 +24,7 @@ window.showPizza = function(pizza) {
     pizzaDescription.textContent = pizza.description; // Display the pizza description
     
     const pizzaPrice = document.createElement("p");
-    pizzaPrice.textContent = "Price: $" + pizza.price.toFixed(2); // Display the pizza price
+    pizzaPrice.textContent = "Price: " + pizza.price.toFixed(2) + " NOK"; // Display the pizza price
 
     const selectButton = document.createElement("button");
     selectButton.textContent = "Select";
@@ -29,16 +40,23 @@ window.showPizza = function(pizza) {
     document.querySelector(".pizza-container").appendChild(pizzaElement);
 };
 
-
-
+/**
+ * Function to clear all pizzas from the pizza container.
+ */
 window.clearPizza = function() {
     document.querySelector(".pizza-container").innerHTML = "";
 };
 
-
-
-
+/**
+ * Object to handle the view of the shopping cart.
+ */
 let ShoppingCartView = {
+    /**
+     * Function to render the shopping cart with the given items.
+     * @param {Array} items - The items to be displayed in the shopping cart.
+     * @param {Object} items[].name - The name of the item.
+     * @param {number} items[].price - The price of the item.
+     */
     renderCart: function(items) {
         const cartContainer = document.querySelector('.shopping-cart');
         // Clear previous content
@@ -81,16 +99,15 @@ let ShoppingCartView = {
 
             cartList.appendChild(cartItem);
 
-                                    // Add space between items
-                                    cartItem.appendChild(document.createElement('br'));
-                                    // Add space between items
-                                    cartItem.appendChild(document.createElement('br'));
+            // Add space between items
+            cartItem.appendChild(document.createElement('br'));
+            // Add space between items
+            cartItem.appendChild(document.createElement('br'));
         });
 
         // Create element to display total price
         const totalPriceElement = document.createElement('p');
-        totalPriceElement.textContent = `Total Price: $${totalPrice.toFixed(2)}`;
+        totalPriceElement.textContent = `Total Price: ${totalPrice.toFixed(2)} NOK`;
         cartContainer.appendChild(totalPriceElement);
     }
 };
-

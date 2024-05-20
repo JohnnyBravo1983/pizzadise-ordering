@@ -1,38 +1,17 @@
-/*
+// Author: Henrik Paus Torgersen
+// Date: 2024-05-19
 
-class StoreConfirmationView {
-    constructor() {
-      // You can define any view-related methods here
-    }
-  
-    // Method to display confirmation details
-    displayConfirmationDetails(confirmation) {
-      const pizzaName = document.querySelector('.pizza-name');
-      const customize = document.querySelector('.customize');
-      const price = document.querySelector('.price');
-      const accessoryDescription = document.querySelector('.accessory');
-      const deliveryOption = document.querySelector('.delivery-option');
-      const reservationDetails = document.querySelector('.reservation-details');
-      const paymentMethod = document.querySelector('.payment-method');
-      const totalPrice = document.querySelector('.total-price');
-  
-      // Set values to HTML elements
-      pizzaName.textContent = confirmation.pizza.name;
-      customize.textContent = confirmation.pizza.customize;
-      price.textContent = confirmation.pizza.price;
-      accessoryDescription.textContent = confirmation.accessories;
-      deliveryOption.textContent = confirmation.deliveryOption;
-      reservationDetails.textContent = confirmation.reservationDetails;
-      paymentMethod.textContent = confirmation.paymentMethod;
-      totalPrice.textContent = confirmation.totalPrice;
-    }
-  }
+/**
+ * ShoppingCartView is a module responsible for rendering the shopping cart view.
+ * @module ShoppingCartView
+ */
 
-  */
-  
-
-
-  const ShoppingCartView = {
+const ShoppingCartView = {
+    
+    /**
+     * Renders pizza items in the shopping cart view.
+     * @param {Array} pizzaItems - An array of pizza items to be rendered.
+     */
     renderPizza: function(pizzaItems) {
         const pizzaTableBody = document.querySelector('.confirmation .order tbody');
         pizzaTableBody.innerHTML = '';
@@ -41,13 +20,41 @@ class StoreConfirmationView {
             pizzaTableBody.innerHTML += `
                 <tr>
                     <td scope="row" class="pizza-name">${item.name}</td>
-                    <td scope="row" class="extraToppings"> <b> Type: </b> ${item.type ? item.type :'No type'}, <b> Extra toppings: </b>${item.extraToppings}</td>
-                    <td scope="row" class="price">${item.price} kr</td>
+                    <td scope="row" class="extraToppings"> <b> Type: </b> ${item.type ? item.type : 'No type'}, <b> Extra toppings: </b>${item.extraToppings}</td>
+                    <td scope="row" class="price">${item.price} NOK</td>
                 </tr>
+            `;
+        });
+
+        this.renderMobilePizza(pizzaItems);
+    },
+
+    /**
+     * Renders pizza items in the mobile shopping cart view.
+     * @param {Array} pizzaItems - An array of pizza items to be rendered.
+     */
+    renderMobilePizza: function(pizzaItems) {
+        const mobileOrderContainer = document.querySelector('.confirmation .mobile-order');
+        mobileOrderContainer.innerHTML = '';
+
+        pizzaItems.forEach(item => {
+            mobileOrderContainer.innerHTML += `
+                <div class="mobile-order-item">
+                    <div class="label">Pizza:</div>
+                    <div class="pizza-name">${item.name}</div>
+                    <div class="label">Customize:</div>
+                    <div class="extraToppings"><b>Type:</b> ${item.type ? item.type : 'No type'}, <b>Extra toppings:</b> ${item.extraToppings}</div>
+                    <div class="label">Price:</div>
+                    <div class="price">${item.price} NOK</div>
+                </div>
             `;
         });
     },
 
+    /**
+     * Renders sauce and drink items in the shopping cart view.
+     * @param {Array} sauceAndDrinkItems - An array of sauce and drink items to be rendered.
+     */
     renderSauceAndDrinks: function(sauceAndDrinkItems) {
         const sauceAndDrinksTableBody = document.querySelector('.confirmation .order tbody:nth-of-type(2)');
         if (!sauceAndDrinksTableBody) {
@@ -55,27 +62,65 @@ class StoreConfirmationView {
             return;
         }
         sauceAndDrinksTableBody.innerHTML = '';
-    
+
         sauceAndDrinkItems.forEach(item => {
             sauceAndDrinksTableBody.innerHTML += `
                 <tr>
                     <td scope="row" class="accessories-name">${item.name}</td>
                     <td scope="row"></td>
-                    <td scope="row" class="price">${item.price} kr</td>
+                    <td scope="row" class="price">${item.price} NOK</td>
                 </tr>
+            `;
+        });
+
+        this.renderMobileSauceAndDrinks(sauceAndDrinkItems);
+    },
+
+    /**
+     * Renders sauce and drink items in the mobile shopping cart view.
+     * @param {Array} sauceAndDrinkItems - An array of sauce and drink items to be rendered.
+     */
+    renderMobileSauceAndDrinks: function(sauceAndDrinkItems) {
+        const mobileOrderContainer = document.querySelector('.confirmation .mobile-order');
+        sauceAndDrinkItems.forEach(item => {
+            mobileOrderContainer.innerHTML += `
+                <div class="mobile-order-item">
+                    <div class="label">Accessories:</div>
+                    <div class="accessories-name">${item.name}</div>
+                    <div class="label">Price:</div>
+                    <div class="price">${item.price} NOK</div>
+                </div>
             `;
         });
     },
 
+
+    /**
+     * Renders the total price in the shopping cart view.
+     * @param {number} totalPrice - The total price to be rendered.
+     */
     renderTotalPrice: function(totalPrice) {
         const totalPriceElement = document.querySelector('.confirmation .total-price');
+        const mobileTotalPriceElement = document.querySelector('.confirmation .mobile-total-price');
         if (totalPriceElement) {
-            totalPriceElement.innerText = `${totalPrice} kr`;
+            totalPriceElement.innerText = `${totalPrice} NOK`;
         } else {
             console.error("Total price element not found.");
         }
-    },   
 
+        if (mobileTotalPriceElement) {
+            mobileTotalPriceElement.innerText = `Total price: ${totalPrice} NOK`;
+        } else {
+            console.error("Mobile total price element not found.");
+        }
+    },
+
+    /**
+     * Calculates the total price of pizza and sauce and drink items.
+     * @param {Array} pizzaItems - An array of pizza items.
+     * @param {Array} sauceAndDrinkItems - An array of sauce and drink items.
+     * @returns {number} The total price of all items.
+     */
     calculateTotalPrice: function(pizzaItems, sauceAndDrinkItems) {
         let totalPrice = 0;
         pizzaItems.forEach(item => {
@@ -87,17 +132,24 @@ class StoreConfirmationView {
         return totalPrice;
     },
 
+    /**
+     * Renders the delivery option in the shopping cart view.
+     * @param {Object} deliveryAddress - The delivery address object.
+     */
     renderDeliveryOption: function(deliveryAddress) {
         const deliveryOptionElement = document.querySelector('.delivery-option');
 
-        // Remove quotes from the address and location before inserting into HTML
         const deliveryAddressString = (deliveryAddress.address || '').replace(/"/g, '');
         const deliveryLocationString = (deliveryAddress.location || '').replace(/"/g, '');
 
-        // Insert the address and location without quotes into HTML
         deliveryOptionElement.innerText = deliveryAddressString + (deliveryLocationString ? `, ${deliveryLocationString}` : '');
     },
 
+    /**
+     * Renders the shopping cart view with pizza and sauce and drink items.
+     * @param {Array} pizzaItems - An array of pizza items.
+     * @param {Array} sauceAndDrinkItems - An array of sauce and drink items.
+     */
     render: function(pizzaItems, sauceAndDrinkItems) {
         this.renderPizza(pizzaItems);
         this.renderSauceAndDrinks(sauceAndDrinkItems);
@@ -105,4 +157,3 @@ class StoreConfirmationView {
         this.renderTotalPrice(totalPrice);
     }
 };
-

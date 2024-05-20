@@ -1,3 +1,8 @@
+<!--
+Author: Henrik Paus Torgersen
+Date: 2024-05-19
+-->
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,251 +10,106 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Select Pizza</title>
 
+    <!-- Meta tags for cross-browser compatibility -->
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <title></title>
     <meta name="description" content="">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Linking CSS files -->
     <link rel="stylesheet" href="../assets/css/style.css">
     <link rel="stylesheet" href="../assets/css/selectPizza.css">
 </head>
 <body>
+    <!-- Header section -->
     <header class="main-header">
-        
+        <!-- Logo section -->
         <div class="logo">
-          
+            <!-- Link to home page -->
             <a href="../index.html">
                 <img src="../assets/images/Logo.png" alt="Logo">
             </a>
         </div>
+        <!-- Navigation bar -->
         <nav class="top-nav">
             <ul>
-              <li><a href="../index.html">Home</a></li>
-              <li><a href="aboutus.html">About us</a></li>
-              <li><a href="account.html">Account</a></li>
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="aboutus.html">About us</a></li>
+                <li><a href="account.html">Account</a></li>
             </ul>
         </nav>
-       </header>
-    
+    </header>
 
+    <!-- Main content section -->
+    <div class="content">
+        <!-- Pizza selection section -->
+        <div class="select-pizza">
+            <!-- Pizza type navigation -->
+            <nav class="pizza-nav">
+                <ul>
+                    <!-- Buttons for filtering pizzas -->
+                    <li><button class="button" data-type="all">All</button></li>
+                    <li><button class="button" data-type="american">American</button></li>
+                    <li><button class="button" data-type="italian">Italian</button></li>
+                    <li><button class="button" data-type="chicago">Chicago</button></li>
+                    <li><button class="button" data-type="gluten-free">Gluten free</button></li>
+                    <li><button class="button" data-type="lactose-free">Lactose free</button></li>
+                </ul>
+            </nav>
 
+            <!-- Horizontal rule -->
+            <hr>
 
-
-<div class="content">
-
-    <div class="select-pizza">
-
-        <nav class="pizza-nav">
-            <ul>
-
-                <li><button class="button" data-type="all">All</button></li>
-                <li><button class="button" data-type="american">American</button></li>
-                <li><button class="button" data-type="italian">Italian</button></li>
-                <li><button class="button" data-type="chicago">Chicago</button></li>
-                <li><button class="button" data-type="gluten-free">Gluten free</button></li>
-                <li><button class="button" data-type="lactose-free">Lactose free</button></li>
-            </ul>
-        </nav>
-
-        <hr>
-
-        <div class="flex-container">
-            <div class="pizza-container">
-                <div class="individual-pizza" id="Ham">
-
-                    <img src="../assets/images/Pizza-placeholder-img.jpg" alt="">
-
-                    <h3>Ham</h3>
-
-                    <p>Ham og oregano. Contains: milk, wheat</p>
-                    
-                    <button class="select-pizza-button">Select</button>
-            
+            <!-- Flex container for pizzas and shopping cart -->
+            <div class="flex-container">
+                <!-- Pizza container -->
+                <div class="pizza-container">
+                    <!-- Individual pizza -->
+                    <div class="individual-pizza" id="Ham">
+                        <!-- Pizza image -->
+                        <img src="../assets/images/Pizza-placeholder-img.jpg" alt="">
+                        <!-- Pizza name -->
+                        <h3></h3>
+                        <!-- Pizza description -->
+                        <p></p>
+                        <!-- Button to select pizza -->
+                        <button class="select-pizza-button">Select</button>
+                    </div>
                 </div>
 
-                <div class="individual-pizza" id="Pepperoni">
-
-                    <img src="../assets/images/Pizza-placeholder-img.jpg" alt="">
-
-                    <h3>Pepperoni</h3>
-
-                    <p>Pepperoni and oregano. Contains: milk, wheat</p>
-                
-                    <button class="select-pizza-button">Select</button>
-
+                <!-- Shopping cart section -->
+                <div class="shopping-cart">
+                    <!-- Shopping cart title -->
+                    <h1>Shopping cart</h1>
+                    <!-- Horizontal rule -->
+                    <hr>
+                    <!-- Shopping cart items -->
+                    <div class="shopping-cart-item">
+                    </div>
                 </div>
-
-                <div class="individual-pizza" id="Ham and Pepperoni">
-
-                    <img src="../assets/images/Pizza-placeholder-img.jpg" alt="">
-
-                    <h3>Ham and Peperoni</h3>
-
-                    <p>Ham, pepperoni and oregano. Contains: milk, wheat</p>
-                
-                    <button class="select-pizza-button">Select</button>
-
-                </div>
-
-                <div class="individual-pizza" id="Tropical">
-
-                    <img src="../assets/images/Pizza-placeholder-img.jpg" alt="">
-
-                    <h3>Tropical</h3>
-
-                    <p>Pepperoni, pineapple and oregano. Contains: milk, wheat</p>
-                
-                    <button class="select-pizza-button">Select</button>
-
-                </div>
-
-                <div class="individual-pizza" id="Ham and mushroom">
-
-                    <img src="../assets/images/Pizza-placeholder-img.jpg" alt="">
-
-                    <h3>Ham and mushroom</h3>
-
-                    <p>Ham, marinated mushrooms and oregano. Contains: milk, wheat </p>
-                
-                    <button class="select-pizza-button">Select</button>
-
-                </div>
-
-                
-                <div class="individual-pizza" id="Pepper steak">
-
-                    <img src="../assets/images/Pizza-placeholder-img.jpg" alt="">
-
-                    <h3>Pepper steak</h3>
-
-                    <p>Marinated beef, paprika and oregano. Contains: milk, wheat</p>
-                
-                    <button class="select-pizza-button">Select</button>
-
-                </div>
-
-                <div class="individual-pizza" id="Chicken dinner">
-
-                    <img src="../assets/images/Pizza-placeholder-img.jpg" alt="">
-
-                    <h3>Chiken dinner</h3>
-
-                    <p>Marinated chicken, corn, leek and red pepper. Contains: milk, wheat, soya </p>
-                
-                    <button class="select-pizza-button">Select</button>
-
-                </div>
-
-                <div class="individual-pizza" id="Beef'n ham">
-
-                    <img src="../assets/images/Pizza-placeholder-img.jpg" alt="">
-
-                    <h3>Beef'n ham</h3>
-
-                    <p>Marinated beef, ham and oregano. Contains: milk, wheat</p>
-                
-                    <button class="select-pizza-button">Select</button>
-
-                </div>
-
-                <div class="individual-pizza" id="The green">
-
-                    <img src="../assets/images/Pizza-placeholder-img.jpg" alt="">
-
-                    <h3>The green</h3>
-
-                    <p>Avocado, red onion, marinated mushrooms, olives,
-                        cherry tomato, kale, mozzarella and Peppes
-                        cheese mixture. Topped with freshly ground pepper and
-                        lime zest. Contains: milk, wheat. Olives may contain olive stones</p>
-                
-                    <button class="select-pizza-button">Select</button>
-
-                </div>
-
-                <div class="individual-pizza" id="Garden">
-
-                    <img src="../assets/images/Pizza-placeholder-img.jpg" alt="">
-
-                    <h3>Garden</h3>
-
-                    <p>Avocado, red onion, marinated mushrooms, olives,
-                        cherry tomato and kale. The cheese has been replaced with one
-                        tasty vegan aioli. Topped with freshly ground pepper
-                        and lime zest. Contains: wheat, mustard. Olives may contain olive stones </p>
-                
-                    <button class="select-pizza-button">Select</button>
-
-                </div>
-
-                <div class="individual-pizza" id="Thai chicken">
-
-                    <img src="../assets/images/Pizza-placeholder-img.jpg" alt="">
-
-                    <h3>Thai chicken</h3>
-
-                    <p>Satay-marinated chicken, paprika, red onion, pineapple,
-                        satay sauce and peanuts. Topped with fresh coriander
-                        and lime zest. Contains: milk, wheat, soya, peanut </p>
-                
-                    <button class="select-pizza-button">Select</button>
-
-                </div>
-
-                <div class="individual-pizza" id="Rio grande">
-
-                    <img src="../assets/images/Pizza-placeholder-img.jpg" alt="">
-
-                    <h3>Rio grande</h3>
-
-                    <p>Taco-seasoned minced meat with salsa, jalapeños, paprika and
-                        nachips. Topped with lime zest. Contains: milk, wheat</p>
-                
-                    <button class="select-pizza-button">Select</button>
-
-                </div>
-
-
-
-            </div>
-
-
-            <div class="shopping-cart">
-
-                <h1>Shopping cart</h1>
-
-                <hr>
-                
-                <div class="shopping-cart-item">
-                    
-                </div>
-
-        
-
-                
             </div>
         </div>
     </div>
 
+    <!-- Footer section -->
+    <div class="footer">
+        <!-- Link to next page -->
+        <a href="customize.html"  class="next">Next</a>
+        <!-- Link to previous page -->
+        <a href="../index.html" class="back">Back</a>
+    </div>
 
+    <!-- Additional spacing -->
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br> 
 
-</div>
-
-<div class="footer">
-    <a href="customize.html"  class="next">Next</a>
-    <a href="../index.html" class="back">Back</a>
-</div>
-
-<br>
-<br>
-<br>
-<br>
-<br>
-<br> 
-
-<script src="../models/selectPizzaModel.js"></script>
-<script src="../views/selectPizzaView.js"></script>
-<script src="../controllers/selectPizzaController.js"></script>
-
-
+    <!-- Linking JavaScript files -->
+    <script src="../models/selectPizzaModel.js"></script>
+    <script src="../views/selectPizzaView.js"></script>
+    <script src="../controllers/selectPizzaController.js"></script>
 </body>
 </html>

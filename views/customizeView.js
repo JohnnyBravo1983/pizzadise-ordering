@@ -135,7 +135,7 @@ function updateFromLocalStorage() {
          selectedPizzaDiv.appendChild(totalPriceParagraph);
      }
      // Oppdater innholdet til det nye HTML-elementet med den beregnede totalprisen
-     totalPriceParagraph.textContent = `Total Price: ${totalPrice} NOK`;
+     totalPriceParagraph.textContent = `Total Price for all pizzas: ${totalPrice} NOK`;
  } else {
      // Gi en feilmelding hvis cartItems ikke er en matrise
      console.error('cartItems is not an array:', cartItems);

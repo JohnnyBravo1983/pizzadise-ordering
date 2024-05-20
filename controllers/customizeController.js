@@ -20,13 +20,18 @@ const customizeController = {
         selectedPizzaIndex = index;
     },
 
-    // Metode for å generere unike ID-er til pizzaene
     generatePizzaIds: function(cartItems) {
         cartItems.forEach((item, index) => {
-            item.id = `pizza-${index + 1}`;
-            item.index = index; // Legg til en egenskap for indeksen til pizzaen
+            if (item.category === 'pizza') {
+                item.id = `pizza-${index + 1}`;
+                item.index = index; // Legg til en egenskap for indeksen til pizzaen
+            } else {
+                // Fjern id fra objekter som ikke er pizza
+                delete item.id;
+            }
         });
     },
+    
 
 
 
@@ -159,8 +164,8 @@ calculateTotalPrice: function() {
     let totalPrice = 0;
 
     cartItems.forEach(item => {
-        // Juster prisen basert på størrelsen
-        let adjustedPrice = item.price;
+        // Bruk basePrice som utgangspunkt
+        let adjustedPrice = item.basePrice;
         if (item.size === 'small') {
             adjustedPrice *= 1.0;
         } else if (item.size === 'medium') {
@@ -178,17 +183,18 @@ calculateTotalPrice: function() {
         // Legg til justert pris i totalprisen
         totalPrice += adjustedPrice;
 
-     /*   // Oppdater prisen til pizzaen i customizeModel
+        // Oppdater prisen til pizzaen i customizeModel
         const pizzaIndex = customizeModel.pizzas.findIndex(pizza => pizza.id === item.id);
         if (pizzaIndex !== -1) {
             customizeModel.updatePizzaPrice(pizzaIndex, adjustedPrice);
         } else {
             console.error('Pizza not found in customizeModel');
-        }    */
+        }    
     });
 
     return totalPrice;
 },
+
 
 
 
@@ -203,7 +209,7 @@ calculateTotalPrice: function() {
         totalPriceParagraph.id = 'totalPrice';
         document.querySelector('.selectedPizza').appendChild(totalPriceParagraph);
     }
-    totalPriceParagraph.textContent = `Total Price: ${totalPrice} NOK`;
+    totalPriceParagraph.textContent = `Total Price for all pizzas: ${totalPrice} NOK`;
 },
 
 
