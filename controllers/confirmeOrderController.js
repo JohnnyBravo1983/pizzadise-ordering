@@ -44,26 +44,25 @@ const ShoppingCartController = {
         };
 
         const userEmail = localStorage.getItem('loggedInUserEmail');
-        if (!userEmail) {
+        if (userEmail) {
+            const sanitizedEmail = userEmail.replace(/\./g, ',');
+            const ordersRef = ref(database, `users/${sanitizedEmail}/orders`);
+            push(ordersRef, orderData)
+                .then(() => {
+                    alert('Order confirmed and saved!');
+                })
+                .catch(error => {
+                    console.error('Error saving order:', error);
+                    alert('Failed to save order.');
+                });
+        } else {
+            console.error('No logged-in user found.');
             alert('You need to be logged in to place an order.');
-            return;
         }
-
-        const sanitizedEmail = userEmail.replace(/\./g, ',');
-        const ordersRef = ref(database, `users/${sanitizedEmail}/orders`);
-        push(ordersRef, orderData)
-            .then(() => {
-                alert('Order successfully placed!');
-                window.location.href = 'confirmationPage.html';
-            })
-            .catch(error => {
-                console.error('Error placing order: ', error);
-            });
     }
 };
 
+// Initialize the application
 document.addEventListener('DOMContentLoaded', () => {
     ShoppingCartController.init();
 });
-
-export { ShoppingCartController };

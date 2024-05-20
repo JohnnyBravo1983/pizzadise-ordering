@@ -4,15 +4,32 @@ export class historyView {
         this.sortDropdown = document.getElementById('sortby');
     }
 
+    formatDate(dateString) {
+        // If dateString is a timestamp, create a Date object directly
+        const date = new Date(dateString);
+        if (isNaN(date.getTime())) {
+            // If date is invalid, try parsing dateString as ISO 8601 format
+            const isoDate = new Date(Date.parse(dateString));
+            if (!isNaN(isoDate.getTime())) {
+                return isoDate.toISOString().split('T')[0];
+            } else {
+                console.error('Invalid date format:', dateString);
+                return 'Invalid Date';
+            }
+        }
+        return date.toISOString().split('T')[0];
+    }
+
     renderPurchases(purchases) {
         this.purchaseListContainer.innerHTML = '';
         Object.keys(purchases).forEach(key => {
             const purchase = purchases[key];
+            const formattedDate = this.formatDate(purchase.purchaseDate);
             const row = document.createElement('tr');
             row.className = 'purchase-history-item';
             row.innerHTML = `
-                <td>${purchase.purchaseDate}</td>
-                <td>${purchase.items.map(item => item.name).join(", ")}</td>
+                <td>${formattedDate}</td>
+                <td>${purchase.items.map(item => `${item.name} ${item.category === 'pizza' ? `(${item.size})` : ''}`).join(", ")}</td>
                 <td>$${purchase.totalPrice}</td>
                 <td><button class="expand-btn">Expand</button></td>
             `;
@@ -21,7 +38,7 @@ export class historyView {
             detailsRow.innerHTML = `
                 <td colspan="4">
                     <div class="details-box">
-                        <p>Pizza Type: ${purchase.items.map(item => item.name).join(", ")}</p>
+                        <p>Pizza Type: ${purchase.items.filter(item => item.category === 'pizza').map(item => `${item.name} (${item.size})`).join(", ")}</p>
                         <p>Drinks: ${purchase.items.filter(item => item.category === 'drinks').map(item => item.name).join(", ")}</p>
                         <p>Accessories: ${purchase.items.filter(item => item.category === 'accessory').map(item => item.name).join(", ")}</p>
                         <p>Items:</p>
@@ -29,7 +46,7 @@ export class historyView {
                             ${purchase.items.map(item => `
                                 <li>
                                     <input type="checkbox" class="item-checkbox" data-name="${item.name}" data-price="${item.price}" data-category="${item.category}">
-                                    ${item.name} - $${item.price}
+                                    ${item.name} ${item.category === 'pizza' ? `- ${item.size}` : ''} - $${item.price}
                                 </li>
                             `).join('')}
                         </ul>
