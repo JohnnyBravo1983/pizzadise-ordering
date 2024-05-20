@@ -1,22 +1,19 @@
 // Importing necessary Firebase modules
 import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
 import { database } from '../configs/firebaseConfig.js';
-import { ref, push, set } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js';
+import { ref, set } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js';
 
 class UserModel {
     constructor() {
-        // Initialize Firebase Authentication
         this.auth = getAuth();
     }
 
     createUserWithEmail(userData) {
-        // Using createUserWithEmailAndPassword with Firebase auth
         return createUserWithEmailAndPassword(this.auth, userData.email, userData.password)
             .then((userCredential) => {
-                // Once the user is created, save additional details to the database
-                const newUserRef = push(ref(database, 'users/' + userCredential.user.uid)); // Use UID as a key
-                return set(newUserRef, {
-                    // Specify what user data to store
+                const sanitizedEmail = userData.email.replace(/\./g, ',');
+                const userRef = ref(database, 'users/' + sanitizedEmail);
+                return set(userRef, {
                     firstName: userData.firstName,
                     lastName: userData.lastName,
                     userName: userData.userName,
@@ -29,7 +26,6 @@ class UserModel {
     }
 
     signInWithEmail(email, password) {
-        // Using signInWithEmailAndPassword with Firebase auth
         return signInWithEmailAndPassword(this.auth, email, password);
     }
 }

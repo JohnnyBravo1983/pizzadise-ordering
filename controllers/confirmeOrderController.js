@@ -28,12 +28,14 @@ document.addEventListener('DOMContentLoaded', () => {
   */
 
 // Controller
-// confirmeOrderController.js
-// confirmeOrderController.js
 import { ShoppingCartModel } from '../models/confirmeOrderModel.js';
 import { ShoppingCartView } from '../views/confirmeOrderView.js';
-import { database } from '../configs/firebaseConfig.js';
-import { ref, push } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js';
+import { database } from '../controllers/firebaseConfig.js';
+import { ref, push, set } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js';
+
+const getLoggedInUserEmail = () => {
+  return localStorage.getItem('loggedInUserEmail');
+};
 
 const ShoppingCartController = {
   init: function() {
@@ -61,14 +63,7 @@ const ShoppingCartController = {
     document.querySelector('.confirm-order').addEventListener('click', this.handleConfirmOrderClick.bind(this, items, deliveryAddress, totalPrice));
   },
 
-  handleConfirmOrderClick: function(items, deliveryAddress, totalPrice) {
-    const loggedInUserEmail = localStorage.getItem('loggedInUserEmail');
-
-    if (!loggedInUserEmail) {
-      alert('Please log in to place the order.');
-      return;
-    }
-
+  handleConfirmOrderClick: async function(items, deliveryAddress, totalPrice) {
     const orderData = {
       items,
       deliveryAddress,
@@ -77,16 +72,21 @@ const ShoppingCartController = {
       orderDate: new Date().toISOString()
     };
 
-    // Save order under the user in Firebase
-    const userOrdersRef = ref(database, 'users/' + encodeURIComponent(loggedInUserEmail) + '/orders');
-    push(userOrdersRef, orderData)
-      .then(() => {
+    const userEmail = getLoggedInUserEmail();
+    if (userEmail) {
+      const sanitizedEmail = userEmail.replace(/\./g, ',');
+      const userOrdersRef = ref(database, 'users/' + sanitizedEmail + '/orders');
+      try {
+        await push(userOrdersRef, orderData);
         alert('Order successfully placed!');
         window.location.href = 'confirmationPage.html';
-      })
-      .catch(error => {
+      } catch (error) {
         console.error('Error placing order: ', error);
-      });
+      }
+    } else {
+      console.error('No logged-in user found.');
+      alert('You need to be logged in to place an order.');
+    }
   }
 };
 
