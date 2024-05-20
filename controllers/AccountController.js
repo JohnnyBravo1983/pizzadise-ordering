@@ -1,5 +1,11 @@
 import { userModel } from '../models/userModel.js';
 import { accountView } from '../views/accountView.js';
+import { getAuth, signInWithEmailAndPassword, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
+import { getDatabase, ref, set, get, child } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js';
+
+
+const auth = getAuth();
+const database = getDatabase();
 
 class AccountController {
     constructor() {
@@ -21,7 +27,7 @@ class AccountController {
         const buttons = document.querySelectorAll('.button-container button');
         const signUpConfirmButton = document.getElementById('signup-confirm-btn');
         const loginConfirmButton = document.getElementById('login-confirm-btn'); 
-        
+
         signUpButton.addEventListener('click', () => {
             accountView.toggleFormDisplay(signUpFields, logInFields, buttons, signUpButton);
         });
@@ -80,24 +86,44 @@ class AccountController {
             email: document.getElementById('email').value
         };
 
-    // Use the correct function name from UserModel.js
-    userModel.createUserWithEmail(userData)
-        .then(() => {
-            alert('Signup Successful!');
-        })
-        .catch((error) => {
-            console.error("Error adding user: ", error);
-            alert('Error signing up.');
-        });
-}
-    logInUser() {
-        const email = document.getElementById('email-login').value; // Updated ID reference
-        const password = document.getElementById('password-login').value;
-
-        userModel.signInWithEmail(email, password)
+        userModel.createUserWithEmail(userData)
             .then(() => {
-                console.log("User logged in");
-                // Redirect or update UI
+                alert('Signup Successful!');
+            })
+            .catch((error) => {
+                console.error("Error adding user: ", error);
+                alert('Error signing up.');
+            });
+    }
+
+    logInUser() {
+        const email = document.getElementById('email-login').value;
+        const password = document.getElementById('password-login').value;
+        const isAdmin = document.getElementById('is-admin').checked;
+
+        signInWithEmailAndPassword(auth, email, password)
+            .then((userCredential) => {
+                const user = userCredential.user;
+
+                if (isAdmin) {
+                    // Check if user is an admin
+                    get(ref(database, 'admins/' + user.uid)).then((snapshot) => {
+                        if (snapshot.exists()) {
+                            console.log("Admin logged in");
+                            // Redirect to admin page
+                            window.location.href = '';
+                        } else {
+                            console.log("Not an admin");
+                            alert('Not authorized as admin.');
+                        }
+                    }).catch((error) => {
+                        console.error("Error checking admin status: ", error);
+                    });
+                } else {
+                    console.log("User logged in");
+                    // Redirect or update UI for regular users
+                    window.location.href = '';
+                }
             })
             .catch((error) => {
                 console.error("Error logging in: ", error);

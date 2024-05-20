@@ -11,7 +11,7 @@
 
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js'
 import { getDatabase } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js'
-
+import  { getAuth } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
 // Configuration object containing Firebase project details.
 const firebaseConfig = {
   apiKey: "AIzaSyAtWMekg6bX4ydo3AWUdr_pb5KPzTqnMIk", // Use your actual API key
@@ -33,4 +33,4 @@ const app = initializeApp(firebaseConfig);
 const database = getDatabase(app);
 
 // Exports the initialized database so it can be used in other parts of the application.
-export { database }; // Export the database for use in other scripts
+export { database, getAuth }; // Export the database for use in other scripts
