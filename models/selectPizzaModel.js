@@ -47,8 +47,9 @@ let ShoppingCartModel = {
      * Adds an item to the shopping cart.
      * @param {Object} item - The item to add.
      */
-    addItem: function(item) {
+     addItem: function(item) {
         this.items.push(item);
+        this.sortItemsByCategory(); // Sorter elementene etter kategori
         this.saveCart();
         console.log('Item added to cart:', item);
     },
@@ -79,9 +80,21 @@ let ShoppingCartModel = {
         const storedCart = localStorage.getItem('shoppingCart');
         if (storedCart) {
             this.items = JSON.parse(storedCart);
+            this.sortItemsByCategory(); // Sorter elementene etter lasting
             console.log('Cart loaded from local storage:', this.items);
         } else {
             console.log('No saved cart found in local storage');
         }
+    },
+
+    /**
+     * Sorterer elementene i handlekurven etter kategori.
+     */
+    sortItemsByCategory: function() {
+        this.items.sort((a, b) => {
+            if (a.category === 'pizza' && b.category !== 'pizza') return -1;
+            if (a.category !== 'pizza' && b.category === 'pizza') return 1;
+            return 0;
+        });
     }
 };
