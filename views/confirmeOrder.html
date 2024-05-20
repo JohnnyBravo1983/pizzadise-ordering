@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Order Confirmation</title>
-
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <title></title>
     <meta name="description" content="">
@@ -19,9 +18,9 @@
         </div>
         <nav class="top-nav">
             <ul>
-              <li><a href="../index.html">Home</a></li>
-              <li><a href="aboutus.html">About us</a></li>
-              <li><a href="account.html">Account</a></li>
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="aboutus.html">About us</a></li>
+                <li><a href="account.html">Account</a></li>
             </ul>
         </nav>
     </header>
@@ -29,43 +28,49 @@
     <div class="confirmation">
         <h1>Order confirmation</h1>
         <hr>
-        <div class="order">
-            <table>
-                <thead>
-                    <tr>
-                        <th scope="col" id="pizzaCol">Pizza</th>
-                        <th scope="col" id="customizeCol">Customize</th>
-                        <th scope="col" id="priceCol">Price</th>
-                    </tr>
-                </thead>
-                <tbody class="pizzas">
-                </tbody>
-                <thead>
-                    <tr>
-                        <th scope="col" id="accessoriesCol">Accessories</th>
-                        <th scope="col"></th>
-                        <th scope="col"></th>
-                    </tr>
-                </thead>
-                <tbody class="sauceAndDrinks">
-                </tbody>
-                <thead>
-                    <tr>
-                        <th scope="col"></th>
-                        <th scope="col"></th>
-                        <th scope="col" id="totalpriceCol">Total Price:</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td></td>
-                        <td></td>
-                        <td scope="row">
-                            <div class="total-price"></div>
-                        </td>
-                    </tr>
-                </tbody>
-            </table>
+        <div class="pc-view">
+            <div class="order">
+                <table>
+                    <thead>
+                        <tr>
+                            <th scope="col" id="pizzaCol">Pizza</th>
+                            <th scope="col" id="customizeCol">Customize</th>
+                            <th scope="col" id="priceCol">Price</th>
+                        </tr>
+                    </thead>
+                    <tbody class="pizzas">
+                    </tbody>
+                    <thead>
+                        <tr>
+                            <th scope="col" id="accessoriesCol">Accessories</th>
+                            <th scope="col"></th>
+                            <th scope="col"></th>
+                        </tr>
+                    </thead>
+                    <tbody class="sauceAndDrinks">
+                    </tbody>
+                    <thead>
+                        <tr>
+                            <th scope="col"></th>
+                            <th scope="col"></th>
+                            <th scope="col" id="totalpriceCol">Total Price:</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td></td>
+                            <td></td>
+                            <td scope="row">
+                                <div class="total-price"></div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="mobile-view">
+            <div class="mobile-order"></div>
+            <div class="mobile-total-price"></div>
         </div>
         <br>
         <hr>
