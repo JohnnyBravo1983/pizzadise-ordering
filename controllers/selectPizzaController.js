@@ -1,41 +1,54 @@
-// Function to filter and display pizzas based on type
+// Author: Henrik Paus Torgersen
+// Date: 2024-05-19
+/**
+ * Function to filter and display pizzas based on type
+ * @param {string} type - The type of pizza to filter by
+ */
+/**
+ * Function to filter and display pizzas based on type
+ * @param {string} type - The type of pizza to filter by
+ */
 window.filterSelection = function(type) {
     console.log("type selected:", type); // Log the type parameter
     window.clearPizza(); // Clear the pizza container
     const pizzas = window.pizzas; // Get pizzas data
     console.log("Pizzas data:", pizzas); // Log the pizzas data to ensure it's accessible
 
-    // Check if the type is "all" or specific type
-    if (type === "all") {
-        // If "all", display all pizzas
-        pizzas.forEach(pizza => window.showPizza(pizza));
-    } else {
-        // If specific type, filter pizzas by type and display
-        pizzas.filter(pizza => pizza.type === type)
-              .forEach(pizza => window.showPizza(pizza));
-    }
+    // Remove active class from all buttons
+    document.querySelectorAll('.filtering-button').forEach(item => {
+        item.classList.remove('active');
+    });
+
+    // Filter pizzas by type and display
+    pizzas.filter(pizza => pizza.type === type)
+          .forEach(pizza => window.showPizza(pizza));
+
+    // Add active class to the clicked button
+    document.querySelector(`.filtering-button[data-type="${type}"]`).classList.add('active');
 
     // Reattach event listeners after displaying pizzas
     attachEventListeners();
 };
 
 // Add event listeners to type buttons
-document.querySelectorAll('.button').forEach(item => {
+document.querySelectorAll('.filtering-button').forEach(item => {
     item.addEventListener('click', event => {
         const type = event.target.getAttribute('data-type');
         window.filterSelection(type);
     });
 });
 
-// Attach event listeners function
+/**
+ * Attach event listeners function
+ */
 function attachEventListeners() {
     document.querySelectorAll('.select-pizza-button').forEach(function(button, index) {
         button.addEventListener('click', function() {
             const pizzaNameElement = button.parentNode.querySelector('h3');
-            //console.log('Pizza name element:', pizzaNameElement);
             if (pizzaNameElement) {
                 const pizzaName = pizzaNameElement.innerText.trim(); // Trim whitespace
-                const pizza = window.pizzas.find(pizza => pizza.pizzaName === pizzaName);
+                const filteredType = document.querySelector('.filtering-button.active').getAttribute('data-type');
+                const pizza = window.pizzas.find(pizza => pizza.pizzaName === pizzaName && pizza.type === filteredType);
                 if (pizza) {
                     const item = {
                         name: pizza.pizzaName,
@@ -43,13 +56,13 @@ function attachEventListeners() {
                         type: pizza.type,
                         price: pizza.price,
                         size: pizza.size,
-                        extraToppings:pizza.extraToppings
+                        extraToppings: pizza.extraToppings
                         // Add more properties as needed
                     };
                     ShoppingCartModel.addItem(item);
                     ShoppingCartView.renderCart(ShoppingCartModel.items);
                 } else {
-                    console.error('Could not find pizza with name:', pizzaName);
+                    console.error('Could not find pizza with name and type:', pizzaName, filteredType);
                 }
             } else {
                 console.error('Could not find pizza name element');
@@ -58,14 +71,16 @@ function attachEventListeners() {
     });
 }
 
-// Call filterSelection function with "all" type when the DOM is fully loaded
+// Call filterSelection function with "american" type when the DOM is fully loaded
 document.addEventListener("DOMContentLoaded", () => {
-    window.filterSelection("all");
+    window.filterSelection("american");
+    // Set active class for the default "american" button
+    document.querySelector('.filtering-button[data-type="american"]').classList.add('active');
 });
 
 // Load saved items from localStorage
 ShoppingCartModel.loadCart();
-
+    
 // Update the view with loaded items
 ShoppingCartView.renderCart(ShoppingCartModel.items);
 
@@ -79,6 +94,6 @@ cartContainer.addEventListener('click', function(event) {
         ShoppingCartModel.removeItem(index);
         // Re-render the shopping cart view to reflect the changes
         ShoppingCartView.renderCart(ShoppingCartModel.items);
-        //console.log('Item removed from cart at index:', index);
+        console.log('Item removed from cart at index:', index);
     }
 });

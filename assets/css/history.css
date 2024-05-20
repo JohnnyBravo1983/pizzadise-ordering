@@ -70,7 +70,7 @@ body {
   margin: 20px 0; /* Add some vertical margin */
 }
 
-/* Style for the header controls (sort options and Go to Cart button) */
+/* Style for the header controls (sort options and Go to Order button) */
 .header-controls {
   display: flex;
   justify-content: space-between;

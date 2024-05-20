@@ -212,6 +212,34 @@ calculateTotalPrice: function() {
     totalPriceParagraph.textContent = `Total Price for all pizzas: ${totalPrice} NOK`;
 },
 
+validatePizzaSizesBeforeNext: function(event) {
+    console.log("Validating pizza sizes..."); // Console.log for å bekrefte om valideringsfunksjonen kjører
+    
+    // Hent pizzaene fra Local Storage
+    const cartItems = customizeController.getCartItems();
+
+    // Sjekk om hver pizza har fått tildelt en størrelse
+    const allPizzaSizesSelected = cartItems
+        .filter(item => item.category === 'pizza') // Filtrer ut bare pizzaer
+        .every(item => item.size); // Sjekk om hver pizza har en størrelse
+
+    // Hvis ikke alle størrelser er valgt for pizzaene, vis en melding til brukeren
+    if (!allPizzaSizesSelected) {
+        alert("Please select a size for all pizzas before proceeding.");
+        // Hindre standardoppførselen til "Next" knappen
+        event.preventDefault();
+        return; // Avslutt funksjonen hvis valideringen mislykkes
+    }
+
+    // Hvis alle størrelser er valgt for pizzaene, fortsett til neste steg
+    console.log("All pizza sizes selected. Proceeding to next step...");
+}
+
+
+
+
+
+
 
 
 
