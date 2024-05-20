@@ -165,6 +165,10 @@ document.querySelector('.submit').addEventListener('click', customizeView.handle
 // Legg til hendelseslytter for skjemainnsending
 document.querySelector('.reset-button').addEventListener('click', customizeView.handleFormReset);
 
+// Legg til en event listener på "Next" knappen
+document.querySelector('.next').addEventListener('click', customizeController.validatePizzaSizesBeforeNext);
+
+
 
 
 export { customizeView };
