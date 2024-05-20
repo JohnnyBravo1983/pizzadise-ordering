@@ -1,6 +1,5 @@
 // Author: Henrik Paus Torgersen
 // Date: 2024-05-19
-
 /**
  * Function to filter and display pizzas based on type
  * @param {string} type - The type of pizza to filter by
@@ -10,7 +9,10 @@ window.filterSelection = function(type) {
     window.clearPizza(); // Clear the pizza container
     const pizzas = window.pizzas; // Get pizzas data
     console.log("Pizzas data:", pizzas); // Log the pizzas data to ensure it's accessible
-
+    // Remove active class from all buttons
+    document.querySelectorAll('.filtering-button').forEach(item => {
+        item.classList.remove('active');
+    });
     // Check if the type is "all" or specific type
     if (type === "all") {
         // If "all", display all pizzas
@@ -20,19 +22,18 @@ window.filterSelection = function(type) {
         pizzas.filter(pizza => pizza.type === type)
              .forEach(pizza => window.showPizza(pizza));
     }
-
+    // Add active class to the clicked button
+    event.target.classList.add('active');
     // Reattach event listeners after displaying pizzas
     attachEventListeners();
 };
-
 // Add event listeners to type buttons
-document.querySelectorAll('.button').forEach(item => {
+document.querySelectorAll('.filtering-button').forEach(item => {
     item.addEventListener('click', event => {
         const type = event.target.getAttribute('data-type');
         window.filterSelection(type);
     });
 });
-
 /**
  * Attach event listeners function
  */
@@ -40,10 +41,10 @@ function attachEventListeners() {
     document.querySelectorAll('.select-pizza-button').forEach(function(button, index) {
         button.addEventListener('click', function() {
             const pizzaNameElement = button.parentNode.querySelector('h3');
-            //console.log('Pizza name element:', pizzaNameElement);
             if (pizzaNameElement) {
                 const pizzaName = pizzaNameElement.innerText.trim(); // Trim whitespace
-                const pizza = window.pizzas.find(pizza => pizza.pizzaName === pizzaName);
+                const filteredType = document.querySelector('.filtering-button.active').getAttribute('data-type');
+                const pizza = window.pizzas.find(pizza => pizza.pizzaName === pizzaName && pizza.type === filteredType);
                 if (pizza) {
                     const item = {
                         name: pizza.pizzaName,
@@ -51,13 +52,13 @@ function attachEventListeners() {
                         type: pizza.type,
                         price: pizza.price,
                         size: pizza.size,
-                        extraToppings:pizza.extraToppings
+                        extraToppings: pizza.extraToppings
                         // Add more properties as needed
                     };
                     ShoppingCartModel.addItem(item);
                     ShoppingCartView.renderCart(ShoppingCartModel.items);
                 } else {
-                    console.error('Could not find pizza with name:', pizzaName);
+                    console.error('Could not find pizza with name and type:', pizzaName, filteredType);
                 }
             } else {
                 console.error('Could not find pizza name element');
@@ -65,18 +66,15 @@ function attachEventListeners() {
         });
     });
 }
-
 // Call filterSelection function with "all" type when the DOM is fully loaded
 document.addEventListener("DOMContentLoaded", () => {
     window.filterSelection("all");
 });
-
 // Load saved items from localStorage
 ShoppingCartModel.loadCart();
-
+    
 // Update the view with loaded items
 ShoppingCartView.renderCart(ShoppingCartModel.items);
-
 // Attach event listener to the parent element of remove buttons
 const cartContainer = document.querySelector('.shopping-cart');
 cartContainer.addEventListener('click', function(event) {
