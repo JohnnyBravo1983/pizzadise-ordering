@@ -1,32 +1,23 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Account</title>
-    <meta name="description" content="Manage your account settings and preferences">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" href="../assets/css/accountStyle.css">
     <link rel="stylesheet" href="../assets/css/style.css">
-    <script src="https://cdn.jsdelivr.net/npm/scrypt-js@3.0.1/lib/scrypt.min.js"></script>
 </head>
 <body>
     <header class="main-header">
         <div class="logo">
-            <!-- Logo image -->
             <a href="../index.html">
-                <img src="../assets/images/Logo.png" alt="Logo">
+                <img src="../assets/images/Logo.png" alt="Company Logo">
             </a>
         </div>
         <nav class="top-nav">
-            <!-- Hamburger menu for mobile -->
-            <div class="hamburger-menu">
-                &#9776;
-            </div>
-            <!-- Navigation menu -->
             <ul>
                 <li><a href="../index.html">Home</a></li>
-                <li><a href="aboutus.html">About us</a></li>
+                <li><a href="aboutus.html">About Us</a></li>
                 <li><a href="account.html">Account</a></li>
             </ul>
         </nav>
@@ -74,13 +65,9 @@
             <div class="marker" style="left: 80%;"></div>
         </div>
     </div>
-    <script src="../views/accountView.js" type="module"></script>
-    <script src="../controllers/AccountController.js" type="module" defer></script>
-
-    <!-- Link to the Hambruger menu controller file -->
-    <script src="../controllers/hamburgerMenuController.js"></script>
-
-
+    <script type="module" src="../models/userModel.js"></script>
+    <script type="module" src="../views/accountView.js"></script>
+    <script type="module" src="../controllers/AccountController.js"></script>
     <div class="footer">
         <a href="accesories.html" class="next">Next</a>
         <a href="selectPizza.html" class="back">Back</a>

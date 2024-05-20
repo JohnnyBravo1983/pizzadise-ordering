@@ -26,6 +26,7 @@ class AccountController {
         const buttons = document.querySelectorAll('.button-container button');
         const signUpConfirmButton = document.getElementById('signup-confirm-btn');
         const loginConfirmButton = document.getElementById('login-confirm-btn'); 
+
         signUpButton.addEventListener('click', () => {
             accountView.toggleFormDisplay(signUpFields, logInFields, buttons, signUpButton);
         });
@@ -84,24 +85,29 @@ class AccountController {
             email: document.getElementById('email').value
         };
 
-    // Use the correct function name from UserModel.js
-    userModel.createUserWithEmail(userData)
-        .then(() => {
-            alert('Signup Successful!');
-        })
-        .catch((error) => {
-            console.error("Error adding user: ", error);
-            alert('Error signing up.');
-        });
-}
+        userModel.createUserWithEmail(userData)
+            .then(() => {
+                // Store the user email in local storage
+                localStorage.setItem('loggedInUserEmail', userData.email);
+                alert('Signup Successful!');
+            })
+            .catch((error) => {
+                console.error("Error adding user: ", error);
+                alert('Error signing up.');
+            });
+    }
+
     logInUser() {
-        const email = document.getElementById('email-login').value; // Updated ID reference
+        const email = document.getElementById('email-login').value;
         const password = document.getElementById('password-login').value;
 
         userModel.signInWithEmail(email, password)
             .then(() => {
+                // Store the user email in local storage
+                localStorage.setItem('loggedInUserEmail', email);
                 console.log("User logged in");
                 // Redirect or update UI
+                window.location.href = 'selectPizza.html'; // Redirect to the select pizza page or update as necessary
             })
             .catch((error) => {
                 console.error("Error logging in: ", error);
@@ -118,13 +124,16 @@ class AccountController {
             .then((userCredential) => {
                 const user = userCredential.user;
 
+                // Store the user email in local storage
+                localStorage.setItem('loggedInUserEmail', email);
+
                 if (isAdmin) {
                     // Check if user is an admin
                     get(ref(database, 'admins/' + user.uid)).then((snapshot) => {
                         if (snapshot.exists()) {
                             console.log("Admin logged in");
                             // Redirect to admin page
-                            window.location.href = '';
+                            window.location.href = 'admin.html';
                         } else {
                             console.log("Not an admin");
                             alert('Not authorized as admin.');
@@ -135,7 +144,7 @@ class AccountController {
                 } else {
                     console.log("User logged in");
                     // Redirect or update UI for regular users
-                    window.location.href = '';
+                    window.location.href = 'selectPizza.html'; // Redirect to the select pizza page or update as necessary
                 }
             })
             .catch((error) => {
