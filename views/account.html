@@ -20,17 +20,21 @@
 </head>
 <body>
     <header class="main-header">
-        <!-- Logo section, clickable and redirects to the homepage -->
         <div class="logo">
+            <!-- Logo image -->
             <a href="../index.html">
-                <img src="../assets/images/Logo.png" alt="Company Logo">
+                <img src="../assets/images/Logo.png" alt="Logo">
             </a>
         </div>
-        <!-- Navigation bar with links to Home, About Us, and Account pages -->
         <nav class="top-nav">
+            <!-- Hamburger menu for mobile -->
+            <div class="hamburger-menu">
+                &#9776;
+            </div>
+            <!-- Navigation menu -->
             <ul>
                 <li><a href="../index.html">Home</a></li>
-                <li><a href="aboutus.html">About Us</a></li>
+                <li><a href="aboutus.html">About us</a></li>
                 <li><a href="account.html">Account</a></li>
             </ul>
         </nav>
@@ -99,6 +103,8 @@
     
     <script src="../views/accountView.js" type="module"></script>
     <script src="../controllers/AccountController.js" type="module" defer></script>
+        <!-- Link to the Hambruger menu controller file -->
+        <script src="../controllers/hamburgerMenuController.js"></script>
 
     <!-- Navigation links for further page navigation -->
     <div class="footer">
