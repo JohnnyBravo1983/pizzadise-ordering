@@ -1,3 +1,4 @@
+// historyController.js
 import { historyModel } from '../models/historyModel.js';
 import { historyView } from '../views/historyView.js';
 
@@ -33,10 +34,10 @@ class historyController {
         const sortedArray = Object.keys(purchases).map(key => purchases[key]);
         switch (sortBy) {
             case 'date-asc':
-                sortedArray.sort((a, b) => new Date(a.orderDate) - new Date(b.orderDate));
+                sortedArray.sort((a, b) => new Date(a.orderDate) - new Date(b.orderDate)); // Use orderDate instead of purchaseDate
                 break;
             case 'date-desc':
-                sortedArray.sort((a, b) => new Date(b.orderDate) - new Date(a.orderDate));
+                sortedArray.sort((a, b) => new Date(b.orderDate) - new Date(a.orderDate)); // Use orderDate instead of purchaseDate
                 break;
             case 'price-asc':
                 sortedArray.sort((a, b) => parseFloat(a.totalPrice) - parseFloat(b.totalPrice));

@@ -3,12 +3,11 @@ import { ref, onValue } from 'https://www.gstatic.com/firebasejs/10.12.0/firebas
 
 export class historyModel {
     constructor() {
-        this.useDummyData = false;  // Ensure this is set to false to fetch real data
+        this.useDummyData = false;
     }
 
     getPurchases(userEmail, callback) {
         if (this.useDummyData) {
-            // Providing hardcoded dummy data
             const dummyData = {
                 "purchase1": {
                     "purchaseDate": "2023-10-04",
@@ -58,7 +57,6 @@ export class historyModel {
                     ]
                 }
             };
-            console.log('Dummy data to be sent to view:', dummyData); // Debugging log
             callback(dummyData);
         } else {
             const sanitizedEmail = userEmail.replace(/\./g, ',');
@@ -70,4 +68,3 @@ export class historyModel {
         }
     }
 }
-
