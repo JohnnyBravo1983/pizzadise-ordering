@@ -7,21 +7,10 @@ class historyController {
         this.view = view;
         this.purchases = [];
         this.view.bindSortChange(this.handleSortChange.bind(this));
-
-        const userEmail = this.getLoggedInUserEmail();
-        if (userEmail) {
-            this.model.getPurchases(userEmail, purchases => {
-                this.purchases = purchases;
-                this.view.renderPurchases(this.purchases);
-            });
-        } else {
-            console.error('No logged-in user found.');
-            alert('You need to be logged in to view purchase history.');
-        }
-    }
-
-    getLoggedInUserEmail() {
-        return localStorage.getItem('loggedInUserEmail');
+        this.model.getPurchases(purchases => {
+            this.purchases = purchases;
+            this.view.renderPurchases(this.purchases);
+        });
     }
 
     handleSortChange(sortBy) {
@@ -30,7 +19,7 @@ class historyController {
     }
 
     sortPurchases(purchases, sortBy) {
-        const sortedArray = purchases.slice(); // Convert purchases to an array if it's not already
+        const sortedArray = Object.keys(purchases).map(key => purchases[key]);
         switch (sortBy) {
             case 'date-asc':
                 sortedArray.sort((a, b) => new Date(a.purchaseDate) - new Date(b.purchaseDate));
@@ -47,7 +36,11 @@ class historyController {
             default:
                 break;
         }
-        return sortedArray;
+        const sortedPurchases = {};
+        sortedArray.forEach((purchase, index) => {
+            sortedPurchases[`purchase${index + 1}`] = purchase;
+        });
+        return sortedPurchases;
     }
 }
 
