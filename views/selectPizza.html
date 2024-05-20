@@ -23,15 +23,18 @@ Date: 2024-05-19
 <body>
     <!-- Header section -->
     <header class="main-header">
-        <!-- Logo section -->
         <div class="logo">
-            <!-- Link to home page -->
+            <!-- Logo image -->
             <a href="../index.html">
                 <img src="../assets/images/Logo.png" alt="Logo">
             </a>
         </div>
-        <!-- Navigation bar -->
         <nav class="top-nav">
+            <!-- Hamburger menu for mobile -->
+            <div class="hamburger-menu">
+                &#9776;
+            </div>
+            <!-- Navigation menu -->
             <ul>
                 <li><a href="../index.html">Home</a></li>
                 <li><a href="aboutus.html">About us</a></li>
@@ -111,5 +114,7 @@ Date: 2024-05-19
     <script src="../models/selectPizzaModel.js"></script>
     <script src="../views/selectPizzaView.js"></script>
     <script src="../controllers/selectPizzaController.js"></script>
+        <!-- Link to the Hambruger menu controller file -->
+        <script src="../controllers/hamburgerMenuController.js"></script>
 </body>
 </html>

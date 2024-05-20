@@ -13,14 +13,20 @@
 <body>
     <header class="main-header">
         <div class="logo">
+            <!-- Logo image -->
             <a href="../index.html">
-                <img src="../assets/images/Logo.png" alt="Company Logo">
+                <img src="../assets/images/Logo.png" alt="Logo">
             </a>
         </div>
         <nav class="top-nav">
+            <!-- Hamburger menu for mobile -->
+            <div class="hamburger-menu">
+                &#9776;
+            </div>
+            <!-- Navigation menu -->
             <ul>
                 <li><a href="../index.html">Home</a></li>
-                <li><a href="aboutus.html">About Us</a></li>
+                <li><a href="aboutus.html">About us</a></li>
                 <li><a href="account.html">Account</a></li>
             </ul>
         </nav>
@@ -70,6 +76,11 @@
     </div>
     <script src="../views/accountView.js" type="module"></script>
     <script src="../controllers/AccountController.js" type="module" defer></script>
+
+    <!-- Link to the Hambruger menu controller file -->
+    <script src="../controllers/hamburgerMenuController.js"></script>
+
+
     <div class="footer">
         <a href="accesories.html" class="next">Next</a>
         <a href="selectPizza.html" class="back">Back</a>
