@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>Account</title>
+    <meta name="description" content="Manage your account settings and preferences">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="../assets/css/accountStyle.css">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/scrypt-js@3.0.1/lib/scrypt.min.js"></script>
+</head>
+<body>
+    <header class="main-header">
+        <div class="logo">
+            <a href="../index.html">
+                <img src="../assets/images/Logo.png" alt="Company Logo">
+            </a>
+        </div>
+        <nav class="top-nav">
+            <ul>
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="aboutus.html">About Us</a></li>
+                <li><a href="account.html">Account</a></li>
+            </ul>
+        </nav>
+    </header>
+    <div class="button-container">
+        <button class="signUp" id="sign-up-btn">Sign Up</button>
+        <button class="logIn" id="log-in-btn">Log In</button>
+        <button class="logIn" id="OrderWithoutUser">Order Without User</button>
+    </div>
+    <div class="inputs" id="signup-fields" style="display:none;">
+        <label for="first-name">First Name:</label>
+        <input type="text" id="first-name" name="first-name">
+        <label for="last-name">Last Name:</label>
+        <input type="text" id="last-name" name="last-name">
+        <label for="user-name">User Name:</label>
+        <input type="text" id="user-name" name="user-name">
+        <label for="password">Password:</label>
+        <input type="password" id="password" name="password">
+        <label for="city">City:</label>
+        <input type="text" id="city" name="city">
+        <label for="street-address">Street Address:</label>
+        <input type="text" id="street-address" name="street-address">
+        <label for="phone-number">Phone Number:</label>
+        <input type="tel" id="phone-number" name="phone-number">
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email">
+        <button type="button" class="confirm-btn" id="signup-confirm-btn">Confirm</button>
+    </div>
+    <div class="inputs" id="login-fields" style="display:none;">
+        <label for="email-login">Email:</label>
+        <input type="email" id="email-login" name="email">
+        <label for="password-login">Password:</label>
+        <input type="password" id="password-login" name="password">
+        <label for="is-admin">Admin Login:</label>
+        <input type="checkbox" id="is-admin" name="is-admin">
+        <button type="button" class="confirm-btn" id="login-confirm-btn">Confirm</button>
+    </div>
+    <script src="../views/forcedLoginView.js" type="module"></script>
+    <script src="../controllers/forcedLoginController.js" type="module" defer></script>
+</body>
+</html>

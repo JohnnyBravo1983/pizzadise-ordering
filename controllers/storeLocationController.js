@@ -1,35 +1,38 @@
 const StoreLocationController = {
     init: function() {
-        // Initialize any setup tasks for the controller
         const nextButton = document.querySelector('.footer .next');
-        const radioButtons = document.querySelectorAll('input[name="drone"]');
+        const radioButtons = document.querySelectorAll('input[name="orderType"]');
         const addressList = document.getElementById('adress-list');
 
         nextButton.addEventListener('click', function(e) {
             e.preventDefault(); // Prevent default link behavior
 
-            const checkedOption = document.querySelector('input[name="drone"]:checked').value;
+            const checkedRadioButton = document.querySelector('input[name="orderType"]:checked');
+            if (!checkedRadioButton) {
+                console.log("No option selected.");
+                return; // Stop the function if no option is selected
+            }
+
+            const checkedOption = checkedRadioButton.value;
             const selectedAddress = addressList.value;
 
             // Save selected address and order option in local storage
             LocationModel.setAddress(selectedAddress);
             LocationModel.setOrderOption(checkedOption);
-            console.log(selectedAddress);
+            console.log(`Address: ${selectedAddress}, Option: ${checkedOption}`);
             
-
+            // Redirect based on valid options
             if (checkedOption === 'takeaway' || checkedOption === 'orderhome') {
-                // Redirect to the confirmation page for Take away or Order home
-                window.location.href = 'confirmeOrder.html';
+                window.location.href = 'forcedLogin.html'; // Updated redirection to forcedLogin.html
             } else {
-                // Handle unexpected option selection
                 console.log("Unexpected option selected.");
             }
         });
 
-        // Enable/disable Next button based on initial radio button state
+        // Update Next button enabled state based on selection
         radioButtons.forEach(function(radioButton) {
             radioButton.addEventListener('change', function() {
-                if (this.value === 'dinein') {
+                if (this.checked) {
                     nextButton.classList.remove('disabled');
                 } else {
                     nextButton.classList.add('disabled');

@@ -95,20 +95,6 @@ class AccountController {
             alert('Error signing up.');
         });
 }
-    logInUser() {
-        const email = document.getElementById('email-login').value; // Updated ID reference
-        const password = document.getElementById('password-login').value;
-
-        userModel.signInWithEmail(email, password)
-            .then(() => {
-                console.log("User logged in");
-                // Redirect or update UI
-            })
-            .catch((error) => {
-                console.error("Error logging in: ", error);
-                alert('Error logging in.');
-            });
-    }
 
     logInUser() {
         const email = document.getElementById('email-login').value;
