@@ -158,7 +158,10 @@ body {
  justify-content: flex-start;
  align-items: flex-start;
 }
-.OpeningHoursBox h2,
+.OpeningHoursBox h1 {
+    text-align: center;
+}
+
 .OpeningHoursBox p {
  text-align: center; /* Center text horizontally */
 }
