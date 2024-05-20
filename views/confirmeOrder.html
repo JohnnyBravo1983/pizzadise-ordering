@@ -40,9 +40,9 @@ Date: 2024-05-19
     <div class="confirmation">
         <h1>Order confirmation</h1>
         <hr>
-        <div class="pc-view">
+        <div>
             <div class="order">
-                <table>
+                <table class="pc-view">
                     <thead>
                         <tr>
                             <th scope="col" id="pizzaCol">Pizza</th>
@@ -51,6 +51,17 @@ Date: 2024-05-19
                         </tr>
                     </thead>
                     <tbody class="pizzas">
+                        <!-- Table body -->
+                        <tbody>
+                            <tr>
+                                <!-- Pizza name -->
+                                <td scope="row" class="pizza-name"></td>
+                                <!-- Extra toppings -->
+                                <td scope="row" class="extraToppings"></td>
+                                <!-- Price -->
+                                <td scope="row" class="price"></td>
+                            </tr>
+                        </tbody>
                     </tbody>
                     <thead>
                         <tr>
@@ -63,9 +74,11 @@ Date: 2024-05-19
                     </tbody>
                     <thead>
                         <tr>
-                            <th scope="col"></th>
-                            <th scope="col"></th>
-                            <th scope="col" id="totalpriceCol">Total Price:</th>
+                            <!-- Accessories name -->
+                            <td scope="row" class="accessories-name"></td>
+                            <td scope="row" class=""></td>
+                            <!-- Price -->
+                            <td scope="row" class="price"></td>
                         </tr>
                     </thead>
                     <tbody>
@@ -79,6 +92,10 @@ Date: 2024-05-19
                     </tbody>
                 </table>
             </div>
+                        <!-- Mobile view order details -->
+                        <div class="mobile-order"></div>
+                        <!-- Mobile view total price -->
+                        <div class="mobile-total-price"></div>
         </div>
         <div class="mobile-view">
             <div class="mobile-order"></div>
@@ -108,5 +125,6 @@ Date: 2024-05-19
     <script type="module" src="../models/confirmeOrderModel.js"></script>
     <script type="module" src="../views/confirmeOrderView.js"></script>
     <script type="module" src="../controllers/confirmeOrderController.js"></script>
+    <script src="../controllers/hamburgerMenuController.js"></script>
 </body>
 </html>

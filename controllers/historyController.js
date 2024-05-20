@@ -7,10 +7,21 @@ class historyController {
         this.view = view;
         this.purchases = [];
         this.view.bindSortChange(this.handleSortChange.bind(this));
-        this.model.getPurchases(purchases => {
-            this.purchases = purchases;
-            this.view.renderPurchases(this.purchases);
-        });
+
+        const userEmail = this.getLoggedInUserEmail();
+        if (userEmail) {
+            this.model.getPurchases(userEmail, purchases => {
+                this.purchases = purchases;
+                this.view.renderPurchases(this.purchases);
+            });
+        } else {
+            console.error('No logged-in user found.');
+            alert('You need to be logged in to view purchase history.');
+        }
+    }
+
+    getLoggedInUserEmail() {
+        return localStorage.getItem('loggedInUserEmail');
     }
 
     handleSortChange(sortBy) {
@@ -22,10 +33,10 @@ class historyController {
         const sortedArray = Object.keys(purchases).map(key => purchases[key]);
         switch (sortBy) {
             case 'date-asc':
-                sortedArray.sort((a, b) => new Date(a.purchaseDate) - new Date(b.purchaseDate));
+                sortedArray.sort((a, b) => new Date(a.orderDate) - new Date(b.orderDate));
                 break;
             case 'date-desc':
-                sortedArray.sort((a, b) => new Date(b.purchaseDate) - new Date(a.purchaseDate));
+                sortedArray.sort((a, b) => new Date(b.orderDate) - new Date(a.orderDate));
                 break;
             case 'price-asc':
                 sortedArray.sort((a, b) => parseFloat(a.totalPrice) - parseFloat(b.totalPrice));
