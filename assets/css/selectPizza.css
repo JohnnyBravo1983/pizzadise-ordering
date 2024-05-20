@@ -84,7 +84,7 @@
 /* Responsive Layout */
 @media screen and (max-width: 768px) {
     .flex-container {
-        flex-direction: column; /* Change flex direction to column for smaller screens */
+        flex-direction: column-reverse; /* Change flex direction to column for smaller screens */
     }
 
     .pizza-container {
@@ -101,6 +101,7 @@
 @media screen and (min-width: 769px) and (max-width: 1024px) {
     .flex-container {
         flex-direction: column; /* Change flex direction to column for smaller screens */
+        
     }
 
     .pizza-container {

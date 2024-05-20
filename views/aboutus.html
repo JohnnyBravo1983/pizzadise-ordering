@@ -4,162 +4,183 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>About Us</title>
-    <link rel="stylesheet" href="../assets/css/styleAboutus.css">
+    <link rel="stylesheet" href="../css/styleAboutus.css">
     <script src="https://www.gstatic.com/firebasejs/9.6.4/firebase-app.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.6.4/firebase-database.js"></script>
     <script src="aboutUsapp.js"></script>
-    <script src="/controllers/contactformController.js"></script>
-
 </head>
 <body>
-    <header class="main-header">    
+    <header class="main-header">
         <div class="logo">
-          
-            <a href="../index.html">
-                <img src="../assets/images/Logo.png" alt="Logo">
-            </a>
+            <img src="../images/pizzalogo.png" alt="Logo">
         </div>
         <nav class="top-nav">
             <ul>
-                <li><a href="../index.html">Home</a></li>
+                <li><a href="history.html">Reorder</a></li>
+                <li><a href="homepage.html">Home</a></li>
+                <li><a href="selectPizza.html">Order</a></li>
                 <li><a href="aboutus.html">About us</a></li>
                 <li><a href="account.html">Account</a></li>
             </ul>
         </nav>
     </header>
- 
-  <div class="container">
-    <div class="AboutUsbox">
-        <h2>About Us</h2>
-        <br> <br/>
-        <p> Welcome to us at PizzaDise! Our vision we want to achieve is to greatly increase our presence with our customers digitally.
-            We will be able to achieve our vision by way of our web application, which enhances customer engagement by providing them with a unique and a personalized experience.
-            The name PizzaDise is a combination of the words: Pizza and ParaDise. That is what we want to offer to our customers. 
-            <br></br>
-            <img src="OPizzaDise.png" alt="oldlogo">
-            <br> <strong>Our  History</strong></br>
-            Our recipes spanning generations, allowing us to stand out from our competitors.
-            Our team consists of passionate people and knowledgable people who want to create the ultimate pizza experience.
-        </p>
-    </div>
-    
-  <div class="ContactUsbox">
-    <h2>Contact Us</h2>
-    <p>This is the content of the Contact Us box.</p>
-    <ul>
-       <li><a href="#">  PizzaDise@buisness.no</a> </li> 
-    </ul>
-    <br> </br>
-    <div class="dropdown">
-        <button class="dropbtn">Our locations</button>
-        <div class="dropdown-content">
-            <a href="#" data-location="Stoltenbergs gate 6">Stoltenbergs gate 6 </a>
-            <a href="#" data-location="Strandpromenaden 3">Strandpromenaden 3</a>
-            <a href="#" data-location="Revetalgata 2">Revetalgata 2</a>
-        </div>
-    </div>
-</div>
 
-  <!-- New box: Opening Hours -->
-  <div class="OpeningHoursBox">
-    <h2>Opening Hours</h2>
-    <p>This is the content of the Opening Hours box.</p>
-</div>
-</div>
-
-<footer class="footer">
     <div class="container">
-        <div class="footer-content">
-            <div class="footer-left">
-                <a href="#" onclick="history.back()" id="back-button" class="back-button">Back</a>
-            </div>
-            <div class="footer-right">
-                <h3>Contact Form</h3>
-                <form id="contactForm">
-                    <div class="form-group">
-                        <label for="name">Name:</label>
-                        <input type="text" id="name" name="name" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="email">Email:</label>
-                        <input type="email" id="email" name="email" required>
-                    </div>
-                    <div class="dropdown">
-                        <button class="dropbtn">Our locations</button>
-                        <div class="dropdown-content">
-                            <a href="#">Stoltenbergs gate 6</a>
-                            <a href="#">Strandpromenaden 3</a>
-                            <a href="#">Revetalgata 2</a>
-                        </div>
-                    </div>
-                    <div class="form-group">
-                        <label for="subject">Subject:</label>
-                        <input type="text" id="subject" name="subject">
-                    </div>
-                    <div class="form-group">
-                        <label for="message">Message:</label>
-                        <textarea id="message" name="message" required></textarea>
-                    </div>
-                    <button type="submit">Submit</button>
-                </form>
+        <div class="AboutUsbox">
+            <h2>About Us</h2>
+            <br> <br/>
+            <p> Welcome to us at PizzaDise! Our vision we want to achieve is to greatly increase our presence with our customers digitally.
+                We will be able to achieve our vision by way of our web application, which enhances customer engagement by providing them with a unique and a personalized experience.
+                The name PizzaDise is a combination of the words: Pizza and ParaDise. That is what we want to offer to our customers. 
+                <br></br>
+                <img src="OPizzaDise.png" alt="oldlogo">
+                <br> <strong>Our  History</strong></br>
+                Our recipes spanning generations, allowing us to stand out from our competitors.
+                Our team consists of passionate people and knowledgable people who want to create the ultimate pizza experience.
+            </p>
+        </div>
+    
+        <div class="ContactUsbox">
+            <h2>Contact Us</h2>
+            <p>This is the content of the Contact Us box.</p>
+            <ul>
+                <li><a href="#">PizzaDise@buisness.no</a></li> 
+            </ul>
+            <br> </br>
+            <div class="dropdown">
+                <button class="dropbtn">Our locations</button>
+                <div class="dropdown-content">
+                    <a href="#" data-location="Stoltenbergs gate 6" data-email="PizzaDiseStoltenberg@buisness.no">Stoltenbergs gate 6</a>
+                    <a href="#" data-location="Strandpromenaden 3" data-email="PizzaDiseStrandpromenaden@buisness.no">Strandpromenaden 3</a>
+                    <a href="#" data-location="Revetalgata 2" data-email="PizzaDiseRevetal@buisness.no">Revetalgata 2</a>
+                </div>
             </div>
         </div>
-    </div>
-</footer>
-<script>
 
-        function displayLocationInfo(location) {
-            // Define the additional information for each location
-            const locationInfo = {
-                "Stoltenbergs gate 6": "PizzaDiseStoltenberg@buisness.no. Phone number: +47 900 00 00",
-                "Strandpromenaden 3": "PizzaDiseStrandpromenaden@buisness.no. Phone number: +47 932 54 00",
-                "Revetalgata 2": "PizzaDiseRevetal@buisness.no. Phone number: +47 997 87 11",
+        <div class="OpeningHoursBox">
+            <h2>Opening Hours</h2>
+            <div class="opening-hours-content">
+                <div class="opening-hours-box">
+                    <h3>Monday - Friday</h3>
+                    <p>9:00 AM - 9:00 PM</p>
+                </div>
+                <div class="opening-hours-box">
+                    <h3>Saturday</h3>
+                    <p>10:00 AM - 8:00 PM</p>
+                </div>
+                <div class="opening-hours-box">
+                    <h3>Sunday</h3>
+                    <p>Closed</p>
+                </div>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <div class="container">
+                <div class="footer-content">
+                    <div class="footer-left">
+                        <a href="#" onclick="history.back()" id="back-button" class="back-button">Back</a>
+                    </div>
+                    <div class="footer-right">
+                        <h3>Contact Form</h3>
+                        <form id="contactForm">
+                            <div class="form-group">
+                                <label for="name">Name:</label>
+                                <input type="text" id="name" name="name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email:</label>
+                                <input type="email" id="email" name="email" required>
+                            </div>
+                            <div class="dropdown">
+                                <button class="dropbtn">Our locations</button>
+                                <div class="dropdown-content">
+                                    <a href="#" data-location="Stoltenbergs gate 6" data-email="PizzaDiseStoltenberg@buisness.no" data-phone="+47 40420891">Stoltenbergs gate 6</a>
+                                    <a href="#" data-location="Strandpromenaden 3" data-email="PizzaDiseStrandpromenaden@buisness.no" data-phone="+47 49871231">Strandpromenaden 3</a>
+                                    <a href="#" data-location="Revetalgata 2" data-email="PizzaDiseRevetal@buisness.no" data-phone="+47 40123458">Revetalgata 2</a>
+                                </div>
+                            </div>
+                            <!-- Hidden input to store the selected location email -->
+                            <input type="hidden" id="selectedLocationEmail" name="selectedLocationEmail">
+                            <div class="form-group">
+                                <label for="subject">Subject:</label>
+                                <input type="text" id="subject" name="subject">
+                            </div>
+                            <div class="form-group">
+                                <label for="message">Message:</label>
+                                <textarea id="message" name="message" required></textarea>
+                            </div>
+                            <button type="submit">Submit</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+        <script>
+            function displayLocationInfo(button, email) {
+                // Update the button text to the email of the selected location
+                button.textContent = email;
+
+                // Update the hidden input field with the selected email
+                const form = button.closest('form');
+                if (form) {
+                    const hiddenInput = form.querySelector('#selectedLocationEmail');
+                    hiddenInput.value = email;
+                }
+            }
+
+            // Event listener for dropdown menu items
+            const dropdownItems = document.querySelectorAll('.dropdown-content a');
+            dropdownItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    // Get the selected email from the data attribute
+                    const selectedEmail = this.getAttribute('data-email');
+                    
+                    // Find the closest dropdown and button
+                    const dropdown = this.closest('.dropdown');
+                    const dropbtn = dropdown.querySelector('.dropbtn');
+                    
+                    // Call the function to display additional information
+                    displayLocationInfo(dropbtn, selectedEmail);
+                });
+            });
+        </script>
+
+        <script>
+            // Initialize Firebase
+            const firebaseConfig = {
+                apiKey: "AIzaSyAtWMekg6bX4ydo3AWUdr_pb5KPzTqnMIk",
+                authDomain: "pizzadise-database.firebaseapp.com",
+                projectId: "pizzadise-database",
+                storageBucket: "pizzadise-database.appspot.com",
+                messagingSenderId: "804911238987",
+                appId: "1:804911238987:web:b6c1cc3f51cf17d2ed22ce",
+                measurementId: "G-2X3VGENKTE"
             };
+            firebase.initializeApp(firebaseConfig);
 
-            // Get the Contact Us box element
-            const contactBox = document.querySelector('.ContactUsbox');
+            // Reference to the Firebase Realtime Database
+            const database = firebase.database();
 
-            contactBox.querySelectorAll('p.additional-info').forEach(info => {
-                info.remove();
+            // Handle form submission
+            const form = document.getElementById('contactForm');
+            form.addEventListener('submit', (e) => {
+                e.preventDefault(); // Prevent the default form submission
+                const formData = new FormData(form);
+                const contactData = Object.fromEntries(formData.entries());
+
+                // Store data in Firebase database
+                database.ref('contacts').push(contactData)
+                    .then(() => {
+                        alert('Message sent successfully!');
+                        form.reset(); // Reset the form after successful submission
+                    })
+                    .catch((error) => {
+                        console.error('Error sending message:', error);
+                    });
             });
-
-            // Create a paragraph element to display the additional information
-            const additionalInfoParagraph = document.createElement('p');
-            additionalInfoParagraph.textContent = locationInfo[location];
-            additionalInfoParagraph.classList.add('additional-info');
-
-            // Append the paragraph element to the Contact Us box
-            contactBox.appendChild(additionalInfoParagraph);
-        }
-
-        // Event listener for dropdown menu items
-        const dropdownItems = document.querySelectorAll('.dropdown-content a');
-        dropdownItems.forEach(item => {
-            item.addEventListener('click', function() {
-                // Get the selected location from the data-location attribute
-                const selectedLocation = this.getAttribute('data-location');
-                
-                // Call the function to display additional information
-                displayLocationInfo(selectedLocation);
-            });
-        });
-    </script>
-<script>
- // Initialize Firebase
- const firebaseConfig = {
-apiKey: "",
-  authDomain: "",
-  projectId: "",
-  storageBucket: "",
-  messagingSenderId: "",
-  appId: "",
-  measurementId: ""
-    };
-    firebase.initializeApp(firebaseConfig);
-
-    // Reference to the Firebase Realtime Database
-    const database = firebase.database();
-
-</script>
+        </script>
+    </div>
 </body>
 </html>
