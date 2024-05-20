@@ -2,21 +2,23 @@
   // Model
 const ShoppingCartModel = {
   getData: function() {
-      return JSON.parse(localStorage.getItem('shoppingCart')) || [];
+    return JSON.parse(localStorage.getItem('shoppingCart')) || [];
   },
 
   getDataOrderOption: function() {
     return localStorage.getItem('orderOption') || '';
-},
+  },
 
-getAddress: function() {
-  return localStorage.getItem('address') || ''; // Returnerer adressen eller en tom streng hvis den ikke er satt
-},
+  getAddress: function() {
+    return localStorage.getItem('address') || '';
+  },
 
   calculateTotalPrice: function(items) {
-      return items.reduce((total, item) => total + item.price, 0);
+    return items.reduce((total, item) => total + item.price, 0);
   }
 };
+
+export { ShoppingCartModel };
 
 
 
