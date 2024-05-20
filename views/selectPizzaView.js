@@ -13,7 +13,7 @@ window.showPizza = function(pizza) {
     pizzaDescription.textContent = pizza.description; // Display the pizza description
     
     const pizzaPrice = document.createElement("p");
-    pizzaPrice.textContent = "Price: $" + pizza.price.toFixed(2); // Display the pizza price
+    pizzaPrice.textContent = "Price: " + pizza.price.toFixed(2) + " NOK"; // Display the pizza price
 
     const selectButton = document.createElement("button");
     selectButton.textContent = "Select";
@@ -89,7 +89,7 @@ let ShoppingCartView = {
 
         // Create element to display total price
         const totalPriceElement = document.createElement('p');
-        totalPriceElement.textContent = `Total Price: $${totalPrice.toFixed(2)}`;
+        totalPriceElement.textContent = `Total Price: ${totalPrice.toFixed(2)} NOK`;
         cartContainer.appendChild(totalPriceElement);
     }
 };
