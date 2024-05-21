@@ -31,6 +31,7 @@ export class historyView {
             `;
             const detailsRow = document.createElement('tr');
             detailsRow.className = 'purchase-details';
+            detailsRow.style.display = 'none'; // Initially hide the details row
             detailsRow.innerHTML = `
                 <td colspan="4">
                     <div class="details-box">
@@ -47,19 +48,17 @@ export class historyView {
                             `).join('')}
                         </ul>
                         <button class="add-to-cart-btn">Add to Cart</button>
-                        <button class="collapse-btn">Collapse</button>
                     </div>
                 </td>
             `;
             this.purchaseListContainer.appendChild(row);
             this.purchaseListContainer.appendChild(detailsRow);
 
-            row.querySelector('.expand-btn').addEventListener('click', () => {
-                detailsRow.style.display = 'table-row';
-            });
-
-            detailsRow.querySelector('.collapse-btn').addEventListener('click', () => {
-                detailsRow.style.display = 'none';
+            const expandButton = row.querySelector('.expand-btn');
+            expandButton.addEventListener('click', () => {
+                const isExpanded = detailsRow.style.display === 'table-row';
+                detailsRow.style.display = isExpanded ? 'none' : 'table-row';
+                expandButton.textContent = isExpanded ? 'Expand' : 'Collapse';
             });
 
             detailsRow.querySelector('.add-to-cart-btn').addEventListener('click', () => {

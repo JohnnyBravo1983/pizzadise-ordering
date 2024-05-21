@@ -179,7 +179,7 @@ tr:hover {
   background-color: #f5f5f5; /* Light hover effect for rows */
 }
 
-.go-to-cart {
+.go-to-order {
   background-color: #f4f4f4;
   border: 1px solid #ddd;
   padding: 10px 20px;
@@ -191,6 +191,6 @@ tr:hover {
   margin-left: auto; /* Align the button to the right */
 }
 
-.go-to-cart:hover {
+.go-to-order:hover {
   background-color: #bfbfbf;
 }
