@@ -15,13 +15,16 @@ const ShoppingCartModel = {
         return items.reduce((total, item) => total + item.price, 0);
     },
   
-    //Henrik
+    getAllergies: function() {
+        return localStorage.getItem('allergies') || '';
+    },
+
     clearData: function() {
         localStorage.removeItem('shoppingCart');
         localStorage.removeItem('orderOption');
         localStorage.removeItem('address');
+        localStorage.removeItem('allergies');
     }
-  };
-  
-  export { ShoppingCartModel };
-  
+};
+
+export { ShoppingCartModel };

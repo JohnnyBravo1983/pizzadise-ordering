@@ -31,14 +31,19 @@ const ShoppingCartController = {
         ShoppingCartView.renderTotalPrice(totalPrice);
         console.log("items ", items);
 
-        document.querySelector('.confirm-order').addEventListener('click', this.handleConfirmOrderClick.bind(this, items, deliveryAddress, totalPrice));
+        // Get allergies
+        const allergies = ShoppingCartModel.getAllergies();
+        ShoppingCartView.renderAllergies(allergies);
+
+        document.querySelector('.confirm-order').addEventListener('click', this.handleConfirmOrderClick.bind(this, items, deliveryAddress, totalPrice, allergies));
     },
 
-    handleConfirmOrderClick: function(items, deliveryAddress, totalPrice) {
+    handleConfirmOrderClick: function(items, deliveryAddress, totalPrice, allergies) {
         const orderData = {
             items,
             deliveryAddress,
             totalPrice,
+            allergies,  // Include allergies in the order data
             paymentMethod: 'Vipps',
             orderDate: new Date().toISOString()
         };
@@ -68,3 +73,5 @@ const ShoppingCartController = {
 document.addEventListener('DOMContentLoaded', () => {
     ShoppingCartController.init();
 });
+
+export { ShoppingCartController };

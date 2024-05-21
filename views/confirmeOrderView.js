@@ -1,15 +1,3 @@
-// Author: Henrik Paus Torgersen
-// Date: 2024-05-19
-
-/**
- * ShoppingCartView is a module responsible for rendering the shopping cart view.
- * @module ShoppingCartView
- */
-
-
-  // confirmeOrderView.js
-// Author: Henrik Paus Torgersen
-// Date: 2024-05-19
 const ShoppingCartView = {
     renderPizza: function(pizzaItems) {
         const pizzaTableBody = document.querySelector('.confirmation .order tbody');
@@ -109,13 +97,21 @@ const ShoppingCartView = {
         deliveryOptionElement.innerText = deliveryAddressString + (deliveryLocationString ? `, ${deliveryLocationString}` : '');
     },
 
+    renderAllergies: function(allergies) {
+        const allergiesElement = document.querySelector('.allergies');
+        if (allergiesElement) {
+            allergiesElement.innerText = allergies;
+        } else {
+            console.error("Allergies element not found.");
+        }
+    },
+
     render: function(pizzaItems, sauceAndDrinkItems) {
         this.renderPizza(pizzaItems);
         this.renderSauceAndDrinks(sauceAndDrinkItems);
         const totalPrice = this.calculateTotalPrice(pizzaItems, sauceAndDrinkItems);
         this.renderTotalPrice(totalPrice);
     },
-
 };
 
 export { ShoppingCartView };
