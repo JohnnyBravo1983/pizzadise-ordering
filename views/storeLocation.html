@@ -3,25 +3,22 @@ Author: Henrik Paus Torgersen
 Date: 2024-05-19
 -->
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Store Location</title>
-
     <!-- Meta tags for compatibility and SEO -->
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="description" content="">
+    <meta name="description" content="Find our store locations and choose your preferred store for order pickup or delivery.">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-
     <!-- Linking CSS files -->
     <link rel="stylesheet" href="../assets/css/style.css">
     <link rel="stylesheet" href="../assets/css/storeLocation.css">
-
 </head>
 <body>
-
     <!-- Header section -->
     <header class="main-header">
         <div class="logo">
@@ -46,11 +43,9 @@ Date: 2024-05-19
 
     <!-- Main content section -->
     <div class="location-content">
-
         <!-- Address selection container -->
         <div class="adress-container">
             <h1>Store Location</h1>
-
             <!-- Dropdown list for address selection -->
             <select name="adress-list" id="adress-list">
                 <option value="Stolenbergs">Stolenbergs gate 6</option>
@@ -64,13 +59,13 @@ Date: 2024-05-19
             <!-- Radio buttons for order options -->
             <div>
                 <img src="../assets/images/Pizza-placeholder-img.jpg" alt="">
-                <label for="takeaway">Take away </label>
-                <input type="radio" id="takeaway" name="drone" value="takeaway" checked />
+                <label for="takeaway">Take away</label>
+                <input type="radio" id="takeaway" name="orderType" value="takeaway" checked />
             </div>
             <div>
                 <img src="../assets/images/Pizza-placeholder-img.jpg" alt="">
                 <label for="orderhome">Order home</label>
-                <input type="radio" id="orderhome" name="drone" value="orderhome" />
+                <input type="radio" id="orderhome" name="orderType" value="orderhome" />
             </div>
         </div>
     </div>
@@ -78,7 +73,7 @@ Date: 2024-05-19
     <!-- Footer section -->
     <div class="footer">
         <!-- Navigation links -->
-        <a href="confirmeOrder.html" class="next">Next</a>
+        <a href="forcedLogin.html" class="next">Next</a>  <!-- Updated to point to forcedLogin.html -->
         <a href="accesories.html" class="back">Back</a>
     </div>
 
