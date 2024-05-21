@@ -23,7 +23,7 @@ const StoreLocationController = {
             
             // Redirect based on valid options
             if (checkedOption === 'takeaway' || checkedOption === 'orderhome') {
-                window.location.href = 'forcedLogin.html'; // Updated redirection to forcedLogin.html
+                window.location.href = 'confirmeOrder.html'; // Updated redirection to forcedLogin.html
             } else {
                 console.log("Unexpected option selected.");
             }
