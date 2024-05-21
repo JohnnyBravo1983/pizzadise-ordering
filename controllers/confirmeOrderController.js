@@ -50,6 +50,8 @@ const ShoppingCartController = {
             push(ordersRef, orderData)
                 .then(() => {
                     alert('Order confirmed and saved!');
+                    ShoppingCartModel.clearData(); // Clear local storage data
+                    ShoppingCartView.renderConfirmationMessage(); // Update the view
                 })
                 .catch(error => {
                     console.error('Error saving order:', error);
