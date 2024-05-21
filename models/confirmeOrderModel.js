@@ -15,6 +15,7 @@ const ShoppingCartModel = {
         return items.reduce((total, item) => total + item.price, 0);
     },
   
+    //Henrik
     clearData: function() {
         localStorage.removeItem('shoppingCart');
         localStorage.removeItem('orderOption');
