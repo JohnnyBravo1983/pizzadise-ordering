@@ -96,6 +96,11 @@ h2 {
 }
 
 
+
+/*
+Author: Henrik Paus Torgersen
+Date: 2024-05-19
+*/
 /* Responsive Layout */
 @media screen and (max-width: 768px) {
     .container {

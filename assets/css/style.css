@@ -1,3 +1,8 @@
+/*
+Author: Henrik Paus Torgersen
+Date: 2024-05-19
+*/
+
 body { 
     background-color: #FFF6E0;
     margin: 0;
@@ -12,10 +17,12 @@ header {
 /* Styling for the header section */
 .main-header {
     display: flex; /* Use flexbox for layout */
-    justify-content: space-between; /* Space evenly between elements */
+    justify-content: space-between; /* Space between logo and navigation */
     align-items: center; /* Center items vertically */
     background-color: #FFD873; /* Background color for the header */
     width: 100%; /* Ensure header takes up full width */
+    padding: 10px;
+    box-sizing: border-box;
 }
 
 /* Styling for the logo */
@@ -24,15 +31,22 @@ header {
 }
 
 /* Styling for the top navigation */
+.top-nav {
+    display: flex;
+    align-items: center;
+}
+
 .top-nav ul {
     list-style-type: none; /* Remove default list styles */
     margin: 0; /* Remove default margin */
-    padding: 20px; /* Add padding around the navigation */
+    padding: 0; /* Remove default padding */
+    display: flex; /* Use flexbox for layout */
+    flex-wrap: wrap; /* Allow items to wrap */
+    justify-content: flex-end;
 }
 
 .top-nav ul li {
-    display: inline; /* Display list items inline */
-    margin-right: 30px; /* Add margin between list items */
+    margin: 10px 5px; /* Add margin between list items */
 }
 
 .top-nav a {
@@ -50,9 +64,12 @@ header {
     background-color: #969696; /* Change background color on hover */
 }
 
+
+
+
+
 .flex-container {
     display: flex;
-
 }
 
 .footer {
@@ -60,12 +77,10 @@ header {
     background-color: #c4c4c4;
 }
 
-.next {
+.next, .back {
     position: fixed;
     bottom: 2rem;
-    right: 2rem;
     padding: 0.4rem;
-
     color: #000000; /* Set text color for navigation links */
     text-decoration: none; /* Remove underline from links */
     padding: 5px 15px; /* Add padding to the links */
@@ -74,23 +89,14 @@ header {
     border: solid; /* Add border to the links */
     font-weight: bold; /* Set font weight to bold */
     font-size: 25px; /* Set font size */
-    
+}
+
+.next {
+    right: 2rem;
 }
 
 .back {
-    position: fixed;
-    bottom: 2rem; /* Adjust to position the button in the opposite corner vertically */
-    left: 2rem; /* Adjust to position the button in the opposite corner horizontally */
-    padding: 0.4rem;
-
-    color: #000000; /* Set text color for navigation links */
-    text-decoration: none; /* Remove underline from links */
-    padding: 5px 15px; /* Add padding to the links */
-    border-radius: 30px; /* Add border radius to create rounded buttons */
-    background-color: #ffffff; /* Background color for navigation links */
-    border: solid; /* Add border to the links */
-    font-weight: bold; /* Set font weight to bold */
-    font-size: 25px; /* Set font size */
+    left: 2rem;
 }
 
 .remove-button {
@@ -99,57 +105,64 @@ header {
 
 
 
-
-@media screen and (max-width: 768px) {
-    .flex-container {
-        flex-direction: column;
-    }
-
-    .pizza-container {
-        width: 98%;
-        grid-template-columns: repeat(1, 1fr);
-    }
-
-    .shopping-cart {
-        width: 95%;
-    }
-
-    /* Mobile Table Styles */
-    .order .table-responsive {
-        display: none; /* Hide the standard table */
-    }
-
-    .order .mobile-order {
-        display: block; /* Show the mobile layout */
-    }
-
-    .mobile-order-item {
-        border: 1px solid #ddd;
-        margin-bottom: 10px;
-        padding: 10px;
-    }
-
-    .mobile-order-item div {
-        margin-bottom: 5px;
-    }
-
-    .mobile-order-item .label {
-        font-weight: bold;
-    }
-
-
+/* Hamburger menu styles */
+.hamburger-menu {
+    display: none;
+    font-size: 30px;
+    cursor: pointer;
+    margin-right: 20px;
 }
 
-@media screen and (min-width: 769px) {
-    .order .table-responsive {
-        display: block; /* Show the standard table */
+/* Responsive design for smaller screens */
+@media (max-width: 768px) {
+    .main-header {
+        flex-direction: row; /* Keep elements in a row */
+        justify-content: space-between; /* Space between logo and navigation */
+        align-items: center; /* Align items to the center */
     }
 
-    .order .mobile-order {
-        display: none; /* Hide the mobile layout */
+    .top-nav {
+        align-items: center;
     }
 
-    .mobile-total-price {
-        display: none; /* Hide the standard table */
+    .top-nav ul {
+        flex-direction: column; /* Stack navigation items vertically */
+        width: 100%;
+        padding: 10px 0; /* Add padding to the top and bottom */
+    }
+
+    .top-nav ul li {
+        margin: 5px 0; /* Add margin between list items vertically */
+        text-align: left; /* Align text to the left */
+        width: 100%; /* Make list items take full width */
+    }
+
+    .top-nav a {
+        font-size: 18px; /* Smaller font size */
+        padding: 5px 10px; /* Smaller padding */
+        display: block; /* Make links block elements */
+        width: 100%; /* Adjust width */
+        text-align: left; /* Align text to the left */
+    }
+
+    .hamburger-menu {
+        order: 2; /* Position hamburger menu after navigation items */
+        align-self: center; /* Align the hamburger menu to the center */
+        margin-left: auto; /* Ensure it stays at the end */
+    }
+
+    .top-nav ul {
+        display: none; /* Hide the navigation menu by default */
+    }
+
+    .top-nav ul.show {
+        display: flex; /* Show the navigation menu when toggled */
+    }
+
+    .hamburger-menu {
+        display: block;
+        margin-left: 2rem;
     }
 }
+
+

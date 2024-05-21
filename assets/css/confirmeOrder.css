@@ -33,3 +33,97 @@
 .payment p {
     padding-left: 1%;
 }
+
+.mobile-view {
+    display: none;
+}
+
+@media screen and (max-width: 768px) {
+    .flex-container {
+        flex-direction: column;
+    }
+
+    .pizza-container {
+        width: 98%;
+        grid-template-columns: repeat(1, 1fr);
+    }
+
+    .shopping-cart {
+        width: 95%;
+    }
+
+    /* Mobile Table Styles */
+    .order .table-responsive {
+        display: none; /* Hide the standard table */
+    }
+
+    .order .mobile-order {
+        display: block; /* Show the mobile layout */
+    }
+
+    .mobile-order-item {
+        border: 1px solid #ddd;
+        margin-bottom: 10px;
+        padding: 10px;
+    }
+
+    .mobile-order-item div {
+        margin-bottom: 5px;
+    }
+
+    .mobile-order-item .label {
+        font-weight: bold;
+    }
+
+    .pc-view {
+            display: none; /* Hide the standard table */
+    }
+
+}
+
+@media screen and (min-width: 769px) {
+    .order .table-responsive {
+        display: block; /* Show the standard table */
+    }
+
+    .order .mobile-order {
+        display: none; /* Hide the mobile layout */
+    }
+
+    .mobile-total-price {
+        display: none; /* Hide the standard table */
+    }
+
+    .mobile-order {
+        display: none; /* Hide the standard table */
+    }
+
+    .shopping-cart {
+        width: 95%;
+    }
+
+    /* Mobile Table Styles */
+    .order .table-responsive {
+        display: none; /* Hide the standard table */
+    }
+
+    .order .mobile-order {
+        display: block; /* Show the mobile layout */
+    }
+
+    .mobile-order-item {
+        border: 1px solid #ddd;
+        margin-bottom: 10px;
+        padding: 10px;
+    }
+
+    .mobile-order-item div {
+        margin-bottom: 5px;
+    }
+
+    .mobile-order-item .label {
+        font-weight: bold;
+    }
+
+
+}

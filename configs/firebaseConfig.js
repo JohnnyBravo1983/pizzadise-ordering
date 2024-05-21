@@ -11,7 +11,7 @@
 
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js'
 import { getDatabase } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js'
-
+import  { getAuth } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
 // Configuration object containing Firebase project details.
 const firebaseConfig = {
   apiKey: "AIzaSyAtWMekg6bX4ydo3AWUdr_pb5KPzTqnMIk", // Use your actual API key
