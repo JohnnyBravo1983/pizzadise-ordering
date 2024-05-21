@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>About Us</title>
     <link rel="stylesheet" href="../css/styleAboutus.css">
-    <script src="https://www.gstatic.com/firebasejs/9.6.4/firebase-app.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/9.6.4/firebase-database.js"></script>
-    <script src="aboutUsapp.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js"></script>
+    <script type="module" src="controllers\aboutusController.js"></script>
 </head>
 <body>
     <header class="main-header">
@@ -28,45 +28,38 @@
     <div class="container">
         <div class="AboutUsbox">
             <h2>About Us</h2>
-            <br> <br/>
-            <p> Welcome to us at PizzaDise! Our vision we want to achieve is to greatly increase our presence with our customers digitally.
-                We will be able to achieve our vision by way of our web application, which enhances customer engagement by providing them with a unique and a personalized experience.
-                The name PizzaDise is a combination of the words: Pizza and ParaDise. That is what we want to offer to our customers. 
-                <br></br>
-                <img src="OPizzaDise.png" alt="oldlogo">
-                <br> <strong>Our  History</strong></br>
-                Our recipes spanning generations, allowing us to stand out from our competitors.
-                Our team consists of passionate people and knowledgable people who want to create the ultimate pizza experience.
-            </p>
+            <p>Welcome to PizzaDise! Our vision is to increase our presence with our customers digitally. We want to achieve this through our web application, which enhances customer engagement by providing them with a unique and personalized experience. The name PizzaDise is a combination of the words: Pizza and Paradise. That is what we want to offer to our customers.</p>
+            <img src="OPizzaDise.png" alt="Old Logo">
+            <h3>Our History</h3>
+            <p>Our recipes span generations, allowing us to stand out from our competitors. Our team consists of passionate and knowledgeable people who want to create the ultimate pizza experience.</p>
         </div>
     
         <div class="ContactUsbox">
             <h2>Contact Us</h2>
             <p>This is the content of the Contact Us box.</p>
             <ul>
-                <li><a href="#">PizzaDise@buisness.no</a></li> 
+                <li><a href="#">PizzaDise@business.no</a></li> 
             </ul>
-            <br> </br>
             <div class="dropdown">
                 <button class="dropbtn">Our locations</button>
                 <div class="dropdown-content">
-                    <a href="#" data-location="Stoltenbergs gate 6" data-email="PizzaDiseStoltenberg@buisness.no">Stoltenbergs gate 6</a>
-                    <a href="#" data-location="Strandpromenaden 3" data-email="PizzaDiseStrandpromenaden@buisness.no">Strandpromenaden 3</a>
-                    <a href="#" data-location="Revetalgata 2" data-email="PizzaDiseRevetal@buisness.no">Revetalgata 2</a>
+                    <a href="#" data-location="Stoltenbergs gate 6" data-email="PizzaDiseStoltenberg@business.no">Stoltenbergs gate 6</a>
+                    <a href="#" data-location="Strandpromenaden 3" data-email="PizzaDiseStrandpromenaden@business.no">Strandpromenaden 3</a>
+                    <a href="#" data-location="Revetalgata 2" data-email="PizzaDiseRevetal@business.no">Revetalgata 2</a>
                 </div>
             </div>
         </div>
 
         <div class="OpeningHoursBox">
-            <h2>Opening Hours</h2>
+            <h1>Opening Hours</h1>
             <div class="opening-hours-content">
                 <div class="opening-hours-box">
-                    <h3>Monday - Friday</h3>
-                    <p>9:00 AM - 9:00 PM</p>
+                    <h3>Monday - Thursday</h3>
+                    <p>09:00 - 00:00</p>
                 </div>
                 <div class="opening-hours-box">
-                    <h3>Saturday</h3>
-                    <p>10:00 AM - 8:00 PM</p>
+                    <h3>Friday - Saturday</h3>
+                    <p>12:00 - 02:00</p>
                 </div>
                 <div class="opening-hours-box">
                     <h3>Sunday</h3>
@@ -93,11 +86,11 @@
                                 <input type="email" id="email" name="email" required>
                             </div>
                             <div class="dropdown">
-                                <button class="dropbtn">Our locations</button>
+                                <button type="button" class="dropbtn">Our locations</button>
                                 <div class="dropdown-content">
-                                    <a href="#" data-location="Stoltenbergs gate 6" data-email="PizzaDiseStoltenberg@buisness.no" data-phone="+47 40420891">Stoltenbergs gate 6</a>
-                                    <a href="#" data-location="Strandpromenaden 3" data-email="PizzaDiseStrandpromenaden@buisness.no" data-phone="+47 49871231">Strandpromenaden 3</a>
-                                    <a href="#" data-location="Revetalgata 2" data-email="PizzaDiseRevetal@buisness.no" data-phone="+47 40123458">Revetalgata 2</a>
+                                    <a href="#" data-location="Stoltenbergs gate 6" data-email="PizzaDiseStoltenberg@business.no" data-phone="+47 40420891">Stoltenbergs gate 6</a>
+                                    <a href="#" data-location="Strandpromenaden 3" data-email="PizzaDiseStrandpromenaden@business.no" data-phone="+47 49871231">Strandpromenaden 3</a>
+                                    <a href="#" data-location="Revetalgata 2" data-email="PizzaDiseRevetal@business.no" data-phone="+47 40123458">Revetalgata 2</a>
                                 </div>
                             </div>
                             <!-- Hidden input to store the selected location email -->
@@ -116,71 +109,6 @@
                 </div>
             </div>
         </footer>
-
-        <script>
-            function displayLocationInfo(button, email) {
-                // Update the button text to the email of the selected location
-                button.textContent = email;
-
-                // Update the hidden input field with the selected email
-                const form = button.closest('form');
-                if (form) {
-                    const hiddenInput = form.querySelector('#selectedLocationEmail');
-                    hiddenInput.value = email;
-                }
-            }
-
-            // Event listener for dropdown menu items
-            const dropdownItems = document.querySelectorAll('.dropdown-content a');
-            dropdownItems.forEach(item => {
-                item.addEventListener('click', function() {
-                    // Get the selected email from the data attribute
-                    const selectedEmail = this.getAttribute('data-email');
-                    
-                    // Find the closest dropdown and button
-                    const dropdown = this.closest('.dropdown');
-                    const dropbtn = dropdown.querySelector('.dropbtn');
-                    
-                    // Call the function to display additional information
-                    displayLocationInfo(dropbtn, selectedEmail);
-                });
-            });
-        </script>
-
-        <script>
-            // Initialize Firebase
-            const firebaseConfig = {
-                apiKey: "AIzaSyAtWMekg6bX4ydo3AWUdr_pb5KPzTqnMIk",
-                authDomain: "pizzadise-database.firebaseapp.com",
-                projectId: "pizzadise-database",
-                storageBucket: "pizzadise-database.appspot.com",
-                messagingSenderId: "804911238987",
-                appId: "1:804911238987:web:b6c1cc3f51cf17d2ed22ce",
-                measurementId: "G-2X3VGENKTE"
-            };
-            firebase.initializeApp(firebaseConfig);
-
-            // Reference to the Firebase Realtime Database
-            const database = firebase.database();
-
-            // Handle form submission
-            const form = document.getElementById('contactForm');
-            form.addEventListener('submit', (e) => {
-                e.preventDefault(); // Prevent the default form submission
-                const formData = new FormData(form);
-                const contactData = Object.fromEntries(formData.entries());
-
-                // Store data in Firebase database
-                database.ref('contacts').push(contactData)
-                    .then(() => {
-                        alert('Message sent successfully!');
-                        form.reset(); // Reset the form after successful submission
-                    })
-                    .catch((error) => {
-                        console.error('Error sending message:', error);
-                    });
-            });
-        </script>
     </div>
 </body>
 </html>
