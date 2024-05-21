@@ -68,6 +68,7 @@ body {
   display: flex; /* Use flex layout */
   flex-direction: column; /* Stack children vertically */
   margin: 20px 0; /* Add some vertical margin */
+  min-width: 300px; /* Ensure the box does not get smaller than 300px */
 }
 
 /* Style for the header controls (sort options and Go to Order button) */
@@ -167,7 +168,7 @@ table {
 
 th, td {
   text-align: left; /* Align text to the left */
-  padding: 8px; /* Padding inside table cells */
+  padding: 5px; /* Padding inside table cells */
   border-bottom: 1px solid #ddd; /* Light border for each row */
 }
 
@@ -182,7 +183,7 @@ tr:hover {
 .go-to-order {
   background-color: #f4f4f4;
   border: 1px solid #ddd;
-  padding: 10px 20px;
+  padding: 5px 5px;
   cursor: pointer;
   font-size: 16px;
   font-weight: bold;
@@ -193,4 +194,25 @@ tr:hover {
 
 .go-to-order:hover {
   background-color: #bfbfbf;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .left-half-box {
+    width: 90%;
+    min-width: 90%; /* Adjust minimum width for smaller screens */
+  }
+
+  .header-controls {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .go-to-cart {
+    margin-top: 10px;
+  }
+
+  table, th, td {
+    font-size: 12px;
+  }
 }
