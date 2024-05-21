@@ -42,7 +42,7 @@ export class historyView {
                         <ul>
                             ${purchase.items.map(item => `
                                 <li>
-                                    <input type="checkbox" class="item-checkbox" data-name="${item.name}" data-price="${item.price}" data-category="${item.category}" data-size="${item.size || ''}">
+                                    <input type="checkbox" class="item-checkbox" data-name="${item.name}" data-price="${item.price}" data-category="${item.category}" data-size="${item.size || ''}" data-toppings="${item.extraToppings ? item.extraToppings.join(',') : ''}">
                                     ${item.name} ${item.size ? `(${item.size})` : ''} - $${item.price}
                                 </li>
                             `).join('')}
@@ -66,7 +66,8 @@ export class historyView {
                     name: checkbox.dataset.name,
                     price: parseFloat(checkbox.dataset.price),
                     category: checkbox.dataset.category,
-                    size: checkbox.dataset.size || ''
+                    size: checkbox.dataset.size || '',
+                    extraToppings: checkbox.dataset.toppings ? checkbox.dataset.toppings.split(',').filter(topping => topping) : [] // Check if extraToppings is defined before calling .join()
                 }));
                 this.addToCart(selectedItems);
             });
@@ -76,13 +77,27 @@ export class historyView {
     addToCart(items) {
         // Retrieve existing cart items from local storage
         let shoppingCart = JSON.parse(localStorage.getItem('shoppingCart')) || [];
-
+    
+        // Adjust price based on extra toppings and size
+        items = items.map(item => {
+            if (item.extraToppings && item.extraToppings.length > 0) {
+                item.price -= 20 * item.extraToppings.length;
+            }
+            // Adjust price based on size
+            if (item.size === 'medium') {
+                item.price -= 30;
+            } else if (item.size === 'large') {
+                item.price -= 60;
+            }
+            return item;
+        });
+    
         // Add new items to the cart
         shoppingCart = shoppingCart.concat(items);
-
+    
         // Save updated cart back to local storage
         localStorage.setItem('shoppingCart', JSON.stringify(shoppingCart));
-
+    
         // Provide user feedback
         alert('Items added to cart');
     }
