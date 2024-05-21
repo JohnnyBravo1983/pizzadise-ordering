@@ -12,15 +12,21 @@
 <body>
     <header class="main-header">
         <div class="logo">
+            <!-- Logo image -->
             <a href="../index.html">
                 <img src="../assets/images/Logo.png" alt="Logo">
             </a>
         </div>
         <nav class="top-nav">
+            <!-- Hamburger menu for mobile -->
+            <div class="hamburger-menu">
+                &#9776;
+            </div>
+            <!-- Navigation menu -->
             <ul>
                 <li><a href="../index.html">Home</a></li>
-                <li><a href="../aboutus.html">About us</a></li>
-                <li><a href="../account.html">Account</a></li>
+                <li><a href="aboutus.html">About us</a></li>
+                <li><a href="account.html">Account</a></li>
             </ul>
         </nav>
     </header>
@@ -31,7 +37,7 @@
             <h1>Purchase History</h1>
         </div>
 
-        <!-- Sorting dropdown and Go to Cart button -->
+        <!-- Sorting dropdown and Go to Order button -->
         <div class="header-controls">
             <div class="sort-options">
                 <label for="sortby">Sort By:</label>
@@ -42,7 +48,7 @@
                     <option value="price-asc">Price (Lowest - Highest)</option>
                 </select>
             </div>
-            <button class="go-to-cart" onclick="location.href='../views/confirmeOrder.html'">Go to Cart</button>
+            <button class="go-to-cart" onclick="location.href='../views/customize.html'">Go to Order</button>
         </div>
 
         <!-- Table for purchase history items -->
@@ -67,5 +73,7 @@
     </div>
 
     <script src="../controllers/historyController.js" type="module"></script>
+        <!-- Link to the Hambruger menu controller file -->
+        <script src="../controllers/hamburgerMenuController.js"></script>
 </body>
 </html>
