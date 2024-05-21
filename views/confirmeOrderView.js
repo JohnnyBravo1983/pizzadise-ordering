@@ -116,10 +116,6 @@ const ShoppingCartView = {
         this.renderTotalPrice(totalPrice);
     },
 
-    renderConfirmationMessage: function() {
-        const confirmationContainer = document.querySelector('.confirmation');
-        confirmationContainer.innerHTML = '<p>Your order has been placed. You can see the order in <a href="../views/history.html">purchase history</a> .</p>';
-    }
 };
 
 export { ShoppingCartView };

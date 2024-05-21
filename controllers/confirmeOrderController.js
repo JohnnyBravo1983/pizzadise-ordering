@@ -49,9 +49,9 @@ const ShoppingCartController = {
             const ordersRef = ref(database, `users/${sanitizedEmail}/orders`);
             push(ordersRef, orderData)
                 .then(() => {
-                    alert('Order confirmed and saved!');
+                    alert('Your order has been placed. You can see the order in purchase history');
                     ShoppingCartModel.clearData(); // Clear local storage data
-                    ShoppingCartView.renderConfirmationMessage(); // Update the view
+                    window.location.href = '../index.html'; // Redirect to index.html
                 })
                 .catch(error => {
                     console.error('Error saving order:', error);

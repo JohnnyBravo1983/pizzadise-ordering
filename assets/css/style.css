@@ -92,15 +92,31 @@ header {
 }
 
 .next {
-    right: 2rem;
+    right: 3rem;
 }
 
 .back {
-    left: 2rem;
+    left: 3rem;
 }
 
 .remove-button {
     margin-left: 1rem;
+}
+
+.confirm-order {
+    position: fixed;
+    bottom: 2rem;
+    padding: 0.4rem;
+    color: #000000; /* Set text color for navigation links */
+    text-decoration: none; /* Remove underline from links */
+    padding: 5px 15px; /* Add padding to the links */
+    border-radius: 30px; /* Add border radius to create rounded buttons */
+    background-color: #ffffff; /* Background color for navigation links */
+    border: solid; /* Add border to the links */
+    font-weight: bold; /* Set font weight to bold */
+    font-size: 25px; /* Set font size */
+
+    right: 3rem;
 }
 
 
@@ -162,6 +178,18 @@ header {
     .hamburger-menu {
         display: block;
         margin-left: 2rem;
+    }
+
+    .next {
+        right: 1rem;
+    }
+    
+    .back {
+        left: 1rem;
+    }
+
+    .confirm-order {
+        right: 1rem;
     }
 }
 
