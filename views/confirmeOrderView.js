@@ -118,7 +118,7 @@ const ShoppingCartView = {
 
     renderConfirmationMessage: function() {
         const confirmationContainer = document.querySelector('.confirmation');
-        confirmationContainer.innerHTML = '<p>Your order has been placed. You can see the order in purchase history.</p>';
+        confirmationContainer.innerHTML = '<p>Your order has been placed. You can see the order in <a href="../views/history.html">purchase history</a> .</p>';
     }
 };
 
