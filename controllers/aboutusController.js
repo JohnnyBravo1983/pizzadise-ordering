@@ -1,3 +1,4 @@
+import { database } from './firebaseConfig';
 document.addEventListener("DOMContentLoaded", function() {
     // Function to update contact information based on selected location
     function displayLocationInfo(button, email, phone) {
@@ -15,7 +16,9 @@ document.addEventListener("DOMContentLoaded", function() {
     // Event listener for dropdown menu items
     const dropdownItems = document.querySelectorAll('.dropdown-content a');
     dropdownItems.forEach(item => {
-        item.addEventListener('click', function() {
+        item.addEventListener('click', function(event) {
+            event.preventDefault(); // Prevent the default action
+
             // Get the selected email and phone from the data attributes
             const selectedEmail = this.getAttribute('data-email');
             const selectedPhone = this.getAttribute('data-phone');
@@ -46,17 +49,9 @@ document.addEventListener("DOMContentLoaded", function() {
         };
 
         try {
-            const response = await fetch('your-server-endpoint-url', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                body: JSON.stringify(contactData),
-            });
-
-            if (!response.ok) {
-                throw new Error('Failed to submit form');
-            }
+            // Store data in Firebase Realtime Database
+            const contactsRef = ref(database, 'contacts');
+            await push(contactsRef, contactData);
 
             // Reset the form after successful submission
             form.reset();

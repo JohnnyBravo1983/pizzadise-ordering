@@ -136,11 +136,15 @@ Date: 2024-05-19
 }
 
 @media screen and (min-width: 1025px) {
-    .pizza-container {
-        grid-template-columns: repeat(3, 1fr); /* Four columns layout for large screens */
+
+
+    .accesories {
+        grid-template-columns: repeat(2, 1fr); /* Two columns layout for medium-sized screens */
+        width: 30em; /* Set width to 100% */
     }
 
     .shopping-cart {
         /*position: fixed; */
+        width: 30em;
     }
 }
