@@ -1,4 +1,3 @@
-// historyController.js
 import { historyModel } from '../models/historyModel.js';
 import { historyView } from '../views/historyView.js';
 
@@ -13,7 +12,8 @@ class historyController {
         if (userEmail) {
             this.model.getPurchases(userEmail, purchases => {
                 this.purchases = purchases;
-                this.view.renderPurchases(this.purchases);
+                const sortedPurchases = this.sortPurchases(this.purchases, 'date-desc'); // Sort by latest date
+                this.view.renderPurchases(sortedPurchases);
             });
         } else {
             console.error('No logged-in user found.');
@@ -34,10 +34,10 @@ class historyController {
         const sortedArray = Object.keys(purchases).map(key => purchases[key]);
         switch (sortBy) {
             case 'date-asc':
-                sortedArray.sort((a, b) => new Date(a.orderDate) - new Date(b.orderDate)); // Use orderDate instead of purchaseDate
+                sortedArray.sort((a, b) => new Date(a.orderDate) - new Date(b.orderDate));
                 break;
             case 'date-desc':
-                sortedArray.sort((a, b) => new Date(b.orderDate) - new Date(a.orderDate)); // Use orderDate instead of purchaseDate
+                sortedArray.sort((a, b) => new Date(b.orderDate) - new Date(a.orderDate));
                 break;
             case 'price-asc':
                 sortedArray.sort((a, b) => parseFloat(a.totalPrice) - parseFloat(b.totalPrice));
