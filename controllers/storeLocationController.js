@@ -25,7 +25,7 @@ class StoreLocationController {
             } else {
                 alert("No user is logged in.");
                 console.log("No user is logged in, redirecting to account.html");
-                window.location.href = 'account.html';  // Redirects users not logged in.
+                window.location.href = 'forcedLogin.html';  // Redirects users not logged in.
             }
         });
 
