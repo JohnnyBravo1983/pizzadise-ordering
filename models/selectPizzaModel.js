@@ -1,6 +1,6 @@
-// Author: Henrik Paus Torgersen
-// Date: 2024-05-19
 /**
+ * Author: Henrik Paus Torgersen
+ * Date: 2024-05-19
  * An array of pizza objects.
  * @type {Array}
  */
@@ -88,7 +88,8 @@ let ShoppingCartModel = {
     },
 
     /**
-     * Sorterer elementene i handlekurven etter kategori.
+     * Sorts the items in the shopping cart by category.
+     * Moves 'pizza' items to the beginning of the array.
      */
     sortItemsByCategory: function() {
         this.items.sort((a, b) => {

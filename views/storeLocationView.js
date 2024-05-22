@@ -1,7 +1,7 @@
 /**
- * This file handles the view-related logic for the store location page.
  * Author: Henrik Paus Torgersen
  * Date: 2024-05-19
+ * This file handles the view-related logic for the store location page.
  */
 
 /**

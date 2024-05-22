@@ -1,3 +1,9 @@
+/**
+ * Author: Henrik Paus Torgersen and Kristian Holte Thue
+ * Date: 2024-05-19
+ * 
+ * Clears the shopping cart, order option, and address data from local storage.
+ */
 const StoreLocationController = {
     init: function() {
         const nextButton = document.querySelector('.footer .next');

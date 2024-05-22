@@ -1,7 +1,8 @@
-// Author: Henrik Paus Torgersen
-// Date: 2024-05-19
+
 
 /**
+ * Author: Henrik Paus Torgersen
+ * Date: 2024-05-19
  * Attach event listener to the parent element of remove buttons
  * @param {HTMLElement} cartContainer - The parent element of remove buttons
  * @param {ShoppingCartModel} ShoppingCartModelAccesories - The shopping cart model
