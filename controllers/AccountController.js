@@ -109,27 +109,35 @@ class AccountController {
 
     async saveUpdatedUserInfo() {
         const email = localStorage.getItem('loggedInUserEmail');
-        const updatedData = {
-            firstName: document.getElementById('first-name-account').value,
-            lastName: document.getElementById('last-name-account').value,
-            userName: document.getElementById('username-account').value, // Include username
-            city: document.getElementById('city-account').value,
-            streetAddress: document.getElementById('street-address-account').value,
-            phoneNumber: document.getElementById('phone-number-account').value,
-            email: document.getElementById('email-account').value
-        };
-
+        const userDataRef = ref(database, 'users/' + email.replace(/\./g, ','));
+    
         try {
-            await set(ref(database, 'users/' + email.replace(/\./g, ',')), updatedData);
-            alert('Information updated successfully');
-            document.getElementById('edit-btn').style.display = 'block';
-            document.getElementById('save-btn').style.display = 'none';
-            this.disableEditMode();
+            const snapshot = await get(userDataRef);
+            if (snapshot.exists()) {
+                const userData = snapshot.val();
+                const updatedData = {
+                    firstName: document.getElementById('first-name-account').value || userData.firstName,
+                    lastName: document.getElementById('last-name-account').value || userData.lastName,
+                    userName: document.getElementById('username-account').value || userData.userName,
+                    city: document.getElementById('city-account').value || userData.city,
+                    streetAddress: document.getElementById('street-address-account').value || userData.streetAddress,
+                    phoneNumber: document.getElementById('phone-number-account').value || userData.phoneNumber,
+                    email: document.getElementById('email-account').value || userData.email,
+                    orders: userData.orders // Beholder ordredataene uendret
+                };
+    
+                await set(userDataRef, updatedData);
+                alert('Information updated successfully');
+                document.getElementById('edit-btn').style.display = 'block';
+                document.getElementById('save-btn').style.display = 'none';
+                this.disableEditMode();
+            }
         } catch (error) {
             console.error('Error updating user data: ', error);
             alert('Error updating account information');
         }
     }
+    
 
     validateSignUp() {
         const username = document.getElementById('user-name').value;
