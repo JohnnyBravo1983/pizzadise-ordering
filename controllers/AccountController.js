@@ -74,6 +74,7 @@ class AccountController {
                 const userData = snapshot.val();
                 document.getElementById('first-name-account').value = userData.firstName;
                 document.getElementById('last-name-account').value = userData.lastName;
+                document.getElementById('username-account').value = userData.userName; // Display username
                 document.getElementById('email-account').value = userData.email;
                 document.getElementById('city-account').value = userData.city;
                 document.getElementById('street-address-account').value = userData.streetAddress;
@@ -87,7 +88,7 @@ class AccountController {
     }
 
     enableEditMode() {
-        const fields = ['first-name-account', 'last-name-account', 'city-account', 'street-address-account', 'phone-number-account'];
+        const fields = ['first-name-account', 'last-name-account', 'username-account', 'city-account', 'street-address-account', 'phone-number-account'];
         fields.forEach(field => {
             const fieldElement = document.getElementById(field);
             fieldElement.readOnly = false;
@@ -98,7 +99,7 @@ class AccountController {
     }
 
     disableEditMode() {
-        const fields = ['first-name-account', 'last-name-account', 'email-account', 'city-account', 'street-address-account', 'phone-number-account'];
+        const fields = ['first-name-account', 'last-name-account', 'username-account', 'email-account', 'city-account', 'street-address-account', 'phone-number-account'];
         fields.forEach(field => {
             const fieldElement = document.getElementById(field);
             fieldElement.readOnly = true;
@@ -111,6 +112,7 @@ class AccountController {
         const updatedData = {
             firstName: document.getElementById('first-name-account').value,
             lastName: document.getElementById('last-name-account').value,
+            userName: document.getElementById('username-account').value, // Include username
             city: document.getElementById('city-account').value,
             streetAddress: document.getElementById('street-address-account').value,
             phoneNumber: document.getElementById('phone-number-account').value,
@@ -182,32 +184,19 @@ class AccountController {
     logInUser() {
         const email = document.getElementById('email-login').value;
         const password = document.getElementById('password-login').value;
-        const isAdmin = document.getElementById('is-admin').checked;
     
         signInWithEmailAndPassword(auth, email, password)
             .then((userCredential) => {
                 const user = userCredential.user;
                 localStorage.setItem('loggedInUserEmail', email);
     
-                if (isAdmin) {
-                    get(ref(database, 'admins/' + user.uid)).then((snapshot) => {
-                        if (snapshot.exists()) {
-                            console.log("Admin logged in");
-                            window.location.href = 'admin.html';
-                        } else {
-                            console.log("Not an admin");
-                            alert('Not authorized as admin.');
-                        }
-                    }).catch((error) => {
-                        console.error("Error checking admin status: ", error);
-                    });
-                } else {
+              
                     console.log("User logged in");
                     // Hide login fields
                     document.getElementById('login-fields').style.display = 'none';
                     // Display account information
                     this.checkLoggedInUser();
-                }
+                
             })
             .catch((error) => {
                 console.error("Error logging in: ", error);
@@ -216,15 +205,21 @@ class AccountController {
     }
 
     logoutUser() {
-        signOut(auth).then(() => {
-            localStorage.removeItem('loggedInUserEmail');
-            alert('Logged out successfully');
-            window.location.href = '../index.html';
-        }).catch((error) => {
+        try {
+            signOut(auth).then(() => {
+                localStorage.removeItem('loggedInUserEmail');
+                alert('Logged out successfully');
+                window.location.href = '../index.html';
+            }).catch((error) => {
+                console.error('Error logging out: ', error);
+                alert('Error logging out');
+            });
+        } catch (error) {
             console.error('Error logging out: ', error);
             alert('Error logging out');
-        });
+        }
     }
+    
 
     confirmDeleteAccount() {
         if (confirm('Are you sure you want to delete your account?')) {
@@ -235,22 +230,31 @@ class AccountController {
     async deleteAccount() {
         const email = localStorage.getItem('loggedInUserEmail');
         const user = auth.currentUser;
-
+    
         try {
             // Remove user data from the database
             await remove(ref(database, 'users/' + email.replace(/\./g, ',')));
-
+    
             // Delete user authentication
             if (user) {
-                await deleteUser(user);
+                try {
+                    await deleteUser(user);
+                } catch (error) {
+                    if (error.code === 'auth/requires-recent-login') {
+                        // Log out the user automatically and prompt for re-login
+                        await this.logoutUser();
+                        return;
+                    }
+                    throw error;
+                }
             }
-
+    
             // Clear local storage
             localStorage.removeItem('loggedInUserEmail');
-
+    
             // Redirect to the login page
             window.location.href = 'account.html';
-
+    
             alert('Account deletion successful.');
         } catch (error) {
             console.error("Error deleting account: ", error);
