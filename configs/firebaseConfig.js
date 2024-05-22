@@ -33,4 +33,4 @@ const app = initializeApp(firebaseConfig);
 const database = getDatabase(app);
 
 // Exports the initialized database so it can be used in other parts of the application.
-export { database }; // Export the database for use in other scripts
+export { database, getAuth }; // Export the database for use in other scripts

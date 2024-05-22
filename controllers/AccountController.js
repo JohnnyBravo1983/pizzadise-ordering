@@ -1,7 +1,7 @@
 import { userModel } from '../models/userModel.js';
 import { accountView } from '../views/accountView.js';
-import { getAuth, signInWithEmailAndPassword } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
-import { getDatabase, ref, get } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js';
+import { getAuth, signInWithEmailAndPassword, signOut, deleteUser } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
+import { getDatabase, ref, set, remove } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js';
 
 const auth = getAuth();
 const database = getDatabase();
@@ -9,6 +9,8 @@ const database = getDatabase();
 class AccountController {
     constructor() {
         this.initEventListeners();
+        this.checkLoggedInUser();
+        this.disableEditMode(); // Call disableEditMode initially to lock the fields
     }
 
     initEventListeners() {
@@ -20,12 +22,15 @@ class AccountController {
     setupEventListeners() {
         const signUpButton = document.getElementById('sign-up-btn');
         const logInButton = document.getElementById('log-in-btn');
-        const orderWithoutUserButton = document.getElementById('OrderWithoutUser');
         const signUpFields = document.getElementById('signup-fields');
         const logInFields = document.getElementById('login-fields');
         const buttons = document.querySelectorAll('.button-container button');
         const signUpConfirmButton = document.getElementById('signup-confirm-btn');
-        const loginConfirmButton = document.getElementById('login-confirm-btn'); 
+        const loginConfirmButton = document.getElementById('login-confirm-btn');
+        const editButton = document.getElementById('edit-btn');
+        const saveButton = document.getElementById('save-btn');
+        const logoutButton = document.getElementById('logout-btn');
+        const deleteButton = document.getElementById('delete-btn');
 
         signUpButton.addEventListener('click', () => {
             accountView.toggleFormDisplay(signUpFields, logInFields, buttons, signUpButton);
@@ -45,9 +50,82 @@ class AccountController {
             this.logInUser();
         });
 
-        orderWithoutUserButton.addEventListener('click', () => {
-            window.location.href = 'selectPizza.html';
+        editButton.addEventListener('click', () => {
+            this.enableEditMode();
         });
+
+        saveButton.addEventListener('click', () => {
+            this.saveUpdatedUserInfo();
+        });
+
+        logoutButton.addEventListener('click', () => {
+            this.logoutUser();
+        });
+
+        deleteButton.addEventListener('click', () => {
+            this.confirmDeleteAccount();
+        });
+    }
+
+    async displayUserInfo(email) {
+        try {
+            const snapshot = await ref(database, 'users/' + email.replace('.', '_'));
+            if (snapshot.exists()) {
+                const userData = snapshot.val();
+                document.getElementById('first-name-account').value = userData.firstName;
+                document.getElementById('last-name-account').value = userData.lastName;
+                document.getElementById('email-account').value = userData.email;
+                document.getElementById('city-account').value = userData.city;
+                document.getElementById('street-address-account').value = userData.streetAddress;
+                document.getElementById('phone-number-account').value = userData.phoneNumber;
+            }
+        } catch (error) {
+            console.error('Error fetching user data: ', error);
+        }
+    }
+
+    enableEditMode() {
+        const fields = ['first-name-account', 'last-name-account', 'email-account', 'city-account', 'street-address-account', 'phone-number-account'];
+        fields.forEach(field => {
+            const fieldElement = document.getElementById(field);
+            fieldElement.readOnly = false;
+            fieldElement.style.border = '1px solid #ccc';
+        });
+        document.getElementById('edit-btn').style.display = 'none';
+        document.getElementById('save-btn').style.display = 'block';
+    }
+
+    disableEditMode() {
+        const fields = ['first-name-account', 'last-name-account', 'email-account', 'city-account', 'street-address-account', 'phone-number-account'];
+        fields.forEach(field => {
+            const fieldElement = document.getElementById(field);
+            fieldElement.readOnly = true;
+            fieldElement.style.border = 'none';
+        });
+    }
+
+    async saveUpdatedUserInfo() {
+        const email = localStorage.getItem('loggedInUserEmail');
+        const updatedData = {
+            firstName: document.getElementById('first-name-account').value,
+            lastName: document.getElementById('last-name-account').value,
+            userName: document.getElementById('email-account').value,
+            city: document.getElementById('city-account').value,
+            streetAddress: document.getElementById('street-address-account').value,
+            phoneNumber: document.getElementById('phone-number-account').value,
+            email: document.getElementById('email-account').value
+        };
+
+        try {
+            await set(ref(database, 'users/' + email.replace('.', '_')), updatedData);
+            alert('Information updated successfully');
+            document.getElementById('edit-btn').style.display = 'block';
+            document.getElementById('save-btn').style.display = 'none';
+            this.disableEditMode();
+        } catch (error) {
+            console.error('Error updating user data: ', error);
+            alert('Error updating account information');
+        }
     }
 
     validateSignUp() {
@@ -84,10 +162,9 @@ class AccountController {
             phoneNumber: document.getElementById('phone-number').value,
             email: document.getElementById('email').value
         };
-
+    
         userModel.createUserWithEmail(userData)
             .then(() => {
-                // Store the user email in local storage
                 localStorage.setItem('loggedInUserEmail', userData.email);
                 alert('Signup Successful!');
             })
@@ -96,43 +173,21 @@ class AccountController {
                 alert('Error signing up.');
             });
     }
-
-    logInUser() {
-        const email = document.getElementById('email-login').value;
-        const password = document.getElementById('password-login').value;
-
-        userModel.signInWithEmail(email, password)
-            .then(() => {
-                // Store the user email in local storage
-                localStorage.setItem('loggedInUserEmail', email);
-                console.log("User logged in");
-                // Redirect or update UI
-                window.location.href = 'selectPizza.html'; // Redirect to the select pizza page or update as necessary
-            })
-            .catch((error) => {
-                console.error("Error logging in: ", error);
-                alert('Error logging in.');
-            });
-    }
-
+    
     logInUser() {
         const email = document.getElementById('email-login').value;
         const password = document.getElementById('password-login').value;
         const isAdmin = document.getElementById('is-admin').checked;
-
+    
         signInWithEmailAndPassword(auth, email, password)
             .then((userCredential) => {
                 const user = userCredential.user;
-
-                // Store the user email in local storage
                 localStorage.setItem('loggedInUserEmail', email);
-
+    
                 if (isAdmin) {
-                    // Check if user is an admin
                     get(ref(database, 'admins/' + user.uid)).then((snapshot) => {
                         if (snapshot.exists()) {
                             console.log("Admin logged in");
-                            // Redirect to admin page
                             window.location.href = 'admin.html';
                         } else {
                             console.log("Not an admin");
@@ -143,8 +198,10 @@ class AccountController {
                     });
                 } else {
                     console.log("User logged in");
-                    // Redirect or update UI for regular users
-                    window.location.href = 'selectPizza.html'; // Redirect to the select pizza page or update as necessary
+                    // Hide login fields
+                    document.getElementById('login-fields').style.display = 'none';
+                    // Display account information
+                    this.checkLoggedInUser();
                 }
             })
             .catch((error) => {
@@ -152,6 +209,59 @@ class AccountController {
                 alert('Error logging in.');
             });
     }
+
+    logoutUser() {
+        signOut(auth).then(() => {
+            localStorage.removeItem('loggedInUserEmail');
+            alert('Logged out successfully');
+            window.location.href = '../index.html';
+        }).catch((error) => {
+            console.error('Error logging out: ', error);
+            alert('Error logging out');
+        });
+    }
+
+    confirmDeleteAccount() {
+        if (confirm('Are you sure you want to delete your account?')) {
+            this.deleteAccount();
+        }
+    }
+
+    async deleteAccount() {
+        const email = localStorage.getItem('loggedInUserEmail');
+        const user = auth.currentUser;
+
+        try {
+            // Remove user data from the database
+            await remove(ref(database, 'users/' + email.replace('.', '_')));
+
+            // Delete user authentication
+            if (user) {
+                await deleteUser(user);
+            }
+
+            // Clear local storage
+            localStorage.removeItem('loggedInUserEmail');
+
+            // Redirect to the login page
+            window.location.href = 'account.html';
+
+            alert('Account deletion successful.');
+        } catch (error) {
+            console.error("Error deleting account: ", error);
+            alert('Error deleting account.');
+        }
+    }
+
+    checkLoggedInUser() {
+        const email = localStorage.getItem('loggedInUserEmail');
+        if (email) {
+            this.displayUserInfo(email);
+            document.getElementById('button-container').style.display = 'none';
+            document.getElementById('account-info').style.display = 'block';
+        }
+    }
 }
 
 new AccountController();
+

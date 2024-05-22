@@ -13,7 +13,8 @@ h1 {
     width: 100%; /* Ensure the container spans the full width of the viewport */
 }
 
-.logIn, .signUp {
+.logIn,
+.signUp {
     margin: 0 10px;
     color: #0a0a0a;
     text-decoration: none;
@@ -29,7 +30,8 @@ h1 {
     background-color: #c8c8c8;
 }
 
-.logIn.selected, .signUp.selected {
+.logIn.selected,
+.signUp.selected {
     background-color: #000000;
     color: #ffffff;
 }
@@ -40,39 +42,28 @@ h1 {
     text-align: center; /* Center align the children */
 }
 
-.inputs label, .inputs input {
+.inputs label,
+.inputs input {
     margin-top: 10px; /* Top margin for spacing */
-    width: 15%; /* Smaller width for better control */
+    width: 25%; /* Extend the width for better visibility */
     display: block; /* Block display to ensure one element per line */
     margin-left: auto; /* These two margins center the element */
     margin-right: auto;
 }
+
 .confirm-btn {
-    margin: 10px auto;       /* Sentrering og litt margin */
-    color: #000000;          /* Sort tekst */
-    text-decoration: none;   /* Ingen understrekning */
-    padding: 5px 22.5px;     /* Halvparten padding av de større knappene */
-    border-radius: 15px;     /* Avrundede kanter, samme som større knapper */
-    background-color: #ffffff;/* Hvit bakgrunn */
-    border: solid;           /* Solid kant */
-    font-weight: bold;       /* Fet tekst */
-    font-size: 12.5px;       /* Mindre tekststørrelse */
-    display: block;          /* Blokk-display for å sikre egen linje */
-    width: 12%;              /* Halvparten bredde i forhold til større knapper */
-    cursor: pointer;         /* Cursor endring for klikkbare elementer */
-}
-
-
-
-
-.couponH {
-    font-size: 54px;
-    text-align: center;
-}
-
-.couponBox {
-    text-align: center;
-    margin-top: 50px;
+    margin: 10px auto; /* Centering and some margin */
+    color: #000000; /* Black text */
+    text-decoration: none; /* No underline */
+    padding: 5px 22.5px; /* Half padding of the larger buttons */
+    border-radius: 15px; /* Rounded corners, same as larger buttons */
+    background-color: #ffffff; /* White background */
+    border: solid; /* Solid border */
+    font-weight: bold; /* Bold text */
+    font-size: 12.5px; /* Smaller font size */
+    display: block; /* Block display for own line */
+    width: 25%; /* Half width compared to larger buttons */
+    cursor: pointer; /* Cursor change for clickable elements */
 }
 
 .progressBar {
@@ -98,3 +89,36 @@ h1 {
     width: 2px;
     background-color: #000;
 }
+
+.account-info {
+    text-align: center;
+    margin: 20px auto;
+    max-width: 600px;
+}
+
+.account-info p {
+    margin: 10px 0;
+}
+
+.account-info .edit-btn,
+.account-info .save-btn,
+.account-info .logout-btn,
+.account-info .delete-btn {
+    display: block;
+    margin: 10px auto;
+    color: #ffffff;
+    border-radius: 5px;
+    padding: 10px 20px;
+    cursor: pointer;
+    background-color: #c8c8c8;
+    width: 23%;
+}
+
+.account-info .save-btn {
+    display: none;
+}
+
+.delete-btn:hover {
+    background-color: #cc0000; /* Darker red on hover */
+}
+
