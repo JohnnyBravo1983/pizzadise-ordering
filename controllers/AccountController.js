@@ -1,6 +1,6 @@
 import { userModel } from '../models/userModel.js';
 import { accountView } from '../views/accountView.js';
-import { getAuth, signInWithEmailAndPassword } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
+import { getAuth, signInWithEmailAndPassword, signOut } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
 import { getDatabase, ref, get } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js';
 
 const auth = getAuth();
@@ -8,6 +8,7 @@ const database = getDatabase();
 
 class AccountController {
     constructor() {
+        this.auth = getAuth();
         this.initEventListeners();
     }
 
@@ -26,7 +27,18 @@ class AccountController {
         const buttons = document.querySelectorAll('.button-container button');
         const signUpConfirmButton = document.getElementById('signup-confirm-btn');
         const loginConfirmButton = document.getElementById('login-confirm-btn'); 
+        const logoutButton = document.getElementById('log-out-btn'); // Get the logout button
+        
+        
+       // Setup event listener for logout
+       logoutButton.addEventListener('click', () => {
+        this.logOutUser();
+    });
 
+       
+       
+       
+       
         signUpButton.addEventListener('click', () => {
             accountView.toggleFormDisplay(signUpFields, logInFields, buttons, signUpButton);
         });
@@ -87,7 +99,6 @@ class AccountController {
 
         userModel.createUserWithEmail(userData)
             .then(() => {
-                // Store the user email in local storage
                 localStorage.setItem('loggedInUserEmail', userData.email);
                 alert('Signup Successful!');
             })
@@ -101,57 +112,35 @@ class AccountController {
         const email = document.getElementById('email-login').value;
         const password = document.getElementById('password-login').value;
 
-        userModel.signInWithEmail(email, password)
-            .then(() => {
-                // Store the user email in local storage
-                localStorage.setItem('loggedInUserEmail', email);
-                console.log("User logged in");
-                // Redirect or update UI
-                window.location.href = 'selectPizza.html'; // Redirect to the select pizza page or update as necessary
-            })
-            .catch((error) => {
-                console.error("Error logging in: ", error);
-                alert('Error logging in.');
-            });
-    }
-
-    logInUser() {
-        const email = document.getElementById('email-login').value;
-        const password = document.getElementById('password-login').value;
-        const isAdmin = document.getElementById('is-admin').checked;
-
         signInWithEmailAndPassword(auth, email, password)
             .then((userCredential) => {
                 const user = userCredential.user;
-
-                // Store the user email in local storage
-                localStorage.setItem('loggedInUserEmail', email);
-
-                if (isAdmin) {
-                    // Check if user is an admin
-                    get(ref(database, 'admins/' + user.uid)).then((snapshot) => {
-                        if (snapshot.exists()) {
-                            console.log("Admin logged in");
-                            // Redirect to admin page
-                            window.location.href = 'admin.html';
-                        } else {
-                            console.log("Not an admin");
-                            alert('Not authorized as admin.');
-                        }
-                    }).catch((error) => {
-                        console.error("Error checking admin status: ", error);
-                    });
-                } else {
-                    console.log("User logged in");
-                    // Redirect or update UI for regular users
-                    window.location.href = 'selectPizza.html'; // Redirect to the select pizza page or update as necessary
-                }
+                localStorage.setItem('loggedInUserEmail', email);  // Store user email in local storage
+                console.log("User logged in");
+                alert("You are successfully logged in at Pizzadise.");  // Show success message
+                // Optionally update UI or state here to reflect logged-in status
             })
             .catch((error) => {
                 console.error("Error logging in: ", error);
-                alert('Error logging in.');
+                alert('Error logging in.');  // Display error message to the user
             });
     }
-}
+   
+    logOutUser() {
+        signOut(this.auth).then(() => {
+            console.log('User logged out successfully.');
+            alert('You are logged out.');  // Display a logout confirmation message
+            window.location.href = 'account.html'; // Redirect to login page after logout
+        }).catch((error) => {
+            console.error('Error logging out:', error);
+            alert('Error logging out. Please try again.');  // Notify the user of an error during the logout process
+        });
+    }
 
-new AccountController();
+
+
+
+
+}  // Correct placement of the closing brace for the class
+
+new AccountController(); 
