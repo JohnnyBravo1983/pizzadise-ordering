@@ -37,7 +37,7 @@ const ShoppingCartView = {
             console.error("Could not find tbody element for sauce and drinks.");
             return;
         }
-        sauceAndDrinksTableBody.innerHTML = '';
+        sauceAndDrinksTableBody.innerHTML = '<th scope="col" id="accessoriesCol">Accessories</th>';
         sauceAndDrinkItems.forEach(item => {
             sauceAndDrinksTableBody.innerHTML += `
                 <tr>
