@@ -1,7 +1,7 @@
 import { userModel } from '../models/userModel.js';
 import { accountView } from '../views/accountView.js';
 import { getAuth, signInWithEmailAndPassword, signOut, deleteUser } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
-import { getDatabase, ref, set, remove } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js';
+import { getDatabase, ref, set, remove, get } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js';
 
 const auth = getAuth();
 const database = getDatabase();
@@ -69,8 +69,7 @@ class AccountController {
 
     async displayUserInfo(email) {
         try {
-            const user = new userModel(); // Instantiate an object of the userModel class
-            const userData = await user.getUserData(email); // Call the getUserData method on the object
+            const snapshot = await get(ref(database, 'users/' + email.replace(/\./g, ',')));
             if (snapshot.exists()) {
                 const userData = snapshot.val();
                 document.getElementById('first-name-account').value = userData.firstName;
@@ -110,7 +109,6 @@ class AccountController {
         const updatedData = {
             firstName: document.getElementById('first-name-account').value,
             lastName: document.getElementById('last-name-account').value,
-            userName: document.getElementById('email-account').value,
             city: document.getElementById('city-account').value,
             streetAddress: document.getElementById('street-address-account').value,
             phoneNumber: document.getElementById('phone-number-account').value,
@@ -118,7 +116,7 @@ class AccountController {
         };
 
         try {
-            await set(ref(database, 'users/' + email.replace('.', '_')), updatedData);
+            await set(ref(database, 'users/' + email.replace(/\./g, ',')), updatedData);
             alert('Information updated successfully');
             document.getElementById('edit-btn').style.display = 'block';
             document.getElementById('save-btn').style.display = 'none';
@@ -234,7 +232,7 @@ class AccountController {
 
         try {
             // Remove user data from the database
-            await remove(ref(database, 'users/' + email.replace('.', '_')));
+            await remove(ref(database, 'users/' + email.replace(/\./g, ',')));
 
             // Delete user authentication
             if (user) {
@@ -265,4 +263,3 @@ class AccountController {
 }
 
 new AccountController();
-
