@@ -21,7 +21,7 @@ class StoreLocationController {
             if (user) {
                 alert("User is logged in. Username: " + user.email);  // Display user email or other identifier
                 console.log("User is logged in, redirecting to confirmeOrder.html");
-                window.location.href = 'confirmOrder.html';  // Corrected file name typo
+                window.location.href = 'confirmeOrder.html';  // Corrected file name typo
             } else {
                 alert("No user is logged in.");
                 console.log("No user is logged in, redirecting to account.html");
