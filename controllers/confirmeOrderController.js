@@ -13,7 +13,7 @@ const ShoppingCartController = {
         ShoppingCartView.renderSauceAndDrinks(saucesAndDrinks);
 
         // Hent orderOption
-        const orderOption = ShoppingCartModel.getDataOrderOption() || ""; // Sørg for at det alltid er en verdi
+        const orderOption = JSON.parse(ShoppingCartModel.getDataOrderOption()) || { type: '', price: 0 };
         console.log("Order option from controller:", orderOption); // Sjekk verdien av orderOption
 
         // Hent adressen
@@ -21,12 +21,13 @@ const ShoppingCartController = {
         console.log("Address from controller:", address); // Sjekk verdien av address
 
         // Bygg opp leveringsadressen som et objekt
-        const deliveryAddress = { address: address, location: orderOption };
+        const deliveryAddress = { address: address, location: orderOption.type };
         console.log("Delivery address from controller:", deliveryAddress); // Sjekk verdien av deliveryAddress
 
         // Send leveringsadressen til view for å bli vist i HTML uten hermetegn
         ShoppingCartView.renderDeliveryOption(deliveryAddress);
 
+        // Calculate total price including delivery cost
         const totalPrice = ShoppingCartModel.calculateTotalPrice(items);
         ShoppingCartView.renderTotalPrice(totalPrice);
         console.log("items ", items);

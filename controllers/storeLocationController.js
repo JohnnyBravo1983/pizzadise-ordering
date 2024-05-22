@@ -19,10 +19,11 @@ const StoreLocationController = {
             // Save selected address and order option in local storage
             if (checkedOption === 'takeaway') {
                 LocationModel.setAddress(selectedAddress);
+                LocationModel.setOrderOption({ type: 'takeaway', price: 0 });
             } else {
                 LocationModel.setAddress('');
+                LocationModel.setOrderOption({ type: 'orderhome', price: 60 });
             }
-            LocationModel.setOrderOption(checkedOption);
             console.log(`Address: ${selectedAddress}, Option: ${checkedOption}`);
             
             // Redirect based on valid options

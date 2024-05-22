@@ -79,22 +79,13 @@ const ShoppingCartView = {
         }
     },
 
-    calculateTotalPrice: function(pizzaItems, sauceAndDrinkItems) {
-        let totalPrice = 0;
-        pizzaItems.forEach(item => {
-            totalPrice += item.price;
-        });
-        sauceAndDrinkItems.forEach(item => {
-            totalPrice += item.price;
-        });
-        return totalPrice;
-    },
-
     renderDeliveryOption: function(deliveryAddress) {
         const deliveryOptionElement = document.querySelector('.delivery-option');
         const deliveryAddressString = (deliveryAddress.address || '').replace(/"/g, '');
         const deliveryLocationString = (deliveryAddress.location || '').replace(/"/g, '');
+        const deliveryCostString = deliveryLocationString === 'orderhome' ? '60 NOK' : '0 NOK';
         deliveryOptionElement.innerText = deliveryAddressString + (deliveryLocationString ? `, ${deliveryLocationString}` : '');
+        deliveryOptionElement.innerText += `\nDelivery cost: ${deliveryCostString}`;
     },
 
     renderAllergies: function(allergies) {
