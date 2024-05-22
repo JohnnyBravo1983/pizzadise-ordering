@@ -69,7 +69,8 @@ class AccountController {
 
     async displayUserInfo(email) {
         try {
-            const snapshot = await ref(database, 'users/' + email.replace('.', '_'));
+            const user = new userModel(); // Instantiate an object of the userModel class
+            const userData = await user.getUserData(email); // Call the getUserData method on the object
             if (snapshot.exists()) {
                 const userData = snapshot.val();
                 document.getElementById('first-name-account').value = userData.firstName;
@@ -80,7 +81,7 @@ class AccountController {
                 document.getElementById('phone-number-account').value = userData.phoneNumber;
             }
         } catch (error) {
-            console.error('Error fetching user data: ', error);
+            console.error('Error fetching user data: ', error); 
         }
     }
 

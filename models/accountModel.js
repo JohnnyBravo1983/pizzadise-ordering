@@ -12,6 +12,19 @@ class accountModel {
         return set(newUserRef, userData);
     }
 
+    async getUserData(email) {
+        try {
+            const snapshot = await get(ref(database, 'users/' + email.replace('.', '_')));
+            if (snapshot.exists()) {
+                return snapshot.val();
+            } else {
+                throw new Error('No user data found');
+            }
+        } catch (error) {
+            throw new Error('Error fetching user data: ' + error.message);
+        }
+    }
+
     // Validate user login credentials (not implemented in this example)
     validateLogin(username, password) {
         // Placeholder for login validation logic
