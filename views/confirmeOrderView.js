@@ -1,15 +1,3 @@
-// Author: Henrik Paus Torgersen
-// Date: 2024-05-19
-
-/**
- * ShoppingCartView is a module responsible for rendering the shopping cart view.
- * @module ShoppingCartView
- */
-
-
-  // confirmeOrderView.js
-// Author: Henrik Paus Torgersen
-// Date: 2024-05-19
 const ShoppingCartView = {
     renderPizza: function(pizzaItems) {
         const pizzaTableBody = document.querySelector('.confirmation .order tbody');
@@ -91,22 +79,22 @@ const ShoppingCartView = {
         }
     },
 
-    calculateTotalPrice: function(pizzaItems, sauceAndDrinkItems) {
-        let totalPrice = 0;
-        pizzaItems.forEach(item => {
-            totalPrice += item.price;
-        });
-        sauceAndDrinkItems.forEach(item => {
-            totalPrice += item.price;
-        });
-        return totalPrice;
-    },
-
     renderDeliveryOption: function(deliveryAddress) {
         const deliveryOptionElement = document.querySelector('.delivery-option');
         const deliveryAddressString = (deliveryAddress.address || '').replace(/"/g, '');
         const deliveryLocationString = (deliveryAddress.location || '').replace(/"/g, '');
+        const deliveryCostString = deliveryLocationString === 'orderhome' ? '60 NOK' : '0 NOK';
         deliveryOptionElement.innerText = deliveryAddressString + (deliveryLocationString ? `, ${deliveryLocationString}` : '');
+        deliveryOptionElement.innerText += `\nDelivery cost: ${deliveryCostString}`;
+    },
+
+    renderAllergies: function(allergies) {
+        const allergiesElement = document.querySelector('.allergies');
+        if (allergiesElement) {
+            allergiesElement.innerText = allergies;
+        } else {
+            console.error("Allergies element not found.");
+        }
     },
 
     render: function(pizzaItems, sauceAndDrinkItems) {
@@ -115,7 +103,6 @@ const ShoppingCartView = {
         const totalPrice = this.calculateTotalPrice(pizzaItems, sauceAndDrinkItems);
         this.renderTotalPrice(totalPrice);
     },
-
 };
 
 export { ShoppingCartView };

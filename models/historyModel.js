@@ -16,6 +16,7 @@ export class historyModel {
                         { name: "Ham", type: "gluten-free", category: "pizza", description: "Ham og oregano. Contains: milk, wheat", price: 150, size: "Medium", extraToppings: [] },
                         { name: "Cola", category: "drinks", price: 50 }
                     ]
+                    
                 },
                 "purchase2": {
                     "purchaseDate": "2023-10-05",
