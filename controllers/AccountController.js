@@ -166,6 +166,10 @@ class AccountController {
             .then(() => {
                 localStorage.setItem('loggedInUserEmail', userData.email);
                 alert('Signup Successful!');
+                this.checkLoggedInUser();
+                // Oppdater siden for å vise konto-informasjon
+            window.location.reload();
+                
             })
             .catch((error) => {
                 console.error("Error adding user: ", error);
