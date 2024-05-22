@@ -193,11 +193,7 @@ async saveUpdatedUserInfo() {
             })
             .catch((error) => {
                 console.error("Error adding user: ", error);
-                if (error.code === 'auth/email-already-in-use') {
-                    alert('This email is already in use. If you recently deleted an account with this email, please wait a while before trying again.');
-                } else {
-                    alert('Error signing up.');
-                }
+                alert('Error signing up.');
             });
     }
     
@@ -258,11 +254,11 @@ async saveUpdatedUserInfo() {
             // Delete user authentication
             if (user) {
                 try {
-                    await deleteUser(user);
+                    await deleteUser(user); // Dette er allerede riktig
                 } catch (error) {
                     if (error.code === 'auth/requires-recent-login') {
                         // Log out the user automatically and prompt for re-login
-                        await this.logoutUser();
+                        this.logoutUser();
                         return;
                     }
                     throw error;
@@ -281,6 +277,7 @@ async saveUpdatedUserInfo() {
             alert('Error deleting account.');
         }
     }
+    
 
     checkLoggedInUser() {
         const email = localStorage.getItem('loggedInUserEmail');
