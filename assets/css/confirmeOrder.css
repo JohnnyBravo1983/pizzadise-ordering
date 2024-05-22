@@ -54,8 +54,7 @@
     .allergies-container {
         margin-top: 20px;
         padding: 10px;
-        background-color: #f9f9f9;
-        border: 1px solid #ddd;
+        border: 1px solid #8f8f8f;
     }
     
     /* Mobile Table Styles */
@@ -68,7 +67,7 @@
     }
 
     .mobile-order-item {
-        border: 1px solid #ddd;
+        border: 1px solid #8f8f8f;
         margin-bottom: 10px;
         padding: 10px;
     }
