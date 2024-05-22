@@ -15,14 +15,14 @@ import { getAuth, onAuthStateChanged, setPersistence, browserLocalPersistence } 
 
 // Configuration object containing Firebase project details.
 const firebaseConfig = {
-  apiKey: "your-api-key",
-  authDomain: "your-auth-domain",
-  databaseURL: "your-database-url",
-  projectId: "your-project-id",
-  storageBucket: "your-storage-bucket",
-  messagingSenderId: "your-sender-id",
-  appId: "your-app-id",
-  measurementId: "your-measurement-id"
+  apiKey: "AIzaSyAtWMekg6bX4ydo3AWUdr_pb5KPzTqnMIk", // Use your actual API key
+  authDomain: "pizzadise-database.firebaseapp.com",
+  databaseURL: "https://pizzadise-database-default-rtdb.europe-west1.firebasedatabase.app/", // Replace with the actual URL from the Firebase console
+  projectId: "pizzadise-database",
+  storageBucket: "pizzadise-database.appspot.com",
+  messagingSenderId: "804911238987",
+  appId: "1:804911238987:web:b6c1cc3f51cf17d2ed22ce",
+  measurementId: "G-2X3VGENKTE"
 };
 
 // Initializes the Firebase application with the specified configuration settings.
@@ -52,4 +52,4 @@ onAuthStateChanged(auth, (user) => {
 });
 
 // Exports the initialized database and auth so they can be used in other parts of the application.
-export { database, auth };
+export { database, getAuth }; // Export the database for use in other scripts
