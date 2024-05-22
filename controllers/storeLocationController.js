@@ -17,26 +17,6 @@ class StoreLocationController {
             e.preventDefault();  // Prevents the default anchor behavior.
             const user = this.auth.currentUser;  // Directly accessing the current user.
 
-            const checkedRadioButton = document.querySelector('input[name="orderType"]:checked');
-            if (!checkedRadioButton) {
-                console.log("No option selected.");
-                return; // Stop the function if no option is selected
-            }
-
-            const checkedOption = checkedRadioButton.value;
-            const selectedAddress = addressList.value;
-
-            // Save selected address and order option in local storage
-            if (checkedOption === 'takeaway') {
-                LocationModel.setAddress(selectedAddress);
-                LocationModel.setOrderOption({ type: 'takeaway', price: 0 });
-            } else {
-                LocationModel.setAddress('');
-                LocationModel.setOrderOption({ type: 'orderhome', price: 60 });
-            }
-            console.log(`Address: ${selectedAddress}, Option: ${checkedOption}`);
-            
-  
             // Alert to display the user's login status
             if (user) {
                 alert("User is logged in. Username: " + user.email);  // Display user email or other identifier
