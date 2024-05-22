@@ -1,22 +1,31 @@
+// Author: Johnny Atrømø and Henrik
+// Date: 22 May 2024
+// Description: This script handles the account management functionalities including sign up, log in, log out, and form validations.
+
 import { userModel } from '../models/userModel.js';
 import { accountView } from '../views/accountView.js';
-import { getAuth, signInWithEmailAndPassword } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
+import { getAuth, signInWithEmailAndPassword, signOut } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
 import { getDatabase, ref, get } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js';
-
-const auth = getAuth();
-const database = getDatabase();
 
 class AccountController {
     constructor() {
-        this.initEventListeners();
+        this.auth = getAuth(); // Initialize Firebase Auth
+        this.database = getDatabase(); // Initialize Firebase Database
+        this.initEventListeners(); // Set up event listeners
     }
 
+    /**
+     * Initializes event listeners after the DOM content is loaded.
+     */
     initEventListeners() {
         document.addEventListener('DOMContentLoaded', () => {
             this.setupEventListeners();
         });
     }
 
+    /**
+     * Sets up event listeners for various buttons and form actions.
+     */
     setupEventListeners() {
         const signUpButton = document.getElementById('sign-up-btn');
         const logInButton = document.getElementById('log-in-btn');
@@ -25,7 +34,13 @@ class AccountController {
         const logInFields = document.getElementById('login-fields');
         const buttons = document.querySelectorAll('.button-container button');
         const signUpConfirmButton = document.getElementById('signup-confirm-btn');
-        const loginConfirmButton = document.getElementById('login-confirm-btn'); 
+        const loginConfirmButton = document.getElementById('login-confirm-btn');
+        const logoutButton = document.getElementById('log-out-btn'); // Get the logout button
+
+        // Setup event listener for logout
+        logoutButton.addEventListener('click', () => {
+            this.logOutUser();
+        });
 
         signUpButton.addEventListener('click', () => {
             accountView.toggleFormDisplay(signUpFields, logInFields, buttons, signUpButton);
@@ -50,6 +65,10 @@ class AccountController {
         });
     }
 
+    /**
+     * Validates the sign-up form fields.
+     * @returns {boolean} - Returns true if the form is valid, false otherwise.
+     */
     validateSignUp() {
         const username = document.getElementById('user-name').value;
         const email = document.getElementById('email').value;
@@ -73,6 +92,9 @@ class AccountController {
         return true;
     }
 
+    /**
+     * Sends user data to Firebase to create a new user.
+     */
     sendDataToFirebase() {
         const userData = {
             firstName: document.getElementById('first-name').value,
@@ -87,9 +109,9 @@ class AccountController {
 
         userModel.createUserWithEmail(userData)
             .then(() => {
-                // Store the user email in local storage
                 localStorage.setItem('loggedInUserEmail', userData.email);
                 alert('Signup Successful!');
+                window.location.href = 'confirmeOrder.html'; // Redirect to the correct page after signup
             })
             .catch((error) => {
                 console.error("Error adding user: ", error);
@@ -97,61 +119,41 @@ class AccountController {
             });
     }
 
+    /**
+     * Logs in the user using Firebase Authentication.
+     */
     logInUser() {
         const email = document.getElementById('email-login').value;
         const password = document.getElementById('password-login').value;
 
-        userModel.signInWithEmail(email, password)
-            .then(() => {
-                // Store the user email in local storage
-                localStorage.setItem('loggedInUserEmail', email);
+        signInWithEmailAndPassword(this.auth, email, password)
+            .then((userCredential) => {
+                const user = userCredential.user;
+                localStorage.setItem('loggedInUserEmail', email);  // Store user email in local storage
                 console.log("User logged in");
-                // Redirect or update UI
-                window.location.href = 'selectPizza.html'; // Redirect to the select pizza page or update as necessary
+                alert("You are successfully logged in at Pizzadise.");  // Show success message
+                window.location.href = 'confirmeOrder.html'; // Redirect to the correct page after login
             })
             .catch((error) => {
                 console.error("Error logging in: ", error);
-                alert('Error logging in.');
+                alert('Error logging in.');  // Display error message to the user
             });
     }
 
-    logInUser() {
-        const email = document.getElementById('email-login').value;
-        const password = document.getElementById('password-login').value;
-        const isAdmin = document.getElementById('is-admin').checked;
-
-        signInWithEmailAndPassword(auth, email, password)
-            .then((userCredential) => {
-                const user = userCredential.user;
-
-                // Store the user email in local storage
-                localStorage.setItem('loggedInUserEmail', email);
-
-                if (isAdmin) {
-                    // Check if user is an admin
-                    get(ref(database, 'admins/' + user.uid)).then((snapshot) => {
-                        if (snapshot.exists()) {
-                            console.log("Admin logged in");
-                            // Redirect to admin page
-                            window.location.href = 'admin.html';
-                        } else {
-                            console.log("Not an admin");
-                            alert('Not authorized as admin.');
-                        }
-                    }).catch((error) => {
-                        console.error("Error checking admin status: ", error);
-                    });
-                } else {
-                    console.log("User logged in");
-                    // Redirect or update UI for regular users
-                    window.location.href = 'selectPizza.html'; // Redirect to the select pizza page or update as necessary
-                }
-            })
-            .catch((error) => {
-                console.error("Error logging in: ", error);
-                alert('Error logging in.');
-            });
+    /**
+     * Logs out the user using Firebase Authentication.
+     */
+    logOutUser() {
+        signOut(this.auth).then(() => {
+            console.log('User logged out successfully.');
+            alert('You are logged out.');  // Display a logout confirmation message
+            window.location.href = 'account.html'; // Redirect to account page after logout
+        }).catch((error) => {
+            console.error('Error logging out:', error);
+            alert('Error logging out. Please try again.');  // Notify the user of an error during the logout process
+        });
     }
 }
 
+// Initialize the AccountController class when the DOM is fully loaded
 new AccountController();

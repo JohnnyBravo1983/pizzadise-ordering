@@ -1,6 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <!--
+    Author: Johnny Atrømø and Henrik
+    Date: 22 May 2024
+    Description: This is the account management page of the application, allowing users to sign up, log in, log out, and view coupon progression.
+    -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Account</title>
@@ -15,10 +20,6 @@
             </a>
         </div>
         <nav class="top-nav">
-                <!-- Hamburger menu for mobile -->
-                <div class="hamburger-menu">
-                    &#9776;
-                </div>
             <ul>
                 <li><a href="../index.html">Home</a></li>
                 <li><a href="aboutus.html">About Us</a></li>
@@ -26,11 +27,13 @@
             </ul>
         </nav>
     </header>
+
     <div class="button-container">
         <button class="signUp" id="sign-up-btn">Sign Up</button>
         <button class="logIn" id="log-in-btn">Log In</button>
-        <button class="logIn" id="OrderWithoutUser">Order Without User</button>
+        <button class="logOut" id="log-out-btn">Log Out</button>
     </div>
+
     <div class="inputs" id="signup-fields" style="display:none;">
         <label for="first-name">First Name:</label>
         <input type="text" id="first-name" name="first-name">
@@ -50,6 +53,7 @@
         <input type="email" id="email" name="email">
         <button type="button" class="confirm-btn" id="signup-confirm-btn">Confirm</button>
     </div>
+
     <div class="inputs" id="login-fields" style="display:none;">
         <label for="email-login">Email:</label>
         <input type="email" id="email-login" name="email">
@@ -59,6 +63,7 @@
         <input type="checkbox" id="is-admin" name="is-admin">
         <button type="button" class="confirm-btn" id="login-confirm-btn">Confirm</button>
     </div>
+
     <h1 class="couponH">My Coupon Progression</h1>
     <div class="couponBox">
         <p>Total points earned: <span id="totalPoints">0</span></p>
@@ -69,11 +74,12 @@
             <div class="marker" style="left: 80%;"></div>
         </div>
     </div>
+
+    <!-- Import necessary scripts -->
+    <script type="module" src="../configs/firebaseConfig.js"></script>
     <script type="module" src="../models/userModel.js"></script>
     <script type="module" src="../views/accountView.js"></script>
     <script type="module" src="../controllers/AccountController.js"></script>
-
-    <script src="../controllers/hamburgerMenuController.js"></script>
 
     <div class="footer">
         <a href="accesories.html" class="next">Next</a>

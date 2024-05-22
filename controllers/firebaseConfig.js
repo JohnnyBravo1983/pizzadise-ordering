@@ -9,9 +9,10 @@
  */
 
 
-import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js'
-import { getDatabase } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js'
-import  { getAuth } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
+import { getDatabase } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js';
+import { getAuth, onAuthStateChanged, setPersistence, browserLocalPersistence } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
+
 // Configuration object containing Firebase project details.
 const firebaseConfig = {
   apiKey: "AIzaSyAtWMekg6bX4ydo3AWUdr_pb5KPzTqnMIk", // Use your actual API key
@@ -25,12 +26,30 @@ const firebaseConfig = {
 };
 
 // Initializes the Firebase application with the specified configuration settings.
-// This setup is necessary to connect to the various Firebase services.
 const app = initializeApp(firebaseConfig);
 
 // Retrieves and initializes the Firebase database service for the app instance.
-// This allows for interactions with the database like reads and writes.
 const database = getDatabase(app);
 
-// Exports the initialized database so it can be used in other parts of the application.
+// Initializes the Firebase Auth service.
+const auth = getAuth(app);
+
+// Set the authentication state persistence to localStorage
+setPersistence(auth, browserLocalPersistence)
+  .catch(function(error) {
+    console.error("Persistence setting failed:", error);
+  });
+
+// Add an authentication state observer for Firebase Auth to manage user sessions
+onAuthStateChanged(auth, (user) => {
+  if (user) {
+    // User is signed in, you can add logic here if needed when user is logged in
+    console.log("User is logged in:", user);
+  } else {
+    // User is signed out
+    console.log("User is logged out");
+  }
+});
+
+// Exports the initialized database and auth so they can be used in other parts of the application.
 export { database, getAuth }; // Export the database for use in other scripts

@@ -4,39 +4,35 @@
  * 
  * Clears the shopping cart, order option, and address data from local storage.
  */
-const StoreLocationController = {
-    init: function() {
+
+import { getAuth, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
+
+
+class StoreLocationController {
+    constructor() {
+        this.auth = getAuth(); // Initialize Firebase Auth
+        this.init();
+    }
+
+    init() {
         const nextButton = document.querySelector('.footer .next');
         const radioButtons = document.querySelectorAll('input[name="orderType"]');
-        const addressList = document.getElementById('adress-list');
+        const addressList = document.getElementById('address-list');
 
-        nextButton.addEventListener('click', function(e) {
-            e.preventDefault(); // Prevent default link behavior
+        // Handle the Next button click event
+        nextButton.addEventListener('click', (e) => {
+            e.preventDefault();  // Prevents the default anchor behavior.
+            const user = this.auth.currentUser;  // Directly accessing the current user.
 
-            const checkedRadioButton = document.querySelector('input[name="orderType"]:checked');
-            if (!checkedRadioButton) {
-                console.log("No option selected.");
-                return; // Stop the function if no option is selected
-            }
-
-            const checkedOption = checkedRadioButton.value;
-            const selectedAddress = addressList.value;
-
-            // Save selected address and order option in local storage
-            if (checkedOption === 'takeaway') {
-                LocationModel.setAddress(selectedAddress);
-                LocationModel.setOrderOption({ type: 'takeaway', price: 0 });
+            // Alert to display the user's login status
+            if (user) {
+                alert("User is logged in. Username: " + user.email);  // Display user email or other identifier
+                console.log("User is logged in, redirecting to confirmeOrder.html");
+                window.location.href = 'confirmeOrder.html';  // Corrected file name typo
             } else {
-                LocationModel.setAddress('');
-                LocationModel.setOrderOption({ type: 'orderhome', price: 60 });
-            }
-            console.log(`Address: ${selectedAddress}, Option: ${checkedOption}`);
-            
-            // Redirect based on valid options
-            if (checkedOption === 'takeaway' || checkedOption === 'orderhome') {
-                window.location.href = 'confirmeOrder.html'; // Updated redirection to forcedLogin.html
-            } else {
-                console.log("Unexpected option selected.");
+                alert("No user is logged in.");
+                console.log("No user is logged in, redirecting to account.html");
+                window.location.href = 'forcedLogin.html';  // Redirects users not logged in.
             }
         });
 
@@ -63,9 +59,10 @@ const StoreLocationController = {
             addressList.disabled = true;
         }
     }
-};
+}
 
-// Initialize the controller
-document.addEventListener('DOMContentLoaded', function() {
-    StoreLocationController.init();
+// Create an instance of the StoreLocationController when the DOM is fully loaded
+document.addEventListener('DOMContentLoaded', () => {
+    new StoreLocationController();
 });
+
