@@ -36,22 +36,22 @@ const ShoppingCartController = {
         ShoppingCartView.renderPizza(pizzas);
         ShoppingCartView.renderSauceAndDrinks(saucesAndDrinks);
 
-        // Fetch order option from the model
-        const orderOption = ShoppingCartModel.getDataOrderOption() || ""; // Ensure it's always a value
-        console.log("Order option from controller:", orderOption); // Check the value of orderOption
+        // Hent orderOption
+        const orderOption = JSON.parse(ShoppingCartModel.getDataOrderOption()) || { type: '', price: 0 };
+        console.log("Order option from controller:", orderOption); // Sjekk verdien av orderOption
 
-        // Fetch address from the model
-        const address = ShoppingCartModel.getAddress() || ""; // Ensure it's always a value
-        console.log("Address from controller:", address); // Check the value of address
-        
-        // Build delivery address object
-        const deliveryAddress = { address: address, location: orderOption };
-        console.log("Delivery address from controller:", deliveryAddress); // Check the value of deliveryAddress
+        // Hent adressen
+        const address = ShoppingCartModel.getAddress() || ""; // Sørg for at det alltid er en verdi
+        console.log("Address from controller:", address); // Sjekk verdien av address
+
+        // Bygg opp leveringsadressen som et objekt
+        const deliveryAddress = { address: address, location: orderOption.type };
+        console.log("Delivery address from controller:", deliveryAddress); // Sjekk verdien av deliveryAddress
 
         // Render delivery address in the view
         ShoppingCartView.renderDeliveryOption(deliveryAddress);
 
-        // Calculate total price of items
+        // Calculate total price including delivery cost
         const totalPrice = ShoppingCartModel.calculateTotalPrice(items);
         ShoppingCartView.renderTotalPrice(totalPrice);
         console.log("items ", items);
@@ -70,10 +70,20 @@ const ShoppingCartController = {
      * @param {number} totalPrice - The total price of the items.
      */
     handleConfirmOrderClick: function(items, deliveryAddress, totalPrice) {
+
+        // Get allergies
+        const allergies = ShoppingCartModel.getAllergies();
+        ShoppingCartView.renderAllergies(allergies);
+
+        document.querySelector('.confirm-order').addEventListener('click', this.handleConfirmOrderClick.bind(this, items, deliveryAddress, totalPrice, allergies));
+    },
+
+    handleConfirmOrderClick: function(items, deliveryAddress, totalPrice, allergies) {
         const orderData = {
             items,
             deliveryAddress,
             totalPrice,
+            allergies,  // Include allergies in the order data
             paymentMethod: 'Vipps',
             orderDate: new Date().toISOString()
         };
@@ -103,3 +113,5 @@ const ShoppingCartController = {
 document.addEventListener('DOMContentLoaded', () => {
     ShoppingCartController.init();
 });
+
+export { ShoppingCartController };

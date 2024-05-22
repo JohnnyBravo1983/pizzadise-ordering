@@ -115,24 +115,25 @@ const customizeController = {
     calculateTotalPrice: function() {
         const cartItems = customizeModel.pizzas.filter(item => item.category === 'pizza');
         let totalPrice = 0;
-
+    
         cartItems.forEach(item => {
             let adjustedPrice = item.basePrice;
+    
             if (item.size === 'small') {
                 adjustedPrice *= 1.0;
             } else if (item.size === 'medium') {
-                adjustedPrice *= 1.2;
+                adjustedPrice += 30; // Legg til 30 kr for medium størrelse
             } else if (item.size === 'large') {
-                adjustedPrice *= 1.5;
+                adjustedPrice += 60; // Legg til 30 kr for medium + 30 kr for stor størrelse
             }
-
+    
             item.extraToppings = item.extraToppings || [];
             item.extraToppings.forEach(topping => {
                 adjustedPrice += 20;
             });
-
+    
             totalPrice += adjustedPrice;
-
+    
             const pizzaIndex = customizeModel.pizzas.findIndex(pizza => pizza.id === item.id);
             if (pizzaIndex !== -1) {
                 customizeModel.updatePizzaPrice(pizzaIndex, adjustedPrice);
@@ -140,9 +141,10 @@ const customizeController = {
                 console.error('Pizza not found in customizeModel');
             }    
         });
-
+    
         return totalPrice;
     },
+    
     updateView: function() {
         const totalPrice = this.calculateTotalPrice();
         let totalPriceParagraph = document.querySelector('#totalPrice');

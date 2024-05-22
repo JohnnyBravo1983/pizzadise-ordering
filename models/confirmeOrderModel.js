@@ -38,9 +38,19 @@ const ShoppingCartModel = {
      * @returns {number} The total price.
      */
     calculateTotalPrice: function(items) {
-        return items.reduce((total, item) => total + item.price, 0);
+        const deliveryOption = JSON.parse(localStorage.getItem('orderOption')) || { price: 0 };
+        const deliveryPrice = deliveryOption.price || 0;
+
+        const totalPrice = items.reduce((total, item) => total + item.price, 0);
+
+        return totalPrice + deliveryPrice;
     },
+
   
+    getAllergies: function() {
+        return localStorage.getItem('allergies') || '';
+    },
+
     /**
      * Clears the shopping cart, order option, and address data from local storage.
      */
@@ -50,7 +60,6 @@ const ShoppingCartModel = {
         localStorage.removeItem('address');
         localStorage.removeItem('allergies');
     }
-  };
-  
-  export { ShoppingCartModel };
-  
+};
+
+export { ShoppingCartModel };

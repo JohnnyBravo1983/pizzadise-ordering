@@ -6,7 +6,6 @@
  * @module ShoppingCartView
  */
 
-
 const ShoppingCartView = {
     /**
      * Renders pizza items in the shopping cart view.
@@ -67,10 +66,7 @@ const ShoppingCartView = {
             console.error("Could not find tbody element for sauce and drinks.");
             return;
         }
-        // Clear existing sauce and drink items
-        sauceAndDrinksTableBody.innerHTML = '';
-        
-        // Iterate over each sauce and drink item and add a new row to the table
+        sauceAndDrinksTableBody.innerHTML = '<th scope="col" id="accessoriesCol">Accessories</th>';
         sauceAndDrinkItems.forEach(item => {
             sauceAndDrinksTableBody.innerHTML += `
                 <tr>
@@ -139,8 +135,21 @@ const ShoppingCartView = {
         const deliveryAddressString = (deliveryAddress.address || '').replace(/"/g, '');
         const deliveryLocationString = (deliveryAddress.location || '').replace(/"/g, '');
 
+
         // Set the delivery option text
+        const deliveryCostString = deliveryLocationString === 'orderhome' ? '60 NOK' : '0 NOK';
+
         deliveryOptionElement.innerText = deliveryAddressString + (deliveryLocationString ? `, ${deliveryLocationString}` : '');
+        deliveryOptionElement.innerText += `\nDelivery cost: ${deliveryCostString}`;
+    },
+
+    renderAllergies: function(allergies) {
+        const allergiesElement = document.querySelector('.allergies');
+        if (allergiesElement) {
+            allergiesElement.innerText = allergies;
+        } else {
+            console.error("Allergies element not found.");
+        }
     },
 
     /**
@@ -154,7 +163,6 @@ const ShoppingCartView = {
         const totalPrice = this.calculateTotalPrice(pizzaItems, sauceAndDrinkItems);
         this.renderTotalPrice(totalPrice);
     },
-
 };
 
 export { ShoppingCartView };

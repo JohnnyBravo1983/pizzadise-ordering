@@ -23,8 +23,13 @@ const StoreLocationController = {
             const selectedAddress = addressList.value;
 
             // Save selected address and order option in local storage
-            LocationModel.setAddress(selectedAddress);
-            LocationModel.setOrderOption(checkedOption);
+            if (checkedOption === 'takeaway') {
+                LocationModel.setAddress(selectedAddress);
+                LocationModel.setOrderOption({ type: 'takeaway', price: 0 });
+            } else {
+                LocationModel.setAddress('');
+                LocationModel.setOrderOption({ type: 'orderhome', price: 60 });
+            }
             console.log(`Address: ${selectedAddress}, Option: ${checkedOption}`);
             
             // Redirect based on valid options
@@ -35,9 +40,14 @@ const StoreLocationController = {
             }
         });
 
-        // Update Next button enabled state based on selection
         radioButtons.forEach(function(radioButton) {
             radioButton.addEventListener('change', function() {
+                if (this.value === 'orderhome') {
+                    addressList.value = ''; // Clear address when 'orderhome' is selected
+                    addressList.disabled = true; // Disable address dropdown
+                } else {
+                    addressList.disabled = false; // Enable address dropdown
+                }
                 if (this.checked) {
                     nextButton.classList.remove('disabled');
                 } else {
@@ -45,6 +55,13 @@ const StoreLocationController = {
                 }
             });
         });
+
+        // Check initial state on load
+        const initialCheckedRadioButton = document.querySelector('input[name="orderType"]:checked');
+        if (initialCheckedRadioButton && initialCheckedRadioButton.value === 'orderhome') {
+            addressList.value = '';
+            addressList.disabled = true;
+        }
     }
 };
 
