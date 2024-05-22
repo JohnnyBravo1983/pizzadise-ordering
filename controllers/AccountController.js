@@ -194,7 +194,7 @@ async saveUpdatedUserInfo() {
             .catch((error) => {
                 console.error("Error adding user: ", error);
                 if (error.code === 'auth/email-already-in-use') {
-                    alert('If you have deleted your account before using this email, it might take some time to register again. Please try again later.');
+                    alert('This email is already in use. If you recently deleted an account with this email, please wait a while before trying again.');
                 } else {
                     alert('Error signing up.');
                 }
