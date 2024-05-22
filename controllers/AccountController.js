@@ -107,36 +107,44 @@ class AccountController {
         });
     }
 
-    async saveUpdatedUserInfo() {
-        const email = localStorage.getItem('loggedInUserEmail');
-        const userDataRef = ref(database, 'users/' + email.replace(/\./g, ','));
-    
-        try {
-            const snapshot = await get(userDataRef);
-            if (snapshot.exists()) {
-                const userData = snapshot.val();
-                const updatedData = {
-                    firstName: document.getElementById('first-name-account').value || userData.firstName,
-                    lastName: document.getElementById('last-name-account').value || userData.lastName,
-                    userName: document.getElementById('username-account').value || userData.userName,
-                    city: document.getElementById('city-account').value || userData.city,
-                    streetAddress: document.getElementById('street-address-account').value || userData.streetAddress,
-                    phoneNumber: document.getElementById('phone-number-account').value || userData.phoneNumber,
-                    email: document.getElementById('email-account').value || userData.email,
-                    orders: userData.orders // Beholder ordredataene uendret
-                };
-    
-                await set(userDataRef, updatedData);
-                alert('Information updated successfully');
-                document.getElementById('edit-btn').style.display = 'block';
-                document.getElementById('save-btn').style.display = 'none';
-                this.disableEditMode();
-            }
-        } catch (error) {
-            console.error('Error updating user data: ', error);
-            alert('Error updating account information');
+async saveUpdatedUserInfo() {
+    const email = localStorage.getItem('loggedInUserEmail');
+    const userDataRef = ref(database, 'users/' + email.replace(/\./g, ','));
+
+    try {
+        const snapshot = await get(userDataRef);
+        if (snapshot.exists()) {
+            const userData = snapshot.val();
+            const updatedData = {
+                firstName: document.getElementById('first-name-account').value || userData.firstName,
+                lastName: document.getElementById('last-name-account').value || userData.lastName,
+                userName: document.getElementById('username-account').value || userData.userName,
+                city: document.getElementById('city-account').value || userData.city,
+                streetAddress: document.getElementById('street-address-account').value || userData.streetAddress,
+                phoneNumber: document.getElementById('phone-number-account').value || userData.phoneNumber,
+                email: document.getElementById('email-account').value || userData.email,
+                orders: userData.orders // Beholder ordredataene uendret
+            };
+
+            // Remove any undefined values from updatedData
+            Object.keys(updatedData).forEach(key => {
+                if (updatedData[key] === undefined) {
+                    delete updatedData[key];
+                }
+            });
+
+            await set(userDataRef, updatedData);
+            alert('Information updated successfully');
+            document.getElementById('edit-btn').style.display = 'block';
+            document.getElementById('save-btn').style.display = 'none';
+            this.disableEditMode();
         }
+    } catch (error) {
+        console.error('Error updating user data: ', error);
+        alert('Error updating account information');
     }
+}
+
     
 
     validateSignUp() {
