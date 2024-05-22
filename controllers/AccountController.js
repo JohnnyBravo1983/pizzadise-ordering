@@ -78,6 +78,8 @@ class AccountController {
                 document.getElementById('city-account').value = userData.city;
                 document.getElementById('street-address-account').value = userData.streetAddress;
                 document.getElementById('phone-number-account').value = userData.phoneNumber;
+
+
             }
         } catch (error) {
             console.error('Error fetching user data: ', error); 
@@ -85,7 +87,7 @@ class AccountController {
     }
 
     enableEditMode() {
-        const fields = ['first-name-account', 'last-name-account', 'email-account', 'city-account', 'street-address-account', 'phone-number-account'];
+        const fields = ['first-name-account', 'last-name-account', 'city-account', 'street-address-account', 'phone-number-account'];
         fields.forEach(field => {
             const fieldElement = document.getElementById(field);
             fieldElement.readOnly = false;
