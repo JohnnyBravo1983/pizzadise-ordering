@@ -89,9 +89,9 @@ Date: 2024-05-19
         width: 95%;
     }
 }
-@media screen and (min-width: 769px) and (max-width: 1024px) {
+@media screen and (min-width: 769px) and (max-width: 1324px) {
     .flex-container {
-        flex-direction: column; /* Change flex direction to column for smaller screens */
+        flex-direction: column-reverse; /* Change flex direction to column for smaller screens */
         
     }
     .pizza-container {
@@ -103,7 +103,7 @@ Date: 2024-05-19
     }
 
 }
-@media screen and (min-width: 1025px) {
+@media screen and (min-width: 1325px) {
     .pizza-container {
         grid-template-columns: repeat(3, 1fr); /* Four columns layout for large screens */
     }

@@ -35,7 +35,13 @@ let ShoppingCartViewAccesories = {
             
             // Display item name
             const itemInfo = document.createElement('span');
-            itemInfo.textContent = `${item.name}`;
+            if (item.type === 'american' || item.type === 'italian' || item.type === 'chicago' || item.type === 'gluten-free' || item.type === 'lactose-free') {
+                itemInfo.textContent = `${item.name} | ${item.type}`;
+            } else if (item.type === 'drink' || item.type === 'sauce') {
+                itemInfo.textContent = `${item.name}`;
+            } else {
+                itemInfo.textContent = item.name;
+            }
             cartItem.appendChild(itemInfo);
 
             // Add item price to the total price

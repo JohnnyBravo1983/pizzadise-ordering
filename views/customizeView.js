@@ -120,7 +120,7 @@ function updateFromLocalStorage() {
 
                 // Create a paragraph element for the pizza's name and set the content to the pizza's name
                 const pizzaContent = document.createElement('p');
-                pizzaContent.textContent = `${item.name}`;
+                pizzaContent.textContent = `${item.name} | ${item.type}`;
                 pizzaDiv.appendChild(pizzaContent);
 
                 // Create a paragraph element for the pizza's size and set the content to the size
