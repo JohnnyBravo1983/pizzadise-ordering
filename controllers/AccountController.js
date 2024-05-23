@@ -173,21 +173,21 @@ async saveUpdatedUserInfo() {
         let validationMessage = '';
 
         if (!firstName) {
-            validationMessage += 'Please enter your first name.';
+            validationMessage += 'Please enter your first name.\n';
         }
 
         if (!lastName) {
-            validationMessage += 'Please enter your last name.';
+            validationMessage += 'Please enter your last name.\n';
         }
 
         if (!username) {
-            validationMessage += 'Please enter a username.';
+            validationMessage += 'Please enter a username.\n';
         }
 
         if (!email) {
-            validationMessage += 'Please enter your email address.';
+            validationMessage += 'Please enter your email address.\n';
         } else if (!/^\S+@\S+\.\S+$/.test(email)) {
-            validationMessage += 'Please enter a valid email address. It must contain a @ symbol.';
+            validationMessage += 'Please enter a valid email address. It must contain text before and after the "@" symbol, and a domain part after a period (e.g., example@domain.com).\n';
         }
 
         if (!password) {
