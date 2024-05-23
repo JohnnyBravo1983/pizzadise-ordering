@@ -1,7 +1,17 @@
 import { historyModel } from '../models/historyModel.js';
 import { historyView } from '../views/historyView.js';
 
+/**
+ * Controller for the purchase history feature.
+ * Manages interactions between the model and view.
+ */
 class historyController {
+    /**
+     * Constructor for the historyController.
+     * Initializes the model, view, and binds event listeners.
+     * @param {historyModel} model - The model for purchase history data.
+     * @param {historyView} view - The view for displaying purchase history.
+     */
     constructor(model, view) {
         this.model = model;
         this.view = view;
@@ -21,15 +31,29 @@ class historyController {
         }
     }
 
+    /**
+     * Retrieves the email of the currently logged-in user from local storage.
+     * @returns {string} - The email of the logged-in user.
+     */
     getLoggedInUserEmail() {
         return localStorage.getItem('loggedInUserEmail');
     }
 
+    /**
+     * Handles the sort change event by sorting the purchases and re-rendering the view.
+     * @param {string} sortBy - The sorting criteria (e.g., 'date-asc', 'price-desc').
+     */
     handleSortChange(sortBy) {
         const sortedPurchases = this.sortPurchases(this.purchases, sortBy);
         this.view.renderPurchases(sortedPurchases);
     }
 
+    /**
+     * Sorts the purchases based on the given criteria.
+     * @param {Object} purchases - The purchases to be sorted.
+     * @param {string} sortBy - The sorting criteria (e.g., 'date-asc', 'price-desc').
+     * @returns {Object} - The sorted purchases.
+     */
     sortPurchases(purchases, sortBy) {
         const sortedArray = Object.keys(purchases).map(key => purchases[key]);
         switch (sortBy) {

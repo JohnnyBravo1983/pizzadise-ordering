@@ -1,10 +1,17 @@
-// historyView.js
+/**
+ * Represents a view for displaying purchase history.
+ */
 export class historyView {
     constructor() {
         this.purchaseListContainer = document.querySelector('.purchase-history-list');
         this.sortDropdown = document.getElementById('sortby');
     }
 
+    /**
+     * Formats a date string into a 'YYYY-MM-DD' format.
+     * @param {string} dateString - The date string to format.
+     * @returns {string} The formatted date string.
+     */
     formatDate(dateString) {
         const date = new Date(dateString);
         if (isNaN(date)) {
@@ -16,6 +23,10 @@ export class historyView {
         return `${year}-${month}-${day}`;
     }
 
+    /**
+     * Renders purchase history in the view.
+     * @param {Object[]} purchases - An array of purchase objects.
+     */
     renderPurchases(purchases) {
         this.purchaseListContainer.innerHTML = '';
         Object.keys(purchases).forEach(key => {
@@ -78,6 +89,10 @@ export class historyView {
         });
     }
 
+    /**
+     * Adds selected items to the shopping cart.
+     * @param {Object[]} items - An array of item objects.
+     */
     addToCart(items) {
         let shoppingCart = JSON.parse(localStorage.getItem('shoppingCart')) || [];
         items = items.map(item => {
@@ -96,6 +111,10 @@ export class historyView {
         alert('Items added to cart');
     }
 
+    /**
+     * Binds a change event listener to the sort dropdown.
+     * @param {Function} handler - The function to call when the sort dropdown value changes.
+     */
     bindSortChange(handler) {
         this.sortDropdown.addEventListener('change', (event) => {
             const sortBy = event.target.value;

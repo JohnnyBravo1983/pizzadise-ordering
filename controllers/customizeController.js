@@ -1,12 +1,32 @@
 import { customizeModel } from '../models/customizeModel.js';
 
+/**
+ * CustomizeController is a module that handles pizza customization operations.
+ * It interacts with the customizeModel and updates the view accordingly.
+ * @module customizeController
+ */
 const customizeController = {
+    
+    /**
+     * Returns the list of pizzas in the cart.
+     * @returns {Array} The list of pizzas in the cart.
+     */
     getCartItems: function() {
         return customizeModel.pizzas;
     },
+
+    /**
+     * Sets the index of the selected pizza.
+     * @param {number} index - The index of the selected pizza.
+     */
     setSelectedPizzaIndex: function(index) {
         selectedPizzaIndex = index;
     },
+
+    /**
+     * Generates unique IDs for each pizza in the cart.
+     * @param {Array} cartItems - The list of pizzas in the cart.
+     */
     generatePizzaIds: function(cartItems) {
         cartItems.forEach((item, index) => {
             if (item.category === 'pizza') {
@@ -17,6 +37,12 @@ const customizeController = {
             }
         });
     },
+
+    /**
+     * Handles the size selection event for a pizza.
+     * Updates the pizza's size in the cart and view.
+     * @param {Event} event - The event object.
+     */
     handleSizeSelection: function(event) {
         const selectedSize = event.target.value;
         const selectedPizzaIndex = Array.from(document.querySelectorAll('input[name="edit-pizza"]')).findIndex(input => input.checked);
@@ -39,6 +65,13 @@ const customizeController = {
         }
         customizeController.updateView();
     },
+
+    /**
+     * Handles the click event on the 'Add Topping' button.
+     * Adds the selected topping to the pizza's extra toppings list.
+     * Updates the view with the new topping and saves the changes to the model.
+     * @param {Event} event - The event object.
+     */
     handleAddButtonClick: function(event) {
         const selectedPizzaRadio = document.querySelector('input[name="edit-pizza"]:checked');
         if (selectedPizzaRadio) {
@@ -75,6 +108,12 @@ const customizeController = {
         }
         customizeController.updateView();
     },
+
+    /**
+     * Handles the reset button click event.
+     * Resets all pizza sizes, extra toppings, and allergies input.
+     * Updates the view with the reset values and saves the changes to the model.
+     */
     handleReset: function() {
         const sizeInputs = document.querySelectorAll('input[type="radio"][name="size"]');
         sizeInputs.forEach(input => {
@@ -106,12 +145,27 @@ const customizeController = {
         });
         customizeController.updateView();
     },
+
+    /**
+     * Saves the allergies input to the model.
+     * @param {string} allergies - The allergies input value.
+     */
     saveAllergies: function(allergies) {
         customizeModel.saveAllergies(allergies);
     },
+    
+    /**
+     * Loads the allergies from the model.
+     * @returns {string} The allergies value.
+     */
     loadAllergies: function() {
         return customizeModel.loadAllergies();
     },
+    
+    /**
+     * Calculates the total price for all pizzas in the cart.
+     * @returns {number} The total price for all pizzas.
+     */
     calculateTotalPrice: function() {
         const cartItems = customizeModel.pizzas.filter(item => item.category === 'pizza');
         let totalPrice = 0;
@@ -145,6 +199,9 @@ const customizeController = {
         return totalPrice;
     },
     
+    /**
+     * Updates the view with the total price for all pizzas.
+     */
     updateView: function() {
         const totalPrice = this.calculateTotalPrice();
         let totalPriceParagraph = document.querySelector('#totalPrice');
@@ -155,6 +212,12 @@ const customizeController = {
         }
         totalPriceParagraph.textContent = `Total Price for all pizzas: ${totalPrice} NOK`;
     },
+
+    /**
+     * Validates that all pizza sizes are selected before proceeding to the next step.
+     * Displays an alert if any pizza size is not selected.
+     * @param {Event} event - The event object.
+     */
     validatePizzaSizesBeforeNext: function(event) {
         console.log("Validating pizza sizes...");
 

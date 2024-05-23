@@ -1,11 +1,27 @@
 import { database } from '../controllers/firebaseConfig.js';
 import { ref, onValue } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js';
 
+/**
+ * A class representing the history model.
+ * This class is responsible for fetching user's purchase history from either dummy data or Firebase.
+ */
 export class historyModel {
+    /**
+     * Creates an instance of historyModel.
+     * @param {boolean} useDummyData - A flag indicating whether to use dummy data or Firebase.
+     */
     constructor() {
         this.useDummyData = false;
     }
 
+    /**
+     * Fetches the user's purchase history.
+     * If useDummyData is true, it returns dummy data.
+     * If useDummyData is false, it fetches data from Firebase.
+     * @param {string} userEmail - The email of the user.
+     * @param {Function} callback - A callback function to handle the fetched data.
+     * @returns {void}
+     */
     getPurchases(userEmail, callback) {
         if (this.useDummyData) {
             const dummyData = {

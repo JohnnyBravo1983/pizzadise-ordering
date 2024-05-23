@@ -7,8 +7,14 @@
 
 import { getAuth, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
 
-
+/**
+ * StoreLocationController is a class that manages the store location and user authentication.
+ * It handles the Next button click event, radio button change events, and initial state check.
+ */
 class StoreLocationController {
+    /**
+     * Constructor initializes Firebase Auth and calls the init method.
+     */
     constructor() {
         this.auth = getAuth(); // Initialize Firebase Auth
         this.init();
@@ -35,7 +41,8 @@ class StoreLocationController {
                 window.location.href = 'forcedLogin.html';  // Redirects users not logged in.
             }
         });
-
+        
+        // Add event listeners to radio buttons
         radioButtons.forEach(function(radioButton) {
             radioButton.addEventListener('change', function() {
                 if (this.value === 'orderhome') {

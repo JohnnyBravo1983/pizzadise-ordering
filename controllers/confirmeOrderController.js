@@ -3,7 +3,6 @@
  * Date: 2024-05-19
  */
 
-
 import { ShoppingCartModel } from '../models/confirmeOrderModel.js';
 import { ShoppingCartView } from '../views/confirmeOrderView.js';
 import { database } from '../controllers/firebaseConfig.js';
