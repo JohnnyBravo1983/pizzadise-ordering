@@ -83,7 +83,7 @@ class AccountController {
     
     async displayUserInfo(email) {
         try {
-            const snapshot = await get(ref(database, 'users/' + email.replace(/\./g, ',')));
+            const snapshot = await get(ref(this.database, 'users/' + email.replace(/\./g, ',')));
             if (snapshot.exists()) {
                 const userData = snapshot.val();
                 document.getElementById('first-name-account').value = userData.firstName;
@@ -123,7 +123,7 @@ class AccountController {
 
 async saveUpdatedUserInfo() {
     const email = localStorage.getItem('loggedInUserEmail');
-    const userDataRef = ref(database, 'users/' + email.replace(/\./g, ','));
+    const userDataRef = ref(this.database, 'users/' + email.replace(/\./g, ','));
 
     try {
         const snapshot = await get(userDataRef);
@@ -218,7 +218,7 @@ async saveUpdatedUserInfo() {
         const email = document.getElementById('email-login').value;
         const password = document.getElementById('password-login').value;
     
-        signInWithEmailAndPassword(auth, email, password)
+        signInWithEmailAndPassword(this.auth, email, password)
             .then((userCredential) => {
                 const user = userCredential.user;
                 localStorage.setItem('loggedInUserEmail', email);
@@ -239,7 +239,7 @@ async saveUpdatedUserInfo() {
 
     logoutUser() {
         try {
-            signOut(auth).then(() => {
+            signOut(this.auth).then(() => {
                 localStorage.removeItem('loggedInUserEmail');
                 alert('Logged out successfully');
                 window.location.href = '../index.html';
@@ -262,11 +262,11 @@ async saveUpdatedUserInfo() {
 
     async deleteAccount() {
         const email = localStorage.getItem('loggedInUserEmail');
-        const user = auth.currentUser;
+        const user = this.auth.currentUser;
     
         try {
             // Remove user data from the database
-            await remove(ref(database, 'users/' + email.replace(/\./g, ',')));
+            await remove(ref(this.database, 'users/' + email.replace(/\./g, ',')));
     
             // Delete user authentication
             if (user) {
