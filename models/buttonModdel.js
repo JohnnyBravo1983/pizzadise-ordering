@@ -1,4 +1,6 @@
 /**
+ * @author Johnny Strømø
+ * @date 23-05-2024
  * Model object containing functions to handle page navigation.
  * @namespace Model
  */

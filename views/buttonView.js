@@ -1,4 +1,6 @@
 /**
+ * @author Johnny Strømø
+ * @date 23-05-2024
  * View module for handling UI interactions.
  * @module View
  */

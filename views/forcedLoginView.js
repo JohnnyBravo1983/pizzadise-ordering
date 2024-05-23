@@ -1,5 +1,5 @@
 /*
- * @author Johnny Strømø,  Lena Andersen
+ * @author Johnny Strømø Lena Andersen
  * @date 23-05-2024
  */
 
