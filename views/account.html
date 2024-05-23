@@ -27,11 +27,9 @@
             </ul>
         </nav>
     </header>
-
-    <div class="button-container">
+    <div class="button-container" id="button-container">
         <button class="signUp" id="sign-up-btn">Sign Up</button>
         <button class="logIn" id="log-in-btn">Log In</button>
-        <button class="logOut" id="log-out-btn">Log Out</button>
     </div>
 
     <div class="inputs" id="signup-fields" style="display:none;">
@@ -59,28 +57,44 @@
         <input type="email" id="email-login" name="email">
         <label for="password-login">Password:</label>
         <input type="password" id="password-login" name="password">
-        <label for="is-admin">Admin Login:</label>
-        <input type="checkbox" id="is-admin" name="is-admin">
         <button type="button" class="confirm-btn" id="login-confirm-btn">Confirm</button>
     </div>
-
-    <h1 class="couponH">My Coupon Progression</h1>
-    <div class="couponBox">
-        <p>Total points earned: <span id="totalPoints">0</span></p>
-        <div class="progressBar">
-            <div class="progress"></div>
-            <div class="marker" style="left: 20%;"></div>
-            <div class="marker" style="left: 50%;"></div>
-            <div class="marker" style="left: 80%;"></div>
-        </div>
+    <div class="account-info" id="account-info" style="display:none;">
+        <h2><b>Account Information</b></h2>
+        <label for="first-name-account">First Name:</label>
+        <input type="text" id="first-name-account" name="first-name-account">
+        <br> </br>
+        <label for="last-name-account">Last Name:</label>
+        <input type="text" id="last-name-account" name="last-name-account">
+        <br> </br>
+        <label for="username-account">Username:</label>
+        <input type="text" id="username-account" readonly>
+        <br> </br>
+        <label for="email-account">Email:</label>
+        <input type="email" id="email-account" name="email-account">
+        <br> </br>
+        <label for="city-account">City:</label>
+        <input type="text" id="city-account" name="city-account">
+        <br> </br>
+        <label for="street-address-account">Street Address:</label>
+        <input type="text" id="street-address-account" name="street-address-account">
+        <br> </br>
+        <label for="phone-number-account">Phone Number:</label>
+        <input type="tel" id="phone-number-account" name="phone-number-account">
+        <br> </br>
+        <button type="button" class="edit-btn" id="edit-btn">Edit</button>
+        <button type="button" class="save-btn" id="save-btn" style="display:none;">Save</button>
+        <button type="button" class="logout-btn" id="logout-btn">Logout</button>
+        <button type="button" class="delete-btn" id="delete-btn">Delete Account</button>
     </div>
-
-    <!-- Import necessary scripts -->
-    <script type="module" src="../configs/firebaseConfig.js"></script>
+    
     <script type="module" src="../models/userModel.js"></script>
     <script type="module" src="../views/accountView.js"></script>
     <script type="module" src="../controllers/AccountController.js"></script>
 
+    <script src="../controllers/hamburgerMenuController.js"></script>
+
+    <script type="module" src="../configs/firebaseConfig.js"></script>
     <div class="footer">
         <a href="accesories.html" class="next">Next</a>
         <a href="selectPizza.html" class="back">Back</a>

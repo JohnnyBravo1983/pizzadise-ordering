@@ -1,27 +1,38 @@
-// accountModel.js
-
 import { database } from '../configs/firebaseConfig.js';
-import { ref, push, set } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js';
+import { ref, set, get } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js';
 
-class accountModel {
+class UserModel {
     constructor() {}
 
-    // Sends validated user data to Firebase and handles the response
-    signUp(userData) {
-        const newUserRef = push(ref(database, 'users'));
-        return set(newUserRef, userData);
+    createUserWithEmail(userData) {
+        return createUserWithEmailAndPassword(this.auth, userData.email, userData.password)
+            .then((userCredential) => {
+                const sanitizedEmail = userData.email.replace(/\./g, ',');
+                const newUserRef = ref(database, 'users/' + sanitizedEmail);
+                return set(newUserRef, {
+                    firstName: userData.firstName,
+                    lastName: userData.lastName,
+                    userName: userData.userName,
+                    city: userData.city,
+                    streetAddress: userData.streetAddress,
+                    phoneNumber: userData.phoneNumber,
+                    email: userData.email
+                });
+            });
     }
 
-    // Validate user login credentials (not implemented in this example)
-    validateLogin(username, password) {
-        // Placeholder for login validation logic
-        return true; // For demonstration purposes
-    }
-
-    // Validate password
-    validatePassword(password) {
-        return password.length >= 8;
+    async getUserData(email) {
+        try {
+            const snapshot = await get(ref(database, 'users/' + email.replace(/\./g, ',')));
+            if (snapshot.exists()) {
+                return snapshot.val();
+            } else {
+                throw new Error('No user data found');
+            }
+        } catch (error) {
+            throw new Error('Error fetching user data: ' + error.message);
+        }
     }
 }
 
-export default accountModel;
+export const userModel = new UserModel();

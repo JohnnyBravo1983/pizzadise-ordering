@@ -4,14 +4,16 @@
 
 import { userModel } from '../models/userModel.js';
 import { accountView } from '../views/accountView.js';
-import { getAuth, signInWithEmailAndPassword, signOut } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
-import { getDatabase, ref, get } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js';
+import { getAuth, signInWithEmailAndPassword, signOut, deleteUser } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
+import { getDatabase, ref, set, remove, get } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js';
 
 class AccountController {
     constructor() {
         this.auth = getAuth(); // Initialize Firebase Auth
         this.database = getDatabase(); // Initialize Firebase Database
         this.initEventListeners(); // Set up event listeners
+        this.checkLoggedInUser();
+        this.disableEditMode(); // Call disableEditMode initially to lock the fields
     }
 
     /**
@@ -29,18 +31,15 @@ class AccountController {
     setupEventListeners() {
         const signUpButton = document.getElementById('sign-up-btn');
         const logInButton = document.getElementById('log-in-btn');
-        const orderWithoutUserButton = document.getElementById('OrderWithoutUser');
         const signUpFields = document.getElementById('signup-fields');
         const logInFields = document.getElementById('login-fields');
         const buttons = document.querySelectorAll('.button-container button');
         const signUpConfirmButton = document.getElementById('signup-confirm-btn');
         const loginConfirmButton = document.getElementById('login-confirm-btn');
-        const logoutButton = document.getElementById('log-out-btn'); // Get the logout button
-
-        // Setup event listener for logout
-        logoutButton.addEventListener('click', () => {
-            this.logOutUser();
-        });
+        const editButton = document.getElementById('edit-btn');
+        const saveButton = document.getElementById('save-btn');
+        const logoutButton = document.getElementById('logout-btn');
+        const deleteButton = document.getElementById('delete-btn');
 
         signUpButton.addEventListener('click', () => {
             accountView.toggleFormDisplay(signUpFields, logInFields, buttons, signUpButton);
@@ -60,8 +59,20 @@ class AccountController {
             this.logInUser();
         });
 
-        orderWithoutUserButton.addEventListener('click', () => {
-            window.location.href = 'selectPizza.html';
+        editButton.addEventListener('click', () => {
+            this.enableEditMode();
+        });
+
+        saveButton.addEventListener('click', () => {
+            this.saveUpdatedUserInfo();
+        });
+
+        logoutButton.addEventListener('click', () => {
+            this.logoutUser();
+        });
+
+        deleteButton.addEventListener('click', () => {
+            this.confirmDeleteAccount();
         });
     }
 
@@ -69,6 +80,87 @@ class AccountController {
      * Validates the sign-up form fields.
      * @returns {boolean} - Returns true if the form is valid, false otherwise.
      */
+    
+    async displayUserInfo(email) {
+        try {
+            const snapshot = await get(ref(database, 'users/' + email.replace(/\./g, ',')));
+            if (snapshot.exists()) {
+                const userData = snapshot.val();
+                document.getElementById('first-name-account').value = userData.firstName;
+                document.getElementById('last-name-account').value = userData.lastName;
+                document.getElementById('username-account').value = userData.userName; // Display username
+                document.getElementById('email-account').value = userData.email;
+                document.getElementById('city-account').value = userData.city;
+                document.getElementById('street-address-account').value = userData.streetAddress;
+                document.getElementById('phone-number-account').value = userData.phoneNumber;
+
+
+            }
+        } catch (error) {
+            console.error('Error fetching user data: ', error); 
+        }
+    }
+
+    enableEditMode() {
+        const fields = ['first-name-account', 'last-name-account', 'username-account', 'city-account', 'street-address-account', 'phone-number-account'];
+        fields.forEach(field => {
+            const fieldElement = document.getElementById(field);
+            fieldElement.readOnly = false;
+            fieldElement.style.border = '1px solid #ccc';
+        });
+        document.getElementById('edit-btn').style.display = 'none';
+        document.getElementById('save-btn').style.display = 'block';
+    }
+
+    disableEditMode() {
+        const fields = ['first-name-account', 'last-name-account', 'username-account', 'email-account', 'city-account', 'street-address-account', 'phone-number-account'];
+        fields.forEach(field => {
+            const fieldElement = document.getElementById(field);
+            fieldElement.readOnly = true;
+            fieldElement.style.border = 'none';
+        });
+    }
+
+async saveUpdatedUserInfo() {
+    const email = localStorage.getItem('loggedInUserEmail');
+    const userDataRef = ref(database, 'users/' + email.replace(/\./g, ','));
+
+    try {
+        const snapshot = await get(userDataRef);
+        if (snapshot.exists()) {
+            const userData = snapshot.val();
+            const updatedData = {
+                firstName: document.getElementById('first-name-account').value || userData.firstName,
+                lastName: document.getElementById('last-name-account').value || userData.lastName,
+                userName: document.getElementById('username-account').value || userData.userName,
+                city: document.getElementById('city-account').value || userData.city,
+                streetAddress: document.getElementById('street-address-account').value || userData.streetAddress,
+                phoneNumber: document.getElementById('phone-number-account').value || userData.phoneNumber,
+                email: document.getElementById('email-account').value || userData.email,
+                orders: userData.orders // Beholder ordredataene uendret
+            };
+
+            // Remove any undefined values from updatedData
+            Object.keys(updatedData).forEach(key => {
+                if (updatedData[key] === undefined) {
+                    delete updatedData[key];
+                }
+            });
+
+            await set(userDataRef, updatedData);
+            alert('Information updated successfully');
+            document.getElementById('edit-btn').style.display = 'block';
+            document.getElementById('save-btn').style.display = 'none';
+            this.disableEditMode();
+        }
+    } catch (error) {
+        console.error('Error updating user data: ', error);
+        alert('Error updating account information');
+    }
+}
+
+    
+
     validateSignUp() {
         const username = document.getElementById('user-name').value;
         const email = document.getElementById('email').value;
@@ -106,33 +198,38 @@ class AccountController {
             phoneNumber: document.getElementById('phone-number').value,
             email: document.getElementById('email').value
         };
-
+    
         userModel.createUserWithEmail(userData)
             .then(() => {
                 localStorage.setItem('loggedInUserEmail', userData.email);
                 alert('Signup Successful!');
-                window.location.href = 'confirmeOrder.html'; // Redirect to the correct page after signup
+                this.checkLoggedInUser();
+                // Oppdater siden for å vise konto-informasjon
+            window.location.reload();
+                
             })
             .catch((error) => {
                 console.error("Error adding user: ", error);
                 alert('Error signing up.');
             });
     }
-
-    /**
-     * Logs in the user using Firebase Authentication.
-     */
+    
     logInUser() {
         const email = document.getElementById('email-login').value;
         const password = document.getElementById('password-login').value;
-
-        signInWithEmailAndPassword(this.auth, email, password)
+    
+        signInWithEmailAndPassword(auth, email, password)
             .then((userCredential) => {
                 const user = userCredential.user;
-                localStorage.setItem('loggedInUserEmail', email);  // Store user email in local storage
-                console.log("User logged in");
-                alert("You are successfully logged in at Pizzadise.");  // Show success message
-                window.location.href = 'confirmeOrder.html'; // Redirect to the correct page after login
+                localStorage.setItem('loggedInUserEmail', email);
+    
+              
+                    console.log("User logged in");
+                    // Hide login fields
+                    document.getElementById('login-fields').style.display = 'none';
+                    // Display account information
+                    this.checkLoggedInUser();
+                
             })
             .catch((error) => {
                 console.error("Error logging in: ", error);
@@ -140,18 +237,72 @@ class AccountController {
             });
     }
 
-    /**
-     * Logs out the user using Firebase Authentication.
-     */
-    logOutUser() {
-        signOut(this.auth).then(() => {
-            console.log('User logged out successfully.');
-            alert('You are logged out.');  // Display a logout confirmation message
-            window.location.href = 'account.html'; // Redirect to account page after logout
-        }).catch((error) => {
-            console.error('Error logging out:', error);
-            alert('Error logging out. Please try again.');  // Notify the user of an error during the logout process
-        });
+    logoutUser() {
+        try {
+            signOut(auth).then(() => {
+                localStorage.removeItem('loggedInUserEmail');
+                alert('Logged out successfully');
+                window.location.href = '../index.html';
+            }).catch((error) => {
+                console.error('Error logging out: ', error);
+                alert('Error logging out');
+            });
+        } catch (error) {
+            console.error('Error logging out: ', error);
+            alert('Error logging out');
+        }
+    }
+    
+
+    confirmDeleteAccount() {
+        if (confirm('Are you sure you want to delete your account?')) {
+            this.deleteAccount();
+        }
+    }
+
+    async deleteAccount() {
+        const email = localStorage.getItem('loggedInUserEmail');
+        const user = auth.currentUser;
+    
+        try {
+            // Remove user data from the database
+            await remove(ref(database, 'users/' + email.replace(/\./g, ',')));
+    
+            // Delete user authentication
+            if (user) {
+                try {
+                    await deleteUser(user); // Dette er allerede riktig
+                } catch (error) {
+                    if (error.code === 'auth/requires-recent-login') {
+                        // Log out the user automatically and prompt for re-login
+                        this.logoutUser();
+                        return;
+                    }
+                    throw error;
+                }
+            }
+    
+            // Clear local storage
+            localStorage.removeItem('loggedInUserEmail');
+    
+            // Redirect to the login page
+            window.location.href = 'account.html';
+    
+            alert('Account deletion successful.');
+        } catch (error) {
+            console.error("Error deleting account: ", error);
+            alert('Error deleting account.');
+        }
+    }
+    
+
+    checkLoggedInUser() {
+        const email = localStorage.getItem('loggedInUserEmail');
+        if (email) {
+            this.displayUserInfo(email);
+            document.getElementById('button-container').style.display = 'none';
+            document.getElementById('account-info').style.display = 'block';
+        }
     }
 }
 
