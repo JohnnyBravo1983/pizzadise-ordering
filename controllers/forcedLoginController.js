@@ -1,6 +1,3 @@
-// Author: Johnny Strømø , Lena Andersen
-// Date: 22 May 2024
-
 import { userModel } from '../models/userModel.js';
 import { forcedLoginView } from '../views/forcedLoginView.js';
 import { getAuth, signInWithEmailAndPassword } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
@@ -15,18 +12,12 @@ class ForcedLoginController {
         this.initEventListeners();
     }
 
-    /**
-     * Initialize event listeners when the DOM content is loaded.
-     */
     initEventListeners() {
         document.addEventListener('DOMContentLoaded', () => {
             this.setupEventListeners();
         });
     }
 
-    /**
-     * Set up event listeners for the sign-up and log-in buttons.
-     */
     setupEventListeners() {
         const signUpButton = document.getElementById('sign-up-btn');
         const logInButton = document.getElementById('log-in-btn');
@@ -55,10 +46,6 @@ class ForcedLoginController {
         });
     }
 
-    /**
-     * Validate the sign-up form fields.
-     * @returns {boolean} - Returns true if validation passes, otherwise false.
-     */
     validateSignUp() {
         const username = document.getElementById('user-name').value;
         const email = document.getElementById('email').value;
@@ -82,9 +69,6 @@ class ForcedLoginController {
         return true;
     }
 
-    /**
-     * Send user data to Firebase after sign-up validation.
-     */
     sendDataToFirebase() {
         const userData = {
             firstName: document.getElementById('first-name').value,
@@ -101,6 +85,7 @@ class ForcedLoginController {
             .then(() => {
                 localStorage.setItem('loggedInUserEmail', userData.email);
                 alert('Signup Successful!');
+                window.location.href = 'confirmeOrder.html'; // Redirect to order confirmation page after signup
             })
             .catch((error) => {
                 console.error("Error adding user: ", error);
@@ -108,9 +93,6 @@ class ForcedLoginController {
             });
     }
 
-    /**
-     * Log in the user using Firebase authentication.
-     */
     logInUser() {
         const email = document.getElementById('email-login').value;
         const password = document.getElementById('password-login').value;

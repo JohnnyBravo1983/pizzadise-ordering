@@ -63,7 +63,7 @@ export class historyView {
                                 </li>
                             `).join('')}
                         </ul>
-                        <p>Allergies/Comments: ${purchase.allergies || 'None'}</p>
+                        <p>Allergies/Comments: ${this.formatAllergies(purchase.allergies)}</p>
                         <button class="add-to-cart-btn">Add to Cart</button>
                     </div>
                 </td>
@@ -91,10 +91,16 @@ export class historyView {
         });
     }
 
-    /**
-     * Adds selected items to the shopping cart.
-     * @param {Object[]} items - An array of item objects.
-     */
+    formatAllergies(allergies) {
+        if (!allergies) {
+            return 'None';
+        }
+        if (typeof allergies === 'object') {
+            return JSON.stringify(allergies);
+        }
+        return allergies;
+    }
+
     addToCart(items) {
         let shoppingCart = JSON.parse(localStorage.getItem('shoppingCart')) || [];
         items = items.map(item => {

@@ -6,7 +6,7 @@
 import { ShoppingCartModel } from '../models/confirmeOrderModel.js';
 import { ShoppingCartView } from '../views/confirmeOrderView.js';
 import { database } from '../controllers/firebaseConfig.js';
-import { ref, push } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js';
+import { ref, push, get } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js';
 
 /**
  * The ShoppingCartController object is responsible for managing the shopping cart functionality.
@@ -15,14 +15,13 @@ import { ref, push } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-d
  * @namespace ShoppingCartController
  */
 const ShoppingCartController = {
-
     /**
      * Initializes the shopping cart by fetching items, filtering them, rendering them in the view,
      * and setting up the confirm order click event listener.
      *
      * @memberof ShoppingCartController
      */
-    init: function() {
+    init: async function() {
         // Fetch items from the model
         const items = ShoppingCartModel.getData();
         console.log('Items: ' + JSON.stringify(items));
@@ -35,17 +34,49 @@ const ShoppingCartController = {
         ShoppingCartView.renderPizza(pizzas);
         ShoppingCartView.renderSauceAndDrinks(saucesAndDrinks);
 
-        // Hent orderOption
+        // Get orderOption
         const orderOption = JSON.parse(ShoppingCartModel.getDataOrderOption()) || { type: '', price: 0 };
-        console.log("Order option from controller:", orderOption); // Sjekk verdien av orderOption
+        console.log("Order option from controller:", orderOption); // Check the value of orderOption
 
-        // Hent adressen
-        const address = ShoppingCartModel.getAddress() || ""; // Sørg for at det alltid er en verdi
-        console.log("Address from controller:", address); // Sjekk verdien av address
+        // Get address
+        const address = ShoppingCartModel.getAddress() || ""; // Ensure there is always a value
+        console.log("Address from controller:", address); // Check the value of address
 
-        // Bygg opp leveringsadressen som et objekt
-        const deliveryAddress = { address: address, location: orderOption.type };
-        console.log("Delivery address from controller:", deliveryAddress); // Sjekk verdien av deliveryAddress
+        // Get user details if delivery is to home
+        const userEmail = localStorage.getItem('loggedInUserEmail');
+        let userAddress = '';
+        let city = '';
+        let streetAddress = '';
+
+        if (orderOption.type === 'orderhome' && userEmail) {
+            const sanitizedEmail = userEmail.replace(/\./g, ',');
+            const userDetailsRef = ref(database, `users/${sanitizedEmail}`);
+            try {
+                const snapshot = await get(userDetailsRef);
+                if (snapshot.exists()) {
+                    const userDetails = snapshot.val();
+                    city = userDetails.city || '';
+                    streetAddress = userDetails.streetAddress || '';
+                    userAddress = `${streetAddress}, ${city}`;
+                } else {
+                    console.log("No user details found in database.");
+                }
+            } catch (error) {
+                console.error("Error fetching user details from database:", error);
+            }
+        }
+
+        // Log the values to check the correct format and type
+        console.log("City from controller:", city, typeof city); 
+        console.log("Street Address from controller:", streetAddress, typeof streetAddress); 
+
+        // Build the delivery address as an object
+        const deliveryAddress = { 
+            address: address, 
+            location: orderOption.type, 
+            userAddress: userAddress 
+        };
+        console.log("Delivery address from controller:", deliveryAddress); // Check the value of deliveryAddress
 
         // Render delivery address in the view
         ShoppingCartView.renderDeliveryOption(deliveryAddress);
@@ -55,8 +86,15 @@ const ShoppingCartController = {
         ShoppingCartView.renderTotalPrice(totalPrice);
         console.log("items ", items);
 
-        // Add event listener for confirm order click
-        document.querySelector('.confirm-order').addEventListener('click', this.handleConfirmOrderClick.bind(this, items, deliveryAddress, totalPrice));
+        // Get allergies and render in the view
+        const allergies = ShoppingCartModel.getAllergies();
+        ShoppingCartView.renderAllergies(allergies);
+
+        // Ensure we only add the event listener once
+        const confirmOrderButton = document.querySelector('.confirm-order');
+        confirmOrderButton.removeEventListener('click', this.handleConfirmOrderClickBound); // Remove any existing listeners
+        this.handleConfirmOrderClickBound = this.handleConfirmOrderClick.bind(this, items, deliveryAddress, totalPrice, allergies);
+        confirmOrderButton.addEventListener('click', this.handleConfirmOrderClickBound);
     },
 
     /**
@@ -67,16 +105,8 @@ const ShoppingCartController = {
      * @param {Array} items - The items in the shopping cart.
      * @param {Object} deliveryAddress - The delivery address object.
      * @param {number} totalPrice - The total price of the items.
+     * @param {string} allergies - The allergies/comments text.
      */
-    handleConfirmOrderClick: function(items, deliveryAddress, totalPrice) {
-
-        // Get allergies
-        const allergies = ShoppingCartModel.getAllergies();
-        ShoppingCartView.renderAllergies(allergies);
-
-        document.querySelector('.confirm-order').addEventListener('click', this.handleConfirmOrderClick.bind(this, items, deliveryAddress, totalPrice, allergies));
-    },
-
     handleConfirmOrderClick: function(items, deliveryAddress, totalPrice, allergies) {
         const orderData = {
             items,
