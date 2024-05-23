@@ -1,3 +1,8 @@
+/*
+ * Author: Henrik Paus Torgersen and Sebastian Jurkowski 
+ * Date: 2024-05-19
+ */
+
 /* Styling for the main container */
 .container {
     display: flex;
@@ -97,10 +102,6 @@ h2 {
 
 
 
-/*
-Author: Henrik Paus Torgersen
-Date: 2024-05-19
-*/
 /* Responsive Layout */
 @media screen and (max-width: 768px) {
     .container {

@@ -2,6 +2,7 @@ import { getAuth, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/
 import { LocationModel } from '../models/storeLocationModel.js'; // Ensure this path is correct
 
 /**
+ * Author: Henrik Paus Torgersen, Sebastian Jurkowski, Johnny Strømø and Kristian Holte Thue
  * StoreLocationController is a class that manages the store location and user authentication.
  * It handles the Next button click event, radio button change events, and initial state check.
  */

@@ -1,7 +1,6 @@
 // Author: Patrik Pastor, Henrik Paus Torgersen, Sebastian Jurkowski, Johnny Strømø and Kristian Holte Thue
 // Date: 22 May 2024
 
-
 document.addEventListener("DOMContentLoaded", function() {
     /* Updates contact information based on user selected location */
     function displayLocationInfo(button, email, phone) {

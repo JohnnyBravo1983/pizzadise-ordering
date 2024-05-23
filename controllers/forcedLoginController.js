@@ -3,6 +3,11 @@ import { forcedLoginView } from '../views/forcedLoginView.js';
 import { getAuth, signInWithEmailAndPassword } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
 import { getDatabase } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js';
 
+
+/*
+ *  Author: Henrik Paus Torgersen, Kristian Holte Thue and Johnny Strømø
+ */
+
 const auth = getAuth();
 const database = getDatabase();
 
