@@ -31,6 +31,24 @@ const ShoppingCartModel = {
     getAddress: function() {
         return localStorage.getItem('address') || '';
     },
+
+    /**
+     * Retrieves the city from local storage.
+     * @returns {string} The city.
+     */
+    getCity: function() {
+        const userDetails = JSON.parse(localStorage.getItem('userDetails')) || {};
+        return userDetails.city || '';
+    },
+
+    /**
+     * Retrieves the street address from local storage.
+     * @returns {string} The street address.
+     */
+    getStreetAddress: function() {
+        const userDetails = JSON.parse(localStorage.getItem('userDetails')) || {};
+        return userDetails.streetAddress || '';
+    },
   
     /**
      * Calculates the total price of items in the shopping cart.

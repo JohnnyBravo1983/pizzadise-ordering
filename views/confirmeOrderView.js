@@ -126,6 +126,7 @@ const ShoppingCartView = {
      * @param {Object} deliveryAddress - The delivery address object.
      * @param {string} deliveryAddress.address - The address of the delivery.
      * @param {string} deliveryAddress.location - The location of the delivery.
+     * @param {string} deliveryAddress.userAddress - The user's address if delivery is to home.
      */
     renderDeliveryOption: function(deliveryAddress) {
         // Get the delivery option element
@@ -134,13 +135,18 @@ const ShoppingCartView = {
         // Prepare the delivery address and location strings
         const deliveryAddressString = (deliveryAddress.address || '').replace(/"/g, '');
         const deliveryLocationString = (deliveryAddress.location || '').replace(/"/g, '');
-
+        const userAddressString = (deliveryAddress.userAddress || '').replace(/"/g, '');
 
         // Set the delivery option text
         const deliveryCostString = deliveryLocationString === 'orderhome' ? '60 NOK' : '0 NOK';
 
-        deliveryOptionElement.innerText = deliveryAddressString + (deliveryLocationString ? `, ${deliveryLocationString}` : '');
-        deliveryOptionElement.innerText += `\nDelivery cost: ${deliveryCostString}`;
+        let deliveryText = deliveryAddressString + (deliveryLocationString ? `, ${deliveryLocationString}` : '');
+        deliveryText += `\nDelivery cost: ${deliveryCostString}`;
+        if (deliveryLocationString === 'orderhome') {
+            deliveryText += `\nAddress: ${userAddressString}`;
+        }
+
+        deliveryOptionElement.innerText = deliveryText;
     },
 
     renderAllergies: function(allergies) {

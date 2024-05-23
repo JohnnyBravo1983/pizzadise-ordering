@@ -128,5 +128,16 @@
     <script type="module" src="../views/confirmeOrderView.js"></script>
     <script type="module" src="../controllers/confirmeOrderController.js"></script>
     <script src="../controllers/hamburgerMenuController.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            import('../controllers/confirmeOrderController.js').then(module => {
+                module.ShoppingCartController.init();
+
+                // Display allergies from local storage
+                const allergies = localStorage.getItem('allergies') || 'None';
+                document.querySelector('.allergies').innerText = allergies;
+            });
+        });
+    </script>
 </body>
 </html>

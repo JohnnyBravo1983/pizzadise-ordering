@@ -1,4 +1,3 @@
-// historyView.js
 export class historyView {
     constructor() {
         this.purchaseListContainer = document.querySelector('.purchase-history-list');
@@ -50,7 +49,7 @@ export class historyView {
                                 </li>
                             `).join('')}
                         </ul>
-                        <p>Allergies/Comments: ${purchase.allergies || 'None'}</p>
+                        <p>Allergies/Comments: ${this.formatAllergies(purchase.allergies)}</p>
                         <button class="add-to-cart-btn">Add to Cart</button>
                     </div>
                 </td>
@@ -76,6 +75,16 @@ export class historyView {
                 this.addToCart(selectedItems);
             });
         });
+    }
+
+    formatAllergies(allergies) {
+        if (!allergies) {
+            return 'None';
+        }
+        if (typeof allergies === 'object') {
+            return JSON.stringify(allergies);
+        }
+        return allergies;
     }
 
     addToCart(items) {
