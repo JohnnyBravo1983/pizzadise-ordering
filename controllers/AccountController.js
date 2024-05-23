@@ -1,24 +1,33 @@
+// Author: Johnny Atrømø and Henrik
+// Date: 22 May 2024
+// Description: This script handles the account management functionalities including sign up, log in, log out, and form validations.
+
 import { userModel } from '../models/userModel.js';
 import { accountView } from '../views/accountView.js';
 import { getAuth, signInWithEmailAndPassword, signOut, deleteUser } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
 import { getDatabase, ref, set, remove, get } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js';
 
-const auth = getAuth();
-const database = getDatabase();
-
 class AccountController {
     constructor() {
-        this.initEventListeners();
+        this.auth = getAuth(); // Initialize Firebase Auth
+        this.database = getDatabase(); // Initialize Firebase Database
+        this.initEventListeners(); // Set up event listeners
         this.checkLoggedInUser();
         this.disableEditMode(); // Call disableEditMode initially to lock the fields
     }
 
+    /**
+     * Initializes event listeners after the DOM content is loaded.
+     */
     initEventListeners() {
         document.addEventListener('DOMContentLoaded', () => {
             this.setupEventListeners();
         });
     }
 
+    /**
+     * Sets up event listeners for various buttons and form actions.
+     */
     setupEventListeners() {
         const signUpButton = document.getElementById('sign-up-btn');
         const logInButton = document.getElementById('log-in-btn');
@@ -67,9 +76,14 @@ class AccountController {
         });
     }
 
+    /**
+     * Validates the sign-up form fields.
+     * @returns {boolean} - Returns true if the form is valid, false otherwise.
+     */
+    
     async displayUserInfo(email) {
         try {
-            const snapshot = await get(ref(database, 'users/' + email.replace(/\./g, ',')));
+            const snapshot = await get(ref(this.database, 'users/' + email.replace(/\./g, ',')));
             if (snapshot.exists()) {
                 const userData = snapshot.val();
                 document.getElementById('first-name-account').value = userData.firstName;
@@ -109,7 +123,7 @@ class AccountController {
 
 async saveUpdatedUserInfo() {
     const email = localStorage.getItem('loggedInUserEmail');
-    const userDataRef = ref(database, 'users/' + email.replace(/\./g, ','));
+    const userDataRef = ref(this.database, 'users/' + email.replace(/\./g, ','));
 
     try {
         const snapshot = await get(userDataRef);
@@ -170,6 +184,9 @@ async saveUpdatedUserInfo() {
         return true;
     }
 
+    /**
+     * Sends user data to Firebase to create a new user.
+     */
     sendDataToFirebase() {
         const userData = {
             firstName: document.getElementById('first-name').value,
@@ -201,7 +218,7 @@ async saveUpdatedUserInfo() {
         const email = document.getElementById('email-login').value;
         const password = document.getElementById('password-login').value;
     
-        signInWithEmailAndPassword(auth, email, password)
+        signInWithEmailAndPassword(this.auth, email, password)
             .then((userCredential) => {
                 const user = userCredential.user;
                 localStorage.setItem('loggedInUserEmail', email);
@@ -216,13 +233,13 @@ async saveUpdatedUserInfo() {
             })
             .catch((error) => {
                 console.error("Error logging in: ", error);
-                alert('Error logging in.');
+                alert('Error logging in.');  // Display error message to the user
             });
     }
 
     logoutUser() {
         try {
-            signOut(auth).then(() => {
+            signOut(this.auth).then(() => {
                 localStorage.removeItem('loggedInUserEmail');
                 alert('Logged out successfully');
                 window.location.href = '../index.html';
@@ -245,20 +262,20 @@ async saveUpdatedUserInfo() {
 
     async deleteAccount() {
         const email = localStorage.getItem('loggedInUserEmail');
-        const user = auth.currentUser;
+        const user = this.auth.currentUser;
     
         try {
             // Remove user data from the database
-            await remove(ref(database, 'users/' + email.replace(/\./g, ',')));
+            await remove(ref(this.database, 'users/' + email.replace(/\./g, ',')));
     
             // Delete user authentication
             if (user) {
                 try {
-                    await deleteUser(user);
+                    await deleteUser(user); // Dette er allerede riktig
                 } catch (error) {
                     if (error.code === 'auth/requires-recent-login') {
                         // Log out the user automatically and prompt for re-login
-                        await this.logoutUser();
+                        this.logoutUser();
                         return;
                     }
                     throw error;
@@ -277,6 +294,7 @@ async saveUpdatedUserInfo() {
             alert('Error deleting account.');
         }
     }
+    
 
     checkLoggedInUser() {
         const email = localStorage.getItem('loggedInUserEmail');
@@ -288,4 +306,5 @@ async saveUpdatedUserInfo() {
     }
 }
 
+// Initialize the AccountController class when the DOM is fully loaded
 new AccountController();

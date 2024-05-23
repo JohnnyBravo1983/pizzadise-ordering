@@ -1,12 +1,10 @@
-// Author: Henrik Paus Torgersen
-// Date: 2024-05-19
 /**
- * Function to filter and display pizzas based on type
- * @param {string} type - The type of pizza to filter by
- */
-/**
- * Function to filter and display pizzas based on type
- * @param {string} type - The type of pizza to filter by
+ * Author: Henrik Paus Torgersen
+ * Date: 2024-05-19
+ * 
+ * This script provides functionality for filtering and displaying pizzas based on type, handling pizza selection, managing a shopping cart, and updating the view accordingly.
+ * 
+ * @param {string} type - The type of pizza to filter by.
  */
 window.filterSelection = function(type) {
     console.log("type selected:", type); // Log the type parameter
@@ -39,7 +37,12 @@ document.querySelectorAll('.filtering-button').forEach(item => {
 });
 
 /**
- * Attach event listeners function
+ * Function to attach event listeners to pizza selection buttons.
+ * This function is responsible for adding a click event listener to each pizza selection button.
+ * When a button is clicked, it retrieves the pizza name and type from the button's parent element and the active filtering button.
+ * It then finds the corresponding pizza object in the pizzas array using the pizza name and type.
+ * If the pizza is found, it creates a new item object with the pizza's properties and adds it to the shopping cart model.
+ * Finally, it re-renders the shopping cart view to reflect the changes.
  */
 function attachEventListeners() {
     document.querySelectorAll('.select-pizza-button').forEach(function(button, index) {
@@ -71,9 +74,14 @@ function attachEventListeners() {
     });
 }
 
-// Call filterSelection function with "american" type when the DOM is fully loaded
+/**
+ * This function is called when the DOM is fully loaded.
+ * It filters the pizzas by the "american" type and sets the "american" button as active.
+ */
 document.addEventListener("DOMContentLoaded", () => {
+    // Call the filterSelection function with "american" type
     window.filterSelection("american");
+    
     // Set active class for the default "american" button
     document.querySelector('.filtering-button[data-type="american"]').classList.add('active');
 });

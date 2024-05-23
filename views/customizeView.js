@@ -1,155 +1,189 @@
-// Importer kontrolleren
+/**
+ * Customize View module.
+ * This module handles the view part of the pizza customization application.
+ * It listens to user interactions and updates the view accordingly.
+ * @module customizeView
+ */
 import { customizeController } from '../controllers/customizeController.js';
 
 
 
+/**
+ * Customize View object.
+ * Contains methods to handle user interactions and update the view.
+ * @type {Object}
+ */
 const customizeView = {
 
-    
-
-
-    
+    /**
+     * Handles the selection of a pizza to edit.
+     * Updates the selected pizza index in the customizeController.
+     * @param {Event} event - The change event triggered by the radio button selection.
+     */
     handleEditRadioSelection: function(event) {
         const selectedPizzaIndex = event.target.value;
         customizeController.setSelectedPizzaIndex(selectedPizzaIndex);
     },
 
+    /**
+     * Handles the size selection.
+     * Calls the handleSizeSelection method in the customizeController.
+     * @param {Event} event - The change event triggered by the size selection.
+     */
     handleSizeSelection: customizeController.handleSizeSelection,
     
-    
+    /**
+     * Handles the add button click.
+     * Calls the handleAddButtonClick method in the customizeController.
+     */
     handleAddButtonClick: customizeController.handleAddButtonClick,
 
+    /**
+     * Handles the form reset.
+     * Prevents the default form submission behavior.
+     * Calls the handleReset method in the customizeController.
+     * @param {Event} event - The click event triggered by the reset button.
+     */
     handleFormReset: function(event) {
-        event.preventDefault(); // Forhindrer standard oppførsel av skjemaet
+        event.preventDefault(); // Prevent default form submission behavior
 
-        // Kjør reset-funksjonen som du vil lage senere
+        // Call the reset function that you will create later
         customizeController.handleReset();
-
-        // Eventuell annen logikk du vil ha når skjemaet sendes
     },
 
-  // Metode for å håndtere innsending av allergier
-handleAllergySubmit: function() {
-    const allergiesInput = document.getElementById('allergies');
-    const allergyText = allergiesInput.value.trim();
+        /**
+         * Handles the allergy submit.
+         * Retrieves the allergy text from the input field.
+         * Saves the allergy using the saveAllergies method in the customizeController.
+         * Displays a success message and removes it after 3 seconds.
+         */
+        handleAllergySubmit: function() {
+            const allergiesInput = document.getElementById('allergies');
+            const allergyText = allergiesInput.value.trim();
 
-    // Lagre allergien ved hjelp av customizeController-metoden
-    customizeController.saveAllergies(allergyText);
+            // Save the allergy using the customizeController method
+            customizeController.saveAllergies(allergyText);
 
-    // Vis en bekreftelsesmelding om at allergien ble lagt til
-    const confirmationMessage = document.createElement('p');
-    confirmationMessage.textContent = 'Allergy added successfully.';
-    allergiesInput.parentNode.appendChild(confirmationMessage);
+            // Display a success message
+            const confirmationMessage = document.createElement('p');
+            confirmationMessage.textContent = 'Allergy added successfully.';
+            allergiesInput.parentNode.appendChild(confirmationMessage);
 
-    // Fjern bekreftelsesmeldingen etter noen sekunder
-    setTimeout(function() {
-        confirmationMessage.remove();
-    }, 3000); // Fjern meldingen etter 3 sekunder
-}
+            // Remove the success message after 3 seconds
+            setTimeout(function() {
+                confirmationMessage.remove();
+        }, 3000); 
+    }
     
-
-  
-
 };
 
-// Metode for å oppdatere visningen basert på data fra Local Storage
+/**
+ * Updates the view based on data from Local Storage.
+ * Retrieves the cart items from Local Storage.
+ * Checks if cartItems is an object and converts it to an array if necessary.
+ * Generates unique IDs for the pizzas.
+ * Checks if cartItems is an array.
+ * If it is, updates the view by creating HTML elements for each pizza.
+ * Calculates the total price and updates the view with the total price.
+ */
 function updateFromLocalStorage() {
-    // Hent pizzaene fra Local Storage
+    // Retrieve pizzas from Local Storage
     let cartItems = customizeController.getCartItems();
     console.log('itemsa:', JSON.stringify(cartItems, null, 2));
 
-    // Sjekk om cartItems er et objekt og ikke en matrise og konverter det til en matrise hvis nødvendig
+    // Check if cartItems is an object and convert it to an array if necessary
     if (typeof cartItems === 'object' && cartItems !== null && !Array.isArray(cartItems)) {
         cartItems = [cartItems];
     }
 
-    // Generer unike ID-er til pizzaene
+    // Generate unique IDs for pizzas
     customizeController.generatePizzaIds(cartItems);
 
-    // Sjekk om cartItems er en matrise
+    // Check if cartItems is an array
     if (Array.isArray(cartItems)) {
-        // Finn den valgtePizza-diven i HTML-en
+        // Find the selectedPizza div in HTML
         const selectedPizzaDiv = document.querySelector('.selectedPizza');
 
-        // Tøm innholdet i selectedPizzaDiv for å klargjøre for ny visning
+        // Clear the content of selectedPizzaDiv for new display
         selectedPizzaDiv.innerHTML = '';
 
-        // Gå gjennom hver pizza i cartItems
+        // Loop through each pizza in cartItems
         cartItems.forEach((item, index) => {
-            // Sjekk om pizzaen tilhører kategorien 'pizza'
+            // Check if the pizza belongs to the 'pizza' category
             if (item.category === 'pizza') {
-                // Hent pizzaens ID
+                // Get the pizza's ID
                 const pizzaId = item.id;
 
-                // Opprett et nytt div-element for pizzaen
+                // Create a new div element for the pizza
                 const pizzaDiv = document.createElement('div');
 
-                // Opprett et paragraph-element for pizzaens navn og sett innholdet til pizzaens navn
+                // Create a paragraph element for the pizza's name and set the content to the pizza's name
                 const pizzaContent = document.createElement('p');
                 pizzaContent.textContent = `${item.name}`;
                 pizzaDiv.appendChild(pizzaContent);
 
-                // Opprett et paragraph-element for pizzaens størrelse og sett innholdet til størrelsen
+                // Create a paragraph element for the pizza's size and set the content to the size
                 const sizeParagraph = document.createElement('p');
                 sizeParagraph.className = 'pizza-size';
                 sizeParagraph.textContent = `Size: ${item.size}`;
                 pizzaDiv.appendChild(sizeParagraph);
 
-                // Opprett et paragraph-element for ekstra pålegg og sett innholdet til "Extra Toppings: "
+                // Create a paragraph element for the extra toppings and set the content to "Extra Toppings: "
                 const extraToppingsParagraph = document.createElement('p');
                 extraToppingsParagraph.id = `extra-toppings-${pizzaId}`;
                 extraToppingsParagraph.textContent = "Extra Toppings: " + (item.extraToppings ? item.extraToppings.join(', ') : "");
                 extraToppingsParagraph.dataset.extraToppings = item.extraToppings ? item.extraToppings.join(', ') : "";
                 pizzaDiv.appendChild(extraToppingsParagraph);
 
-                // Opprett en radioknapp for å redigere pizzaen og sett attributtene
+                // Create a radio button for editing the pizza and set the attributes
                 const editRadio = document.createElement('input');
                 editRadio.type = 'radio';
                 editRadio.name = 'edit-pizza';
                 editRadio.value = pizzaId;
                 pizzaDiv.appendChild(editRadio);
 
-                // Opprett en etikett for redigering og sett innholdet til "Edit"
+                // Create a label for editing and set the content to "Edit"
                 const editLabel = document.createElement('label');
                 editLabel.textContent = "Edit";
                 pizzaDiv.appendChild(editLabel);
 
-                // Legg til pizzaDiv til selectedPizzaDiv
+                // Append pizzaDiv to selectedPizzaDiv
                 selectedPizzaDiv.appendChild(pizzaDiv);
 
-                // Legg til en horisontal linje mellom pizzaene, unntatt den siste
+                // Add a horizontal line between pizzas, except the last one
                 if (index < cartItems.length - 1) {
                     const hr = document.createElement('hr');
                     selectedPizzaDiv.appendChild(hr);
                 }
             }    
         });
-     // Beregn totalprisen
+
+    // Calculate the total price
      const totalPrice = customizeController.calculateTotalPrice();
-     // Finn det nye HTML-elementet for totalprisen
+
+     // Find the new HTML element for the total price
      let totalPriceParagraph = document.querySelector('#totalPrice');
-     // Hvis elementet ikke finnes, opprett det
+
+     // If the element does not exist, create it
      if (!totalPriceParagraph) {
          totalPriceParagraph = document.createElement('p');
          totalPriceParagraph.id = 'totalPrice';
          selectedPizzaDiv.appendChild(totalPriceParagraph);
      }
-     // Oppdater innholdet til det nye HTML-elementet med den beregnede totalprisen
+
+     // Update the content of the new HTML element with the calculated total price
      totalPriceParagraph.textContent = `Total Price for all pizzas: ${totalPrice} NOK`;
  } else {
-     // Gi en feilmelding hvis cartItems ikke er en matrise
+     // Log an error if cartItems is not an array
      console.error('cartItems is not an array:', cartItems);
  }
 }
 
-
-
-
-
+// Call the updateFromLocalStorage function
 updateFromLocalStorage();
 
 
-// Legg til hendelseslyttere til HTML-elementer
+// Add event listeners to HTML elements
 document.addEventListener('change', function(event) {
     if (event.target.name === 'size') {
         customizeView.handleSizeSelection(event);
@@ -157,18 +191,18 @@ document.addEventListener('change', function(event) {
         customizeView.handleEditRadioSelection(event);
     }
 });
+
+// Adds a click event listener to the "Add" button.
 document.querySelector('.add-button').addEventListener('click', customizeView.handleAddButtonClick);
 
-// Legg til hendelseslytter for "Submit"-knappen
+// Add event listener for the "Submit" button
 document.querySelector('.submit').addEventListener('click', customizeView.handleAllergySubmit);
 
-// Legg til hendelseslytter for skjemainnsending
+// Add event listener for form submission
 document.querySelector('.reset-button').addEventListener('click', customizeView.handleFormReset);
 
-// Legg til en event listener på "Next" knappen
+// Add an event listener to the "Next" button
 document.querySelector('.next').addEventListener('click', customizeController.validatePizzaSizesBeforeNext);
 
-
-
-
+// Export the customizeView module
 export { customizeView };

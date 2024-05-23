@@ -1,6 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <!--
+    Author: Johnny Atrømø and Henrik
+    Date: 22 May 2024
+    Description: This is the account management page of the application, allowing users to sign up, log in, log out, and view coupon progression.
+    -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Account</title>
@@ -15,10 +20,6 @@
             </a>
         </div>
         <nav class="top-nav">
-                <!-- Hamburger menu for mobile -->
-                <div class="hamburger-menu">
-                    &#9776;
-                </div>
             <ul>
                 <li><a href="../index.html">Home</a></li>
                 <li><a href="aboutus.html">About Us</a></li>
@@ -30,6 +31,7 @@
         <button class="signUp" id="sign-up-btn">Sign Up</button>
         <button class="logIn" id="log-in-btn">Log In</button>
     </div>
+
     <div class="inputs" id="signup-fields" style="display:none;">
         <label for="first-name">First Name:</label>
         <input type="text" id="first-name" name="first-name">
@@ -49,6 +51,7 @@
         <input type="email" id="email" name="email">
         <button type="button" class="confirm-btn" id="signup-confirm-btn">Confirm</button>
     </div>
+
     <div class="inputs" id="login-fields" style="display:none;">
         <label for="email-login">Email:</label>
         <input type="email" id="email-login" name="email">

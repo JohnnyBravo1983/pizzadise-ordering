@@ -1,13 +1,14 @@
-
-// Author: Henrik Paus Torgersen
-// Date: 2024-05-19
 /**
+ * Author: Henrik Paus Torgersen
+ * Date: 2024-05-19
+ * 
  * Function to display a pizza in the pizza container.
  * @param {Object} pizza - The pizza object to be displayed.
  * @param {string} pizza.pizzaName - The name of the pizza.
  * @param {string} pizza.description - The description of the pizza.
  * @param {number} pizza.price - The price of the pizza.
  * @param {string} pizza.category - The category of the pizza.
+ * @returns {void}
  */
 window.showPizza = function(pizza) {
     const pizzaElement = document.createElement("div");
@@ -34,6 +35,7 @@ window.showPizza = function(pizza) {
     pizzaElement.appendChild(selectButton);
     document.querySelector(".pizza-container").appendChild(pizzaElement);
 };
+
 /**
  * Function to clear all pizzas from the pizza container.
  */
@@ -46,9 +48,12 @@ window.clearPizza = function() {
 let ShoppingCartView = {
     /**
      * Function to render the shopping cart with the given items.
+     * @function renderCart
+     * @memberof ShoppingCartView
      * @param {Array} items - The items to be displayed in the shopping cart.
      * @param {Object} items[].name - The name of the item.
      * @param {number} items[].price - The price of the item.
+     * @returns {void}
      */
     renderCart: function(items) {
         const cartContainer = document.querySelector('.shopping-cart');

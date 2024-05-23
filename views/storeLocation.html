@@ -1,14 +1,16 @@
+<!--
+Author: Henrik Paus Torgersen
+Date: 2024-05-19
+-->
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Store Location</title>
-    <!-- Meta tags for compatibility and SEO -->
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="description" content="Find our store locations and choose your preferred store for order pickup or delivery.">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <!-- Linking CSS files -->
     <link rel="stylesheet" href="../assets/css/style.css">
     <link rel="stylesheet" href="../assets/css/storeLocation.css">
 </head>
@@ -64,18 +66,22 @@
         </div>
     </div>
 
-    <!-- Footer section -->
     <div class="footer">
-        <!-- Navigation links -->
-        <a href="confirmeOrder.html" class="next">Next</a>  <!-- Updated to point to forcedLogin.html -->
+        <a href="forcedLogin.html" class="next" onclick="event.preventDefault();">Next</a>
         <a href="accesories.html" class="back">Back</a>
     </div>
 
-    <!-- Linking JavaScript files -->
-    <script src="../models/storeLocationModel.js"></script>
-    <script src="../views/storeLocationView.js"></script>
-    <script src="../controllers/storeLocationController.js"></script>
-    <script src="../controllers/hamburgerMenuController.js"></script>
+    <!-- Correct order and type for module scripts -->
+    <!-- Initialize Firebase first -->
+    <script src="../configs/firebaseConfig.js" type="module"></script>
+    <!-- Firebase App is always required and must be first among Firebase scripts -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js" type="module"></script>
+    <!-- Add Firebase products that you want to use -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js" type="module"></script>
+    <script src="../models/storeLocationModel.js" type="module"></script>
+    <script src="../views/storeLocationView.js" type="module"></script>
+    <script src="../controllers/storeLocationController.js" type="module"></script>
+    <script src="../controllers/hamburgerMenuController.js" type="module"></script>
 
 </body>
 </html>
