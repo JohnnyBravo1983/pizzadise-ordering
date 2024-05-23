@@ -162,20 +162,56 @@ async saveUpdatedUserInfo() {
     
 
     validateSignUp() {
+        const firstName = document.getElementById('first-name').value;
+        const lastName = document.getElementById('last-name').value;
         const username = document.getElementById('user-name').value;
         const email = document.getElementById('email').value;
         const password = document.getElementById('password').value;
+        const phoneNumber = document.getElementById('phone-number').value;
+        const streetAddress = document.getElementById('street-address').value;
+        const city = document.getElementById('city').value;
         let validationMessage = '';
 
-        if (!username || !email || !password) {
-            validationMessage += 'All fields must be filled out.\n';
+        if (!firstName) {
+            validationMessage += 'Please enter your first name.';
         }
-        if (email && !/^\S+@\S+\.\S+$/.test(email)) {
-            validationMessage += 'Please enter a valid email address.\n';
+
+        if (!lastName) {
+            validationMessage += 'Please enter your last name.';
         }
-        if (password && password.length < 8) {
-            validationMessage += 'Password must be at least 8 characters long.\n';
+
+        if (!username) {
+            validationMessage += 'Please enter a username.';
         }
+
+        if (!email) {
+            validationMessage += 'Please enter your email address.';
+        } else if (!/^\S+@\S+\.\S+$/.test(email)) {
+            validationMessage += 'Please enter a valid email address. It must contain a @ symbol.';
+        }
+
+        if (!password) {
+            validationMessage += 'Please enter a password.';
+        } else if (password.length < 8) {
+            validationMessage += 'Password must be at least 8 characters long.';
+        } else if (!/^(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*])[A-Za-z\d!@#$%^&*]+$/.test(password)) {
+            validationMessage += 'Password must start with a capital letter, contain at least one number, and one special character.';
+        }
+
+        if (!phoneNumber) {
+            validationMessage += 'Please enter your phone number.';
+        } else if (!/^\d+$/.test(phoneNumber)) {
+            validationMessage += 'Please enter a valid phone number using numeric values only.';
+        }
+
+        if (!streetAddress) {
+            validationMessage += 'Please enter a valid street address with a house number.';
+        }
+
+        if (!city) {
+            validationMessage += 'Please enter your city.';
+        }
+
 
         if (validationMessage) {
             accountView.showAlert(validationMessage);
