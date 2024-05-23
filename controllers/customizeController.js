@@ -47,19 +47,27 @@ const customizeController = {
         const selectedSize = event.target.value;
         const selectedPizzaIndex = Array.from(document.querySelectorAll('input[name="edit-pizza"]')).findIndex(input => input.checked);
         console.log('selectedind: ' + selectedPizzaIndex);
-
+    
         let cartItems = customizeController.getCartItems();
-
+    
         if (selectedPizzaIndex !== -1) {
             cartItems[selectedPizzaIndex].size = selectedSize;
             customizeModel.savePizzas();
-
+    
             const sizeParagraph = document.querySelector('.selectedPizza').querySelectorAll('.pizza-size')[selectedPizzaIndex];
             if (sizeParagraph) {
                 sizeParagraph.textContent = `Size: ${selectedSize}`;
             } else {
                 console.error('Size paragraph not found');
             }
+    
+            // Tilbakestill størrelsesradioknappene etter 2 sekunder
+            setTimeout(() => {
+                const sizeInputs = document.querySelectorAll('input[type="radio"][name="size"]');
+                sizeInputs.forEach(input => {
+                    input.checked = false;
+                });
+            }, 2000); // Tilbakestill etter 2 sekunder
         } else {
             console.error('No pizza selected for size change');
         }
@@ -72,6 +80,8 @@ const customizeController = {
      * Updates the view with the new topping and saves the changes to the model.
      * @param {Event} event - The event object.
      */
+    
+    
     handleAddButtonClick: function(event) {
         const selectedPizzaRadio = document.querySelector('input[name="edit-pizza"]:checked');
         if (selectedPizzaRadio) {
