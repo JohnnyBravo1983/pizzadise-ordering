@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>About Us</title>
     <link rel="stylesheet" href="../css/styleAboutus.css">
+    <link rel="stylesheet" href="../css/style.css">
     <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js"></script>
     <script src="../controllers/aboutusController.js"></script>
@@ -12,14 +13,13 @@
 <body>
     <header class="main-header">
         <div class="logo">
-            <img src="../images/pizzalogo.png" alt="Logo">
+            <a href="../index.html">
+                <img src="../assets/images/logo.jpg" alt="Company Logo">
+            </a>
         </div>
         <nav class="top-nav">
             <ul>
-                <li><a href="history.html">Reorder</a></li>
-                <li><a href="homepage.html">Home</a></li>
-                <li><a href="selectPizza.html">Order</a></li>
-                <li><a href="aboutus.html">About us</a></li>
+                <li><a href="../index.html">Home</a></li>
                 <li><a href="account.html">Account</a></li>
             </ul>
         </nav>
@@ -28,13 +28,12 @@
     <div class="container">
         <div class="AboutUsbox">
             <h2>About Us</h2>
-            <br> </br>
+            <br>
             <p>Welcome to <b>PizzaDise!</b> Our vision is to increase our presence with our customers digitally. We want to achieve this through our web application, 
             which enhances customer engagement by providing them with a unique and personalized experience. 
             The name PizzaDise is a combination of the words: Pizza and Paradise. That is what we want to offer to our customers.</p>
-            <br> </br>
-            <img src="OPizzaDise.png" alt="Old Logo">
-            <br> </br>
+            <br>
+            <br>
             <h3>Our History</h3>
             <p>Our recipes spans generations, which makes us stand out from our competitors. 
                 PizzaDise originally started out with only selling one pizza. After gaining traction and expanding our recipes we managed to further expand our buisness. 
@@ -43,6 +42,7 @@
     
         <div class="ContactUsbox">
             <h2>Contact Us</h2>
+            <br>
             <p> We would love to hear for our customers! Feel free to send us feedback on our buisness operations of if you are curious. 
                 This helps improve our relations with you and improve our buisness further!
             <br> </br>
@@ -52,18 +52,54 @@
                 <li><a href="#">PizzaDiseMainOffice@business.no</a></li> 
             </ul>
             <p> </p>
-            <br> </br>
-            <p> Here is the contact information to our locations:</p>
+            <br>
+            <p> <b> Contact information for our locations: </b></p>
             <div class="dropdown">
                 <button class="dropbtn">Our locations</button>
                 <div class="dropdown-content">
-                    <a href="#" data-location="Stoltenbergs gate 6" data-email="PizzaDiseStoltenberg@business.no">Stoltenbergs gate 6</a>
-                    <a href="#" data-location="Strandpromenaden 3" data-email="PizzaDiseStrandpromenaden@business.no">Strandpromenaden 3</a>
-                    <a href="#" data-location="Revetalgata 2" data-email="PizzaDiseRevetal@business.no">Revetalgata 2</a>
+                    <a href="#" data-location="Stoltenbergs gate 6" data-email="PizzaDiseStoltenberg@business.no" data-phone="+47 41369756">Stoltenbergs gate 6</a>
+                    <a href="#" data-location="Strandpromenaden 3" data-email="PizzaDiseStrandpromenaden@business.no" data-phone="+47 49876532">Strandpromenaden 3</a>
+                    <a href="#" data-location="Revetalgata 2" data-email="PizzaDiseRevetal@business.no" data-phone="+47 41499682">Revetalgata 2</a>
                 </div>
             </div>
+            <br> </br>
+        </div>
+        <br> </br>  
+        <div class="container">
+        <div class="OurTeambox">
+    <h2>Our Team</h2>
+        <div class="OurTeam-content">
+            <br>
+            <div class="team-member">
+            <img src="../assets/images/project.jpg" alt="Project Leader Icon">
+            <p><b> Project Leader:</b> Johnny Strømo</p>
+            </div>
+            <br>
+            <div class="team-member">
+            <p><b> Scrum Master:</b> Henrik P Torgersen</p>
+            </div>
+            <br>
+            <div class="team-member">
+            <p><b> Co-Scrum Master:</b> Sebastian Jurkowski</p>
+            </div>
+            <br>
+            <div class="team-member">
+            <p><b> Team Member:</b> Patrik Pastor </p>
+            </div>
+            <br>
+            <div class="team-member">
+            <p><b> Team Member:</b> Kristian Thue </p>
+            </div>
+            <br>
+            <div class="team-member">
+            <p><b> Team Member:</b> Lena Andressen</p>
+            </div>
+            <br>
+        </br>
+        </div>
         </div>
 
+        <div class="bottom-section">
         <div class="OpeningHoursBox">
             <h1>Opening Hours</h1>
             <div class="opening-hours-content">
@@ -80,45 +116,13 @@
                     <p>Closed</p>
                 </div>
             </div>
+            <br> </br>
         </div>
-
+        </div>
         <footer class="footer">
-            <div class="container">
                 <div class="footer-content">
                     <div class="footer-left">
                         <a href="#" onclick="history.back()" id="back-button" class="back-button">Back</a>
-                    </div>
-                    <div class="footer-right">
-                        <h3>Contact Form</h3>
-                        <form id="contactForm">
-                            <div class="form-group">
-                                <label for="name">Name:</label>
-                                <input type="text" id="name" name="name" required>
-                            </div>
-                            <div class="form-group">
-                                <label for="email">Email:</label>
-                                <input type="email" id="email" name="email" required>
-                            </div>
-                            <div class="dropdown">
-                                <button type="button" class="dropbtn">Our locations</button>
-                                <div class="dropdown-content">
-                                    <a href="#" data-location="Stoltenbergs gate 6" data-email="PizzaDiseStoltenberg@business.no" data-phone="+47 40420891">Stoltenbergs gate 6</a>
-                                    <a href="#" data-location="Strandpromenaden 3" data-email="PizzaDiseStrandpromenaden@business.no" data-phone="+47 49871231">Strandpromenaden 3</a>
-                                    <a href="#" data-location="Revetalgata 2" data-email="PizzaDiseRevetal@business.no" data-phone="+47 40123458">Revetalgata 2</a>
-                                </div>
-                            </div>
-                            <!-- Hidden input to store the selected location email -->
-                            <input type="hidden" id="selectedLocationEmail" name="selectedLocationEmail">
-                            <div class="form-group">
-                                <label for="subject">Subject:</label>
-                                <input type="text" id="subject" name="subject">
-                            </div>
-                            <div class="form-group">
-                                <label for="message">Message:</label>
-                                <textarea id="message" name="message" required></textarea>
-                            </div>
-                            <button type="submit">Submit</button>
-                        </form>
                     </div>
                 </div>
             </div>
