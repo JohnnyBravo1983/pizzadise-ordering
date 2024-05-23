@@ -1,8 +1,10 @@
 body { 
-    display: flex;
-    flex-direction: column;
     background-color: #FFF6E0;
     margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
 }
 
 .main-header {
@@ -12,6 +14,7 @@ body {
     background-color: #FFD873;
 }
 
+/* Main header logo styling */
 .logo img {
     max-width: 100px;
 }
@@ -22,6 +25,7 @@ body {
     padding: 20px;
 }
 
+/* List items styling */
 .top-nav ul li {
     display: inline;
     margin-right: 30px;
@@ -57,10 +61,12 @@ body {
 }
 
 .container {
-    height: 100%;
-    overflow-y: auto;
+    flex: 1;
     display: flex;
     flex-wrap: wrap;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 15px 0;
 }
 
 .AboutUsbox, .ContactUsbox {
@@ -72,7 +78,8 @@ body {
     transition: border-color 0.3s;
 }
 
-.AboutUsbox:hover, .ContactUsbox:hover {
+.AboutUsbox:hover,
+.ContactUsbox:hover {
     border-color: #007bff;
 }
 
@@ -84,6 +91,10 @@ body {
 }
 
 .ContactUsbox {
+    border: 3px solid #ccc;
+    padding: 20px;
+    margin: 0 10px 20px 0;
+    border-radius: 10px;
     position: relative;
 }
 
@@ -95,10 +106,7 @@ body {
     border: none;
     cursor: pointer;
 }
-.dropdown {
 
-    position: relative;
-}
 .dropdown-content {
     display: none;
     position: absolute;
@@ -127,82 +135,159 @@ body {
     background-color: #ddd;
 }
 
-.opening-hours-content {
+.OurTeambox {
+    border: 3px solid #ccc;
+    padding: 20px;
+    margin: 0 auto;
+    border-radius: 10px;
+    transition: border-color 0.3s;
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: flex-start;
+    width: calc(100% - 10px);
+}
+
+/* OurTeamBox container */
+.container {
+    flex: 1;
+    display: flex;
+    flex-wrap: wrap;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 15px 0;
+}
+
+.OurTeambox h2 {
+    text-align: center;
+}
+
+.OurTeambox p {
+    margin: 5px 0;
+}
+
+.OurTeambox {
+    border: 3px solid #ccc;
+    padding: 20px;
+    margin: 0 auto;
+    border-radius: 10px;
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    justify-content: flex-start;
+    align-items: flex-start;
+    width: calc(100% - 10px);
+}
+
+.OurTeam-content {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+}
+
+.OurTeam-content .OurTeambox {
+    width: calc(50% - 10px);
+    margin: 0 10px 20px 0;
+}
+
+.OurTeam-content p {
+    margin: 5px;
+}
+
+.OurTeam-content h3 {
+    text-align: center;
+    margin-top: 0;
+}
+
+.OurTeam-content p {
+    width: calc(50% - 10px);
+}
+
+@media (max-width: 768px) {
+    .OurTeam-content p {
+        width: 100%;
+    }
+}
+
+.OurTeam-content .team-member:hover {
+    background-color: #ffffff;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    transform: scale(1.05);
+}
+
+.OurTeam-content .team-member {
+    padding: 10px;
+    border-radius: 5px;
+    transition: background-color 0.2s, box-shadow 0.2s, transform 0.2s;
+}
+
+.OurTeambox:hover {
+    border-color: #007bff;
+}
+
+.OpeningHoursBox {
+    border: 3px solid #ccc;
+    padding: 2%;
+    margin: 20px auto;
+    border-radius: 10px;
+    transition: border-color 0.3s, background-color 0.3s;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex;
+    width: calc(100% - 10px);
+}
+
+.OpeningHoursBox h1 {
+    text-align: center;
+}
+
+.OpeningHoursBox p {
+    text-align: center;
+}
+
+.OpeningHoursBox:hover {
+    border-color: #007bff;
 }
 
 .opening-hours-box {
     border: 1px solid #ccc;
     padding: 10px;
-    width: 100%;
-    border-radius: 5px;
-    box-sizing: border-box;
     margin-bottom: 10px;
+    border-radius: 5px;
 }
 
 .opening-hours-box h3 {
     margin-bottom: 5px;
+    color: #333;
 }
 
-.OpeningHoursBox:hover {
-    border-color: #007bff;
-    background-color: #f0f0f0;
+.opening-hours-box:hover {
+    background-color: #ffffff;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    transform: scale(1.05);
 }
 
-/* Adjust layout for larger screens */
-@media (min-width: 768px) {
-    .OpeningHoursBox {
-        width: 100%;
-    }
-    .opening-hours-content {
-        flex-direction: row;
-        justify-content: space-between;
-    }
-    .opening-hours-box {
-        width: calc(33.333% - 20px);
-    }
+.opening-hours-box {
+    padding: 10px;
+    border-radius: 5px;
+    transition: background-color 0.2s, box-shadow 0.2s, transform 0.2s;
 }
 
-/* New Footer Styles */
-.footer {
-    background-color: #FFD873;
-    color: #000;
-    padding: 20px;
-    text-align: center;
-    width: 100%;
-    height: 32%;
+.bottom-section {
     position: relative;
-    bottom: 0;
-}
-
-.footer-content {
+    width: 100%;
     display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    max-width: 1200px;
-    margin: 0 auto;
-}
-
-.footer-left,
-.footer-right {
-    flex: 1;
-    margin: 10px;
-}
-
-.footer-left h3,
-.footer-right h3,
-.footer-left p,
-.footer-right p {
-    margin-bottom: 10px;
+    flex-direction: column;
+    align-items: center;
+    margin-top: auto;
 }
 
 .back-button {
-    display: inline-block;
     padding: 10px 20px;
     background-color: #fff;
     color: #000000;
     border-radius: 5px;
     text-decoration: none;
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
 }
