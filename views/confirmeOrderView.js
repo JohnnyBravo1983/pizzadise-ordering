@@ -101,25 +101,7 @@ const ShoppingCartView = {
         });
     },
 
-    /**
-     * Calculates the total price of pizza and sauce and drink items.
-     * @param {number} totalPrice - The total price of all items.
-     * @returns {void} This function does not return any value.
-     */
-    renderTotalPrice: function(totalPrice) {
-        const totalPriceElement = document.querySelector('.confirmation .total-price');
-        const mobileTotalPriceElement = document.querySelector('.confirmation .mobile-total-price');
-        if (totalPriceElement) {
-            totalPriceElement.innerText = `${totalPrice} NOK`;
-        } else {
-            console.error("Total price element not found.");
-        }
-        if (mobileTotalPriceElement) {
-            mobileTotalPriceElement.innerText = `Total price: ${totalPrice} NOK`;
-        } else {
-            console.error("Mobile total price element not found.");
-        }
-    },
+
 
     /**
      * Renders the delivery option in the shopping cart view.
@@ -131,23 +113,71 @@ const ShoppingCartView = {
     renderDeliveryOption: function(deliveryAddress) {
         // Get the delivery option element
         const deliveryOptionElement = document.querySelector('.delivery-option');
-
+        deliveryOptionElement.innerHTML = '<th scope="col">Delivery</th>';
+    
         // Prepare the delivery address and location strings
         const deliveryAddressString = (deliveryAddress.address || '').replace(/"/g, '');
         const deliveryLocationString = (deliveryAddress.location || '').replace(/"/g, '');
         const userAddressString = (deliveryAddress.userAddress || '').replace(/"/g, '');
-
+    
         // Set the delivery option text
         const deliveryCostString = deliveryLocationString === 'orderhome' ? '60 NOK' : '0 NOK';
-
-        let deliveryText = deliveryAddressString + (deliveryLocationString ? `, ${deliveryLocationString}` : '');
-        deliveryText += `\nDelivery cost: ${deliveryCostString}`;
-        if (deliveryLocationString === 'orderhome') {
-            deliveryText += `\nAddress: ${userAddressString}`;
+    
+        // Append the delivery details as a new row in the table
+        deliveryOptionElement.innerHTML += `
+            <tr scope="row" colspan="1" class="delivery-details">
+                <td>${deliveryAddressString} ${deliveryLocationString === 'orderhome' ? userAddressString : ''}</td>
+                <td></td>
+                <td scope="row" class="delivery-cost">${deliveryCostString}</td>
+            </tr>
+        `;
+        // Render mobile view of delivery option only if it hasn't been rendered before
+        if (!document.querySelector('.confirmation .mobile-order .delivery-address')) {
+            this.renderMobileDeliveryOption(deliveryAddress);
         }
-
-        deliveryOptionElement.innerText = deliveryText;
     },
+
+    /**
+     * Renders the delivery option in the mobile shopping cart view.
+     * @param {Object} deliveryAddress - The delivery address object.
+     */
+    renderMobileDeliveryOption: function(deliveryAddress) {
+        const mobileOrderContainer = document.querySelector('.confirmation .mobile-order');
+        const deliveryAddressString = (deliveryAddress.address || '').replace(/"/g, '');
+        const deliveryLocationString = (deliveryAddress.location || '').replace(/"/g, '');
+        const userAddressString = (deliveryAddress.userAddress || '').replace(/"/g, '');
+        const deliveryCostString = deliveryLocationString === 'orderhome' ? '60 NOK' : '0 NOK';
+
+        mobileOrderContainer.innerHTML += `
+            <div class="mobile-order-item">
+                <div class="label">Delivery Address:</div>
+                <div class="delivery-address">${deliveryAddressString} ${deliveryLocationString === 'orderhome' ? userAddressString : ''}</div>
+                <div class="label">Delivery Cost:</div>
+                <div class="delivery-cost">${deliveryCostString}</div>
+            </div>
+        `;
+    },
+
+
+    /**
+     * Calculates the total price of pizza and sauce and drink items.
+     * @param {number} totalPrice - The total price of all items.
+     * @returns {void} This function does not return any value.
+     */
+        renderTotalPrice: function(totalPrice) {
+            const totalPriceElement = document.querySelector('.confirmation .total-price');
+            const mobileTotalPriceElement = document.querySelector('.confirmation .mobile-total-price');
+            if (totalPriceElement) {
+                totalPriceElement.innerText = `${totalPrice} NOK`;
+            } else {
+                console.error("Total price element not found.");
+            }
+            if (mobileTotalPriceElement) {
+                mobileTotalPriceElement.innerText = `Total price: ${totalPrice} NOK`;
+            } else {
+                console.error("Mobile total price element not found.");
+            }
+        },
 
     renderAllergies: function(allergies) {
         const allergiesElement = document.querySelector('.allergies');
@@ -163,9 +193,10 @@ const ShoppingCartView = {
      * @param {Array} pizzaItems - An array of pizza items.
      * @param {Array} sauceAndDrinkItems - An array of sauce and drink items.
      */
-    render: function(pizzaItems, sauceAndDrinkItems) {
+    render: function(pizzaItems, sauceAndDrinkItems, deliveryAddress) {
         this.renderPizza(pizzaItems);
         this.renderSauceAndDrinks(sauceAndDrinkItems);
+        this.renderDeliveryOption(deliveryAddress);
         const totalPrice = this.calculateTotalPrice(pizzaItems, sauceAndDrinkItems);
         this.renderTotalPrice(totalPrice);
     },
