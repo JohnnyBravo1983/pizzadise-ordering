@@ -1,50 +1,55 @@
 body { 
-    display: flex;
-    flex-direction: column;
     background-color: #FFF6E0;
     margin: 0;
-}
-
-.main-header {
+    padding: 0;
+    min-height: 100vh;
     display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background-color: #FFD873;
+    flex-direction: column;
 }
 
+/* Styling for the header section */
+.main-header {
+    display: flex; /* Use flexbox for layout */
+    justify-content: space-between; /* Space evenly between elements */
+    align-items: center; /* Center items vertically */
+    background-color: #FFD873; /* Background color for the header */
+}
+
+/* Styling for the logo */
 .logo img {
-    max-width: 100px;
+    max-width: 100px; /* Limit maximum width of the logo */
 }
 
+/* Styling for the top navigation */
 .top-nav ul {
-    list-style-type: none;
-    margin: 0;
-    padding: 20px;
+    list-style-type: none; /* Remove default list styles */
+    margin: 0; /* Remove default margin */
+    padding: 20px; /* Add padding around the navigation */
 }
 
 .top-nav ul li {
-    display: inline;
-    margin-right: 30px;
+    display: inline; /* Display list items inline */
+    margin-right: 30px; /* Add margin between list items */
 }
 
 .top-nav a {
-    color: #000000;
-    text-decoration: none;
-    padding: 5px 15px;
-    border-radius: 30px;
-    background-color: #ffffff;
-    border: solid;
-    font-weight: bold;
-    font-size: 25px;
+    color: #000000; /* Set text color for navigation links */
+    text-decoration: none; /* Remove underline from links */
+    padding: 5px 15px; /* Add padding to the links */
+    border-radius: 30px; /* Add border radius to create rounded buttons */
+    background-color: #ffffff; /* Background color for navigation links */
+    border: solid; /* Add border to the links */
+    font-weight: bold; /* Set font weight to bold */
+    font-size: 25px; /* Set font size */
 }
 
 .top-nav a:hover {
-    background-color: #969696;
+    background-color: #969696; /* Change background color on hover */
 }
 
 * {
     box-sizing: border-box;
-    margin: 0;
+    margin: 0; 
     padding: 0;
     font-family: 'Kumbh Sans', sans-serif;
 }
@@ -57,36 +62,45 @@ body {
 }
 
 .container {
-    height: 100%;
-    overflow-y: auto;
-    display: flex;
-    flex-wrap: wrap;
+    flex: 1; /* Allow the container to grow and fill the remaining space */
+    display: flex; /* Use flexbox to align items */
+    flex-wrap: wrap; /* Allow items to wrap to the next line */
+    max-width: 1200px; /* Set maximum width for the container */
+    margin: 0 auto; /* Center the container */
+    padding: 15px 0; /* Add horizontal padding to the container */
 }
 
 .AboutUsbox, .ContactUsbox {
     border: 3px solid #ccc;
     padding: 20px;
-    width: calc(50% - 20px);
-    margin: 0 10px 20px 0;
-    border-radius: 10px;
-    transition: border-color 0.3s;
+    width: calc(50% - 20px); /* Set width to half minus padding and border */
+    margin: 0 10px 20px 0; /* Add margin between boxes and to the right of the last box */
+    border-radius: 10px; 
+    transition: border-color 0.3s; 
 }
 
-.AboutUsbox:hover, .ContactUsbox:hover {
-    border-color: #007bff;
+/* Adds a hover effect to the boxes when hovering with the mouse */ 
+.AboutUsbox:hover,
+.ContactUsbox:hover {
+    border-color: #007bff; /* Change border color to blue on hover */
 }
 
 @media (max-width: 768px) {
     .AboutUsbox, .ContactUsbox {
-        width: 100%;
-        margin-right: 0;
+        width: 100%; /* Set width to 100% on smaller screens to make them stack */
+        margin-right: 0; /* Remove right margin on smaller screens */   
     }
 }
 
 .ContactUsbox {
+    border: 3px solid #ccc;
+    padding: 20px;
+    margin: 0 10px 20px 0;
+    border-radius: 10px;
     position: relative;
 }
 
+/* Dropdown button */
 .dropbtn {
     background-color: #f1f1f1;
     color: black;
@@ -95,10 +109,8 @@ body {
     border: none;
     cursor: pointer;
 }
-.dropdown {
 
-    position: relative;
-}
+/* Dropdown content (hidden by default) */
 .dropdown-content {
     display: none;
     position: absolute;
@@ -108,6 +120,7 @@ body {
     z-index: 1;
 }
 
+/* Links inside the dropdown */
 .dropdown-content a {
     color: black;
     padding: 12px 16px;
@@ -115,94 +128,193 @@ body {
     display: block;
 }
 
+/* Change color of dropdown links on hover */
 .dropdown-content a:hover {
     background-color: #ddd;
 }
 
+/* Show the dropdown menu on hover */
 .dropdown:hover .dropdown-content {
     display: block;
 }
 
+/* Change the background color of the dropdown button when the dropdown content is shown */
 .dropdown:hover .dropbtn {
     background-color: #ddd;
 }
-
-.opening-hours-content {
+.OurTeambox {
+    border: 3px solid #ccc; /* Add border */
+    padding: 20px; /* Add padding */
+    margin: 0 auto;
+    border-radius: 10px; /* Add border radius */
+    transition: border-color 0.3s; /* Add transition */
+    display: flex; /* Use flexbox for layout */
+    flex-direction: row; /* Arrange items in a column */
+    justify-content: flex-start; /* Align items to the top */
+    align-items: flex-start; /* Align items to the start */
+    width: calc(100% - 10px);
+}
+.container {
+    flex: 1;
     display: flex;
-    flex-direction: column;
-    gap: 10px;
+    flex-wrap: wrap;
+    max-width: 1400;
+    margin: 0 auto;
+    padding: 15px 0;
+}
+.OurTeambox h2 {
+    text-align: center; /* Center text horizontally */
 }
 
+.OurTeambox p {
+    margin: 5px 0; /* Add margin to separate items */
+}
+
+.OurTeambox {
+    border: 3px solid #ccc;
+    padding: 20px;
+    margin: 0 auto;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    width: calc(100% - 10px);
+}
+
+.OurTeam-content {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+}
+
+.OurTeam-content .OurTeambox {
+    width: calc(50% - 10px);
+    margin: 0 10px 20px 0;
+}
+
+.OurTeam-content p {
+    margin: 5px;
+}
+
+.OurTeam-content h3 {
+    text-align: center; /* Center the text horizontally */
+    margin-top: 0; /* Remove default top margin */
+}
+
+/* Adjust the layout of <p> elements */
+.OurTeam-content p {
+    width: calc(50% - 10px); /* Each <p> element takes 50% width */
+}
+
+@media (max-width: 768px) {
+    .OurTeam-content p {
+        width: 100%; /* On smaller screens, each <p> element takes 100% width */
+    }
+}
+
+.OurTeam-content .team-member:hover {
+    background-color: #ffffff; /* Change background color on hover */
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); /* Add shadow on hover */
+    transform: scale(1.05); /* Scale the section slightly on hover */
+}
+
+/* Apply hover styles to each team member's section */
+.OurTeam-content .team-member {
+    padding: 10px; 
+    border-radius: 5px; 
+    transition: background-color 0.2s, box-shadow 0.2s, transform 0.2s; /* Add transition for smooth animation */
+}
+.OurTeam-content .team-member {
+    display: flex;
+    align-items: center; /* Align items vertically */
+    margin-bottom: 10px; /* Add space between team members */
+}
+
+.OurTeam-content .team-member img {
+    width: 30px; /* Adjust icon/image size */
+    margin-right: 10px; /* Add space between icon/image and text */
+}
+
+/* Hover effects for icons/images */
+.OurTeam-content .team-member img:hover {
+    transform: scale(1.1); /* Scale the icon/image slightly on hover */
+}
+
+.OurTeambox:hover {
+    border-color: #007bff;
+}
+.OpeningHoursBox {
+    border: 3px solid #ccc; /* Set border width to 1px */
+    padding: 2%; /* Use percentage for padding */
+    margin: 20px auto; /* Adjust margin */
+    border-radius: 10px; /* Adjust border radius as desired */
+    transition: border-color 0.3s, background-color 0.3s; /* Add transition for border and background color */
+    display: flex;
+    flex-direction: column;
+    justify-content: flex;
+    width: calc(100% - 10px);
+}
+
+.OpeningHoursBox h1 {
+    text-align: center;
+}
+
+.OpeningHoursBox p {
+    text-align: center; /* Center text horizontally */
+}
+
+/* Adds a hover effect to the Opening Hours box when hovering with the mouse */ 
+.OpeningHoursBox:hover {
+    border-color: #007bff; /* Change border color to blue on hover */
+}
+
+/* Style for individual days */
 .opening-hours-box {
     border: 1px solid #ccc;
     padding: 10px;
-    width: 100%;
-    border-radius: 5px;
-    box-sizing: border-box;
     margin-bottom: 10px;
+    border-radius: 5px;
 }
 
+/* Styling for the day headings */
 .opening-hours-box h3 {
     margin-bottom: 5px;
+    color: #333; /* Set text color */
 }
 
-.OpeningHoursBox:hover {
-    border-color: #007bff;
-    background-color: #f0f0f0;
+/* Define hover styles */
+.opening-hours-box:hover {
+    background-color: #ffffff; /* Change background color on hover */
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); /* Add shadow on hover */
+    transform: scale(1.05); /* Scale the section slightly on hover */
 }
 
-/* Adjust layout for larger screens */
-@media (min-width: 768px) {
-    .OpeningHoursBox {
-        width: 100%;
-    }
-    .opening-hours-content {
-        flex-direction: row;
-        justify-content: space-between;
-    }
-    .opening-hours-box {
-        width: calc(33.333% - 20px);
-    }
+/* Apply hover styles to each day section */
+.opening-hours-box {
+    padding: 10px; /* Add padding to create space around each day section */
+    border-radius: 5px; /* Add border radius for rounded corners */
+    transition: background-color 0.2s, box-shadow 0.2s, transform 0.2s; /* Add transition for smooth animation */
 }
 
-/* New Footer Styles */
-.footer {
-    background-color: #FFD873;
-    color: #000;
-    padding: 20px;
-    text-align: center;
-    width: 100%;
-    height: 32%;
+
+.bottom-section {
     position: relative;
-    bottom: 0;
-}
-
-.footer-content {
+    width: 100%;
     display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    max-width: 1200px;
-    margin: 0 auto;
-}
-
-.footer-left,
-.footer-right {
-    flex: 1;
-    margin: 10px;
-}
-
-.footer-left h3,
-.footer-right h3,
-.footer-left p,
-.footer-right p {
-    margin-bottom: 10px;
+    flex-direction: column;
+    align-items: center;
+    margin-top: auto; /* Push to bottom of the page */
 }
 
 .back-button {
-    display: inline-block;
-    padding: 10px 20px;
+    padding: 10px 20px; /* Adjust padding for the back button */
     background-color: #fff;
     color: #000000;
     border-radius: 5px;
     text-decoration: none;
+    position: absolute; /* Positioning the button */
+    bottom: 20px; /* Position the button 20px from the bottom */
+    left: 20px; /* Position the button 20px from the left */
 }
+

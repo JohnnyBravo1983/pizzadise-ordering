@@ -15,9 +15,6 @@ body {
     max-width: 100px; /* Limit maximum width of the logo */
 }
 
-
-
-
 /* Styling for the top navigation */
 .top-nav ul {
     list-style-type: none; /* Remove default list styles */
@@ -50,8 +47,9 @@ body {
     margin: 0; 
     padding: 0;
     font-family: 'Kumbh Sans', sans-serif;
-   }
-   html,
+}
+
+html,
 body {
     height: 100%;
     margin: 0;
@@ -62,15 +60,14 @@ body {
     /* Your container styles */
     height: 100%; /* Ensure container takes full height of viewport */
     overflow-y: auto; /* Add vertical scrollbar when content overflows */
-}
-
-.container {
     display: flex; /* Use flexbox to align items */
     flex-wrap: wrap; /* Allow items to wrap to the next line */
+    max-width: 1200px; /* Set maximum width for the container */
+    margin: 0 auto; /* Center the container */
+    padding: 15px 0; /* Add horizontal padding to the container */
 }
 
 .AboutUsbox, .ContactUsbox, .OpeningHoursBox {
-
     border: 3px solid #ccc;
     padding: 20px;
     width: calc(50% - 20px); /* Set width to half minus padding and border */
@@ -88,8 +85,7 @@ body {
 @media (max-width: 768px) {
     .AboutUsbox, .ContactUsbox, .OpeningHoursBox {
         width: 100%; /* Set width to 100% on smaller screens to make them stack */
-        margin-right: 0; /* Remove right margin on smaller screens */
-        
+        margin-right: 0; /* Remove right margin on smaller screens */   
     }
 }
 
@@ -119,8 +115,6 @@ body {
     min-width: 160px;
     box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
     z-index: 1;
-    
-    
 }
 
 /* Links inside the dropdown */
@@ -147,29 +141,29 @@ body {
 }
 
 .OpeningHoursBox {
- background-color: #ff710cb9; /* Set background color to blue */
- border: 3px solid #ccc; /* Set border width to 1px */
- padding: 2%; /* Use percentage for padding */
- margin: 2% auto; /* Use percentage for margin */
- border-radius: 10px; /* Adjust border radius as desired */
- transition: border-color 0.3s, background-color 0.3s; /* Add transition for border and background color */
- display: flex;
- flex-direction: column;
- justify-content: flex-start;
- align-items: flex-start;
+    background-color: #ff710cb9; /* Set background color to blue */
+    border: 3px solid #ccc; /* Set border width to 1px */
+    padding: 2%; /* Use percentage for padding */
+    margin: 2% auto; /* Use percentage for margin */
+    border-radius: 10px; /* Adjust border radius as desired */
+    transition: border-color 0.3s, background-color 0.3s; /* Add transition for border and background color */
+    display: flex;
+    flex-direction: column;
+    justify-content: flex;
 }
+
 .OpeningHoursBox h1 {
     text-align: center;
 }
 
 .OpeningHoursBox p {
- text-align: center; /* Center text horizontally */
+    text-align: center; /* Center text horizontally */
 }
 
 /* Adds a hover effect to the Opening Hours box when hovering with the mouse */ 
 .OpeningHoursBox:hover {
- border-color: #007bff; /* Change border color to blue on hover */
- background-color: #f0f0f0; /* Change background color on hover */
+    border-color: #007bff; /* Change border color to blue on hover */
+    background-color: #f0f0f0; /* Change background color on hover */
 }
 
 .footer {
@@ -178,49 +172,46 @@ body {
     padding: 3% 0; /* Add padding to the footer */
 }
 
-.container {
-    max-width: 1200px; /* Set maximum width for the container */
-    margin: 0 auto; /* Center the container */
-    padding: 0 3%; /* Add horizontal padding to the container */
-}
-
 .footer-content {
     display: flex; /* Use flexbox for layout */
-    justify-content: space-between; /* Space evenly between elements */
+    justify-content: space-between;  /* Space evenly between elements */
+    align-items: center;
     flex-wrap: wrap; /* Allow items to wrap to the next line */
 }
 
-.footer-left,
-.footer-right {
-    flex: 1; /* Equal width for both sections */
-}
-
-.footer-left h3,
-.footer-right h3 {
-    margin-bottom: 7%; /* Add margin below headings */
-}
-
-.footer-left p,
-.footer-right p {
-    margin-bottom: 7%; /* Add margin below paragraphs */
-}
-
 .back-button {
-    display: inline-block;
-    padding: 10% 30%;
+    padding: 10px 20px; /* Adjust padding for the back button */
     background-color: #fff;
     color: #000000;
-    border-radius: 5%;
+    border-radius: 5px;
     text-decoration: none;
-
+    margin-left: 50px;
 }
 
-.footer-content {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-}
-
+/* Adjust alignment of footer elements */
 .footer-left {
     flex-grow: 1;
+}
+
+.footer-right {
+    display: none; /* Hide the contact form */
+}
+
+/* Styling for the Our Team section */
+.OurTeambox {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+}
+
+.OurTeambox p {
+    flex: 0 1 calc(33.33% - 10px); /* Adjust the percentage as needed */
+    margin: 0;
+    padding: 0;
+}
+
+@media screen and (max-width: 768px) {
+    .OurTeambox p {
+        flex: 0 1 calc(50% - 10px); /* Adjust for smaller screens */
+    }
 }
