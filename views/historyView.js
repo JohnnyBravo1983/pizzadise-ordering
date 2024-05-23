@@ -53,7 +53,7 @@ export class historyView {
                             return `${item.name} (${item.size})${extraToppings}`;
                         }).join(", ")}</p>
                         <p>Drinks: ${purchase.items.filter(item => item.category === 'drinks').map(item => item.name).join(", ")}</p>
-                        <p>Accessories: ${purchase.items.filter(item => item.category === 'accessory').map(item => item.name).join(", ")}</p>
+                        <p>Accessories: ${purchase.items.filter(item => item.category === 'accessory' || item.category === 'sauce').map(item => item.name).join(", ")}</p>
                         <p>Items:</p>
                         <ul>
                             ${purchase.items.map(item => `
