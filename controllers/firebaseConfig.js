@@ -3,7 +3,7 @@
  * This script sets up Firebase for the application, providing essential configuration for accessing Firebase services like the real-time database.
  * It configures the Firebase application and initializes the database service, enabling further interactions such as data storage and retrieval.
  *
- * Author: Johnny Strømø
+ * @author Johnny Strømø
  * 
  * Date: 14.05.2024
  */

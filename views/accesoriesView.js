@@ -1,7 +1,9 @@
-// Author: Henrik Paus Torgersen
-// Date: 2024-05-19
+
+
 
 /**
+ * @author Henrik Paus Torgersen
+ * @date 23-05-2024
  * This object represents the view for the shopping cart.
  * It contains methods to render the shopping cart and handle user interactions.
  * @namespace ShoppingCartViewAccesories

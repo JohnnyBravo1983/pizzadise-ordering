@@ -1,6 +1,10 @@
-// Author: Patrik Pastor, Henrik Paus Torgersen, Sebastian Jurkowski, Johnny Strømø and Kristian Holte Thue
-// Date: 22 May 2024
-// Description: This script handles the account management functionalities including sign up, log in, log out, and form validations.
+
+/**
+ * @author Patrik Pastor, Henrik Paus Torgersen, Sebastian Jurkowski, Johnny Strømø and Kristian Holte Thue
+ * @date 2024-05-23
+ * 
+ * Description: This script handles the account management functionalities including sign up, log in, log out, and form validations.
+ */
 
 import { userModel } from '../models/userModel.js';
 import { accountView } from '../views/accountView.js';

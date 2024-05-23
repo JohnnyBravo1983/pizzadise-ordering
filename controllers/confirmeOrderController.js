@@ -1,5 +1,5 @@
 /**
- * Author: Kristian Holte Thue
+ * @author Kristian Holte Thue
  * Date: 2024-05-19
  */
 

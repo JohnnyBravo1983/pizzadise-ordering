@@ -1,6 +1,6 @@
 /**
- * Author: Henrik Paus Torgersen
- * Date: 2024-05-19
+ * @author Henrik Paus Torgersen
+ * @date 2024-05-19
  * 
  * ShoppingCartView is a module responsible for rendering the shopping cart view.
  * @module ShoppingCartView

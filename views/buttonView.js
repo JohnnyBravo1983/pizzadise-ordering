@@ -1,5 +1,14 @@
+/**
+ * View module for handling UI interactions.
+ * @module View
+ */
 const View = {
-    // Function to initialize the view
+    /**
+     * Initializes the view by adding a click event listener to the back button.
+     * When the back button is clicked, it prevents the default link behavior,
+     * retrieves the previous page URL from the Model, and navigates to that page.
+     * If no previous page is stored, it navigates to a default page.
+     */
     init: function() {
         // Add click event listener to the back button
         const backButton = document.querySelector(".back");

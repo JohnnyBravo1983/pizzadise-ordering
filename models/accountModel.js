@@ -2,8 +2,8 @@ import { database } from '../configs/firebaseConfig.js';
 import { ref, set, get } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js';
 
 /**
- * Author: Patrik Pastor, Henrik Paus Torgersen, Sebastian Jurkowski, Johnny Strømø and Kristian Holte Thue
- * Date: 2024-05-19
+ * @author Patrik Pastor, Henrik Paus Torgersen, Sebastian Jurkowski, Johnny Strømø and Kristian Holte Thue
+ * @date 23-05-2024
  * UserModel class for handling user related operations.
  */
 class UserModel {

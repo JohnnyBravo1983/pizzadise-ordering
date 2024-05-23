@@ -1,6 +1,6 @@
 /**
- * Author: Henrik Paus Torgersen
- * Date: 2024-05-19
+ * @author Henrik Paus Torgersen
+ * @date 23-05-2024
  * 
  * This script provides functionality for filtering and displaying pizzas based on type, handling pizza selection, managing a shopping cart, and updating the view accordingly.
  * 

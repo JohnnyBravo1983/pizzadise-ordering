@@ -1,6 +1,6 @@
 /**
- * Author: Henrik Paus Torgersen
- * Date: 2024-05-19
+ * @author Henrik Paus Torgersen
+ * @date 2024-05-19
  * 
  * Function to display a pizza in the pizza container.
  * @param {Object} pizza - The pizza object to be displayed.

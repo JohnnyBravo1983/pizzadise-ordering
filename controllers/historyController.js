@@ -2,8 +2,8 @@ import { historyModel } from '../models/historyModel.js';
 import { historyView } from '../views/historyView.js';
 
 /**
- * Author: Kristian Holte Thue
- * Date: 2024-05-19
+ * @author Kristian Holte Thue
+ * @date 23-05-2024
  * Controller for the purchase history feature.
  * Manages interactions between the model and view.
  */

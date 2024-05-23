@@ -1,6 +1,6 @@
 /**
- * Author: Kristian Holte Thue
- * Date: 2024-05-19
+ * @author Kristian Holte Thue
+ * @date 2024-05-19
  * Represents a view for displaying purchase history.
  */
 export class historyView {
@@ -91,6 +91,11 @@ export class historyView {
         });
     }
 
+    /**
+     * Formats allergies data into a readable string.
+     * @param {string|object} allergies - The allergies data to format.
+     * @returns {string} The formatted allergies string.
+     */
     formatAllergies(allergies) {
         if (!allergies) {
             return 'None';
@@ -101,6 +106,15 @@ export class historyView {
         return allergies;
     }
 
+    /**
+     * Adds items to the shopping cart.
+     * @param {Object[]} items - An array of item objects to add to the shopping cart.
+     * @param {string} items[].name - The name of the item.
+     * @param {number} items[].price - The price of the item.
+     * @param {string} items[].category - The category of the item.
+     * @param {string} items[].size - The size of the item.
+     * @param {string[]} items[].extraToppings - The extra toppings of the item.
+     */
     addToCart(items) {
         let shoppingCart = JSON.parse(localStorage.getItem('shoppingCart')) || [];
         items = items.map(item => {

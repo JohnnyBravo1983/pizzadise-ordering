@@ -4,9 +4,12 @@ import { getAuth, signInWithEmailAndPassword } from 'https://www.gstatic.com/fir
 import { getDatabase } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js';
 
 
-/*
- *  Author: Henrik Paus Torgersen, Kristian Holte Thue and Johnny Strømø
- */
+/**
+ * @author Henrik Paus Torgersen, Kristian Holte Thue and Johnny Strømø
+ * @date 23-05-2024
+ * 
+ * Controller for handling user login and signup functionality. 
+*/
 
 const auth = getAuth();
 const database = getDatabase();
@@ -17,12 +20,18 @@ class ForcedLoginController {
         this.initEventListeners();
     }
 
+    /**
+     * Initializes event listeners for the login and signup functionality.
+     */
     initEventListeners() {
         document.addEventListener('DOMContentLoaded', () => {
             this.setupEventListeners();
         });
     }
 
+    /**
+     * Sets up event listeners for the login and signup buttons and form fields.
+     */
     setupEventListeners() {
         const signUpButton = document.getElementById('sign-up-btn');
         const logInButton = document.getElementById('log-in-btn');
@@ -51,6 +60,11 @@ class ForcedLoginController {
         });
     }
 
+    /**
+     * Validates the signup form fields.
+     * 
+     * @returns {boolean} Returns true if all fields are valid, otherwise false.
+     */
     validateSignUp() {
         const username = document.getElementById('user-name').value;
         const email = document.getElementById('email').value;
@@ -74,6 +88,9 @@ class ForcedLoginController {
         return true;
     }
 
+    /**
+     * Sends user data to Firebase for signup.
+     */
     sendDataToFirebase() {
         const userData = {
             firstName: document.getElementById('first-name').value,
@@ -98,6 +115,10 @@ class ForcedLoginController {
             });
     }
 
+
+    /**
+     * Logs in the user using Firebase authentication.
+     */
     logInUser() {
         const email = document.getElementById('email-login').value;
         const password = document.getElementById('password-login').value;

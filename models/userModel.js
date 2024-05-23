@@ -4,6 +4,8 @@ import { database } from '../configs/firebaseConfig.js';
 import { ref, set } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js';
 
 /**
+ * @author Johnny Strømø
+ * @date 23-05-2024
  * Displays an alert message.
  * @param {string} message - The message to be displayed in the alert.
  */

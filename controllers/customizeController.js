@@ -1,7 +1,7 @@
 import { customizeModel } from '../models/customizeModel.js';
 
 /**
- * Author: Sebastian Jurkowski
+ * @author Sebastian Jurkowski
  * CustomizeController is a module that handles pizza customization operations.
  * It interacts with the customizeModel and updates the view accordingly.
  * @module customizeController

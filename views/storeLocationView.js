@@ -1,6 +1,6 @@
 /**
- * Author: Henrik Paus Torgersen, Sebastian Jurkowski and Kristian Holte Thue
- * Date: 2024-05-19
+ * @author Henrik Paus Torgersen, Sebastian Jurkowski and Kristian Holte Thue
+ * @date 2024-05-19
  * This file handles the view-related logic for the store location page.
  */
 

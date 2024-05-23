@@ -1,6 +1,6 @@
 /**
- * Author: Henrik Paus Torgersen, Sebastian Jurkowski and Kristian Holte Thue
- * Date: 2024-05-19
+ * @author Henrik Paus Torgersen, Sebastian Jurkowski and Kristian Holte Thue
+ * @date 23-05-2024
  * 
  * An array of objects representing accesories with their store locations.
  * @type {Array}

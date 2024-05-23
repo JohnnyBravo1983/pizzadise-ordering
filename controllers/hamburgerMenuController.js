@@ -1,6 +1,6 @@
 /**
- * Author: Henrik Paus Torgersen
- * Date: 2024-05-19
+ * @author Henrik Paus Torgersen
+ * @date 23-05-2024
  * 
  * Event listener for the hamburger menu click event.
  * Toggles the visibility of the top navigation menu.

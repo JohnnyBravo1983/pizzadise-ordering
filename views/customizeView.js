@@ -1,5 +1,6 @@
 /**
- * Author: Sebastian Jurkowski 
+ * @author Sebastian Jurkowski 
+ * @date 23-05-2024
  * Customize View module.
  * This module handles the view part of the pizza customization application.
  * It listens to user interactions and updates the view accordingly.

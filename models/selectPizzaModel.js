@@ -1,6 +1,6 @@
 /**
- * Author: Henrik Paus Torgersen
- * Date: 2024-05-19
+ * @author Henrik Paus Torgersen
+ * @date 23-05-2024
  * An array of pizza objects.
  * @type {Array}
  */
