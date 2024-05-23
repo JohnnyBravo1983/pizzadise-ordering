@@ -1,3 +1,6 @@
+// Author: Patrik Pastor, Henrik Paus Torgersen, Sebastian Jurkowski, Johnny Strømø and Kristian Holte Thue
+// Date: 22 May 2024
+
 import { database } from './firebaseConfig';
 document.addEventListener("DOMContentLoaded", function() {
     // Function to update contact information based on selected location

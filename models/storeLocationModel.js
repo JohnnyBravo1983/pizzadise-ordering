@@ -1,5 +1,5 @@
 /**
- * Author: Henrik Paus Torgersen
+ * Author: Henrik Paus Torgersen, Sebastian Jurkowski and Kristian Holte Thue
  * Date: 2024-05-19
  * 
  * An array of objects representing accesories with their store locations.

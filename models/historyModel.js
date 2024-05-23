@@ -2,6 +2,8 @@ import { database } from '../controllers/firebaseConfig.js';
 import { ref, onValue } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js';
 
 /**
+ * Author: Kristian Holte Thue
+ * Date: 2024-05-19
  * A class representing the history model.
  * This class is responsible for fetching user's purchase history from either dummy data or Firebase.
  */

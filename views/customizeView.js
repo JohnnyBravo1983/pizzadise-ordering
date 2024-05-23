@@ -1,4 +1,5 @@
 /**
+ * Author: Sebastian Jurkowski, Henrik Paus Torgersen and Kristian Holte Thue
  * Customize View module.
  * This module handles the view part of the pizza customization application.
  * It listens to user interactions and updates the view accordingly.

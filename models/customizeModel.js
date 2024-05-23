@@ -1,4 +1,6 @@
 /**
+ * Author: Sebastian Jurkowski
+ * Date: 2024-05-19
  * CustomizeModel is a module that handles pizza customization and storage.
  * It uses localStorage to save and load pizza data.
  * @module customizeModel

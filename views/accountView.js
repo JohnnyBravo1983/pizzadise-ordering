@@ -1,4 +1,6 @@
 /**
+ * Author: Patrik Pastor, Henrik Paus Torgersen, Sebastian Jurkowski and Kristian Holte Thue
+ * Date: 2024-05-19
  * This object represents the view layer for account-related operations.
  * @namespace accountView
  */

@@ -1,4 +1,4 @@
-// Author: Johnny Atrømø and Henrik
+// Author: Patrik Pastor, Henrik Paus Torgersen, Sebastian Jurkowski, Johnny Strømø and Kristian Holte Thue
 // Date: 22 May 2024
 // Description: This script handles the account management functionalities including sign up, log in, log out, and form validations.
 

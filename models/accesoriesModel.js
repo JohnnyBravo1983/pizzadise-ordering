@@ -1,7 +1,7 @@
-// Author: Henrik Paus Torgersen
-// Date: 2024-05-19
 
 /**
+ * Author: Henrik Paus Torgersen
+ * Date: 2024-05-19
  * List of available accesories.
  * @type {Array}
  */

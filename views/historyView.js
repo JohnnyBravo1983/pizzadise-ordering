@@ -1,4 +1,6 @@
 /**
+ * Author: Kristian Holte Thue
+ * Date: 2024-05-19
  * Represents a view for displaying purchase history.
  */
 export class historyView {
