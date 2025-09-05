@@ -14,7 +14,7 @@ const webpack = require('webpack');
 
 module.exports = {
     // Entry point for the application
-    entry: './src/index.js',
+    entry: './config/src/index.js',
 
     // Output configuration for the bundled files
     output: {
@@ -58,14 +58,16 @@ module.exports = {
             filename: '[name].css'
         }),
         new HtmlWebpackPlugin({ // Generates an HTML file from a template
-            template: './src/index.html'
+            template: './config/src/index.html'
         }),
         new webpack.HotModuleReplacementPlugin() // Enables hot module replacement if configured in devServer
     ],
 
     // Development server configuration
     devServer: {
-        contentBase: path.join(__dirname, 'dist'),
+        static: {
+            directory: path.join(__dirname, 'dist'),
+        },
         compress: true, // Enables gzip compression for everything served
         port: 9000, // Port to run the server on
         hot: true // Enables hot reloading when changes are made
